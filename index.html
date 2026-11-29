@@ -2931,6 +2931,50 @@ document.querySelectorAll('div').forEach(function(d) {
   setInterval(upgradeL5QuorumModal, 400);
 })();
 </script>
+<script>
+(function () {
+  function polishGlobooStrict() {
+    // 1. Hide "Client Login" & rename "Launch Engine" -> "Login / Sign Up"
+    document.querySelectorAll('button, a').forEach(function (el) {
+      var txt = (el.textContent || '').trim();
+      if (/^client\s*login$/i.test(txt)) {
+        el.style.display = 'none';
+      } else if (/^launch\s*engine$/i.test(txt)) {
+        el.textContent = 'Login / Sign Up';
+      } else if (/^access\s*\/\s*load\s*client\s*vault/i.test(txt)) {
+        el.textContent = el.textContent.replace(/client\s+/i, '');
+      }
+    });
+
+    // 2. Remove ONLY the word "CLIENT" from modal & drawer headings
+    document.querySelectorAll('h1, h2, h3, h4, div, span, p').forEach(function (el) {
+      if (el.children.length === 0) {
+        var t = el.textContent || '';
+        if (/ENTERPRISE\s+CLIENT\s+REGISTRATION/i.test(t)) {
+          el.textContent = t.replace(/CLIENT\s+/i, '');
+        } else if (/1\.\s*CLIENT\s+ACCOUNT\s+LOGIN/i.test(t)) {
+          el.textContent = t.replace(/CLIENT\s+/i, '');
+        } else if (/3\.\s*PRIVATE\s+CLIENT\s+DOCUMENT/i.test(t)) {
+          el.textContent = t.replace(/CLIENT\s+/i, '');
+        }
+      }
+    });
+
+    // 3. Footer: replace "Muhammad Owais" with "Owais M." without touching the link
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue && /Muhammad\s+Owais/i.test(node.nodeValue)) {
+        node.nodeValue = node.nodeValue.replace(/Muhammad\s+Owais/gi, 'Owais M.');
+      }
+    }
+  }
+
+  polishGlobooStrict();
+  new MutationObserver(polishGlobooStrict).observe(document.body, { childList: true, subtree: true });
+  setInterval(polishGlobooStrict, 400);
+})();
+</script>
 
 
 
