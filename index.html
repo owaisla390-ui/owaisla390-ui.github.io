@@ -2969,6 +2969,20 @@ document.querySelectorAll('div').forEach(function(d) {
   setInterval(polishGlobooFinal, 400);
 })();
 </script>
+<script>
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('button, a');
+  if (!btn) return;
+  if (/^login\s*\/\s*sign\s*up$/i.test((btn.textContent || '').trim())) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    var openReg = Array.from(document.querySelectorAll('button, a')).find(function (b) {
+      return /start\s*14-day\s*free\s*pilot|get\s*license|request\s*license/i.test((b.textContent || '').trim());
+    });
+    if (openReg) openReg.click();
+  }
+}, true);
+</script>
 
 
 
