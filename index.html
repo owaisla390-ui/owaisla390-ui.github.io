@@ -2934,13 +2934,14 @@ document.querySelectorAll('div').forEach(function(d) {
 <script>
 (function () {
   function polishGlobooStrict() {
-    // 1. Hide "Client Login" & rename "Launch Engine" -> "Login / Sign Up"
+    // 1. Keep "Client Login" visible (opens Registration + glb-live Key modal) & rename it "Login / Sign Up"; hide "Launch Engine"
     document.querySelectorAll('button, a').forEach(function (el) {
       var txt = (el.textContent || '').trim();
       if (/^client\s*login$/i.test(txt)) {
-        el.style.display = 'none';
-      } else if (/^launch\s*engine$/i.test(txt)) {
+        el.style.display = '';
         el.textContent = 'Login / Sign Up';
+      } else if (/^launch\s*engine$/i.test(txt)) {
+        el.style.display = 'none';
       } else if (/^access\s*\/\s*load\s*client\s*vault/i.test(txt)) {
         el.textContent = el.textContent.replace(/client\s+/i, '');
       }
@@ -2975,6 +2976,7 @@ document.querySelectorAll('div').forEach(function(d) {
   setInterval(polishGlobooStrict, 400);
 })();
 </script>
+
 
 
 
