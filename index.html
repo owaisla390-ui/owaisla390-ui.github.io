@@ -2845,87 +2845,92 @@ document.querySelectorAll('div').forEach(function(d) {
 })();
 </script>
 <script>
-setInterval(function () {
-  if (document.getElementById('l5-quorum-upgrade-box')) return;
-  var actionBtn = Array.from(document.querySelectorAll('button')).find(function (b) {
-    return (b.textContent || '').indexOf('Sign & Approve') !== -1;
-  });
-  if (!actionBtn || !actionBtn.parentNode) return;
+(function() {
+  function upgradeL5QuorumModal() {
+    if (document.getElementById('l5-quorum-upgrade-box')) return;
+    const modals = Array.from(document.querySelectorAll('div, section')).filter(el =>
+      el.textContent.includes('L5 CFO ASYMMETRIC QUORUM CONSOLE') &&
+      el.textContent.includes('tx_9948_wire_q4')
+    );
+    const modal = modals.sort((a, b) => a.textContent.length - b.textContent.length)[0];
+    if (!modal) return;
 
-  var controlBox = document.createElement('div');
-  controlBox.id = 'l5-quorum-upgrade-box';
-  controlBox.style.cssText = 'margin:10px 0;padding:10px 12px;border-radius:10px;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.35);font-size:12px;color:#e2e8f0;';
-  controlBox.innerHTML =
-    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">' +
-      '<span style="color:#94a3b8;font-weight:600;">QUORUM POLICY (1-OF-2 FAILOVER):</span>' +
-      '<span id="l5-ttl-badge" style="font-family:monospace;background:rgba(245,158,11,0.18);color:#fbbf24;padding:2px 8px;border-radius:6px;border:1px solid rgba(245,158,11,0.4);">TTL: 09:59</span>' +
-    '</div>' +
-    '<select id="l5-signer-select" style="width:100%;padding:7px 9px;border-radius:7px;background:#0b1324;color:#f8fafc;border:1px solid rgba(148,163,184,0.35);font-size:12px;margin-bottom:8px;">' +
-      '<option value="CFO_PRIMARY (Hardware Key #01)">Signer 1: Primary CFO — Hardware Key #01 (Active)</option>' +
-      '<option value="DEPUTY_CFO_BACKUP (Failover Key #02)">Signer 2: Deputy CFO / VP Finance — Failover Key #02 (CFO Out-of-Office)</option>' +
-    '</select>' +
-    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
-      '<span style="font-size:11px;color:#94a3b8;">Auto-cancels fail-closed if unsigned at 00:00</span>' +
-      '<button id="l5-sim-timeout" type="button" style="background:rgba(239,68,68,0.18);color:#fca5a5;border:1px solid rgba(239,68,68,0.45);border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer;">Simulate 10m Timeout</button>' +
-    '</div>';
+    const actionBtn = Array.from(modal.querySelectorAll('button')).find(b => b.textContent.includes('Sign & Approve'));
+    if (!actionBtn || !actionBtn.parentNode) return;
 
-  actionBtn.parentNode.insertBefore(controlBox, actionBtn);
+    const controlBox = document.createElement('div');
+    controlBox.id = 'l5-quorum-upgrade-box';
+    controlBox.style.cssText = 'margin:10px 0;padding:10px 12px;border-radius:10px;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.35);font-size:12px;color:#e2e8f0;';
+    controlBox.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="color:#94a3b8;font-weight:600;">QUORUM POLICY (1-OF-2 FAILOVER):</span>
+        <span id="l5-ttl-badge" style="font-family:monospace;background:rgba(245,158,11,0.18);color:#fbbf24;padding:2px 8px;border-radius:6px;border:1px solid rgba(245,158,11,0.4);">TTL: 09:59</span>
+      </div>
+      <select id="l5-signer-select" style="width:100%;padding:7px 9px;border-radius:7px;background:#0b1324;color:#f8fafc;border:1px solid rgba(148,163,184,0.35);font-size:12px;margin-bottom:8px;">
+        <option value="CFO_PRIMARY (Hardware Key #01)">Signer 1: Primary CFO — Hardware Key #01 (Active)</option>
+        <option value="DEPUTY_CFO_BACKUP (Failover Key #02)">Signer 2: Deputy CFO / VP Finance — Failover Key #02 (CFO Out-of-Office)</option>
+      </select>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <span style="font-size:11px;color:#94a3b8;">Auto-cancels fail-closed if unsigned at 00:00</span>
+        <button id="l5-sim-timeout" type="button" style="background:rgba(239,68,68,0.18);color:#fca5a5;border:1px solid rgba(239,68,68,0.45);border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer;">Simulate 10m Timeout</button>
+      </div>
+    `;
+    actionBtn.parentNode.insertBefore(controlBox, actionBtn);
 
-  var secondsLeft = 599, isResolved = false;
-  var ttlBadge = controlBox.querySelector('#l5-ttl-badge');
-  var signerSelect = controlBox.querySelector('#l5-signer-select');
-  var timeoutBtn = controlBox.querySelector('#l5-sim-timeout');
+    let secondsLeft = 599, isResolved = false;
+    const ttlBadge = controlBox.querySelector('#l5-ttl-badge');
+    const signerSelect = controlBox.querySelector('#l5-signer-select');
+    const timeoutBtn = controlBox.querySelector('#l5-sim-timeout');
 
-  var timer = setInterval(function () {
-    if (isResolved || !document.body.contains(controlBox)) { clearInterval(timer); return; }
-    secondsLeft = Math.max(0, secondsLeft - 1);
-    var m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
-    var s = String(secondsLeft % 60).padStart(2, '0');
-    ttlBadge.textContent = 'TTL: ' + m + ':' + s;
-    if (secondsLeft === 0) triggerAutoCancel();
-  }, 1000);
+    const timer = setInterval(() => {
+      if (isResolved || !document.body.contains(controlBox)) { clearInterval(timer); return; }
+      secondsLeft = Math.max(0, secondsLeft - 1);
+      ttlBadge.textContent = `TTL: ${String(Math.floor(secondsLeft / 60)).padStart(2, '0')}:${String(secondsLeft % 60).padStart(2, '0')}`;
+      if (secondsLeft === 0) triggerAutoCancel();
+    }, 1000);
 
-  function triggerAutoCancel() {
-    if (isResolved) return;
-    isResolved = true;
-    clearInterval(timer);
-    ttlBadge.textContent = 'TTL: 00:00 (EXPIRED)';
-    ttlBadge.style.color = '#f87171';
-    ttlBadge.style.borderColor = 'rgba(239,68,68,0.5)';
-    var statusBox = Array.from(document.querySelectorAll('div')).find(function (d) {
-      return (d.textContent || '').indexOf('STATUS: BLOCKED') !== -1 && d.children.length <= 3;
-    });
-    if (statusBox) {
-      statusBox.innerHTML = '<div style="font-weight:700;color:#f87171;">STATUS: EXPIRED_AUTO_CANCELLED (Fail-Closed TTL)</div><div style="font-size:11px;color:#fca5a5;margin-top:2px;">10-minute executive window elapsed; idempotency lock released. Agent must re-initiate.</div>';
+    function triggerAutoCancel() {
+      if (isResolved) return;
+      isResolved = true;
+      clearInterval(timer);
+      ttlBadge.textContent = 'TTL: 00:00 (EXPIRED)';
+      ttlBadge.style.color = '#f87171';
+      ttlBadge.style.borderColor = 'rgba(239,68,68,0.5)';
+      const statusBox = Array.from(modal.querySelectorAll('div')).find(d => d.textContent.includes('STATUS:'));
+      if (statusBox) {
+        statusBox.innerHTML = `<div style="font-weight:700;color:#f87171;">STATUS: EXPIRED_AUTO_CANCELLED (Fail-Closed TTL)</div><div style="font-size:11px;color:#fca5a5;margin-top:2px;">10-minute executive window elapsed; idempotency lock released. Agent must re-initiate.</div>`;
+      }
+      actionBtn.textContent = 'Transaction Auto-Cancelled (TTL Expired)';
+      actionBtn.disabled = true;
+      actionBtn.style.opacity = '0.55';
+      timeoutBtn.disabled = true;
     }
-    actionBtn.textContent = 'Transaction Auto-Cancelled (TTL Expired)';
-    actionBtn.disabled = true;
-    actionBtn.style.opacity = '0.55';
-    timeoutBtn.disabled = true;
+
+    timeoutBtn.addEventListener('click', triggerAutoCancel);
+    actionBtn.addEventListener('click', () => {
+      if (isResolved) return;
+      isResolved = true;
+      clearInterval(timer);
+      ttlBadge.textContent = 'SEALED WITHIN TTL ✓';
+      ttlBadge.style.color = '#34d399';
+      ttlBadge.style.borderColor = 'rgba(16,185,129,0.5)';
+      setTimeout(() => {
+        const statusBox = Array.from(modal.querySelectorAll('div')).find(d => d.textContent.includes('STATUS:'));
+        if (statusBox && !statusBox.textContent.includes('Authorized Signer:')) {
+          const note = document.createElement('div');
+          note.style.cssText = 'font-size:11px;color:#6ee7b7;margin-top:4px;';
+          note.textContent = `Authorized Signer: ${signerSelect.value} • Policy: 1-of-2 Quorum`;
+          statusBox.appendChild(note);
+        }
+      }, 60);
+    });
   }
 
-  timeoutBtn.addEventListener('click', triggerAutoCancel);
-  actionBtn.addEventListener('click', function () {
-    if (isResolved) return;
-    isResolved = true;
-    clearInterval(timer);
-    ttlBadge.textContent = 'SEALED WITHIN TTL ✓';
-    ttlBadge.style.color = '#34d399';
-    ttlBadge.style.borderColor = 'rgba(16,185,129,0.5)';
-    setTimeout(function () {
-      var statusBox = Array.from(document.querySelectorAll('div')).find(function (d) {
-        return (d.textContent || '').indexOf('STATUS: APPROVED') !== -1 && d.children.length <= 3;
-      });
-      if (statusBox && (statusBox.textContent || '').indexOf('Authorized Signer:') === -1) {
-        var note = document.createElement('div');
-        note.style.cssText = 'font-size:11px;color:#6ee7b7;margin-top:4px;';
-        note.textContent = 'Authorized Signer: ' + signerSelect.value + ' • Policy: 1-of-2 Quorum';
-        statusBox.appendChild(note);
-      }
-    }, 80);
-  });
-}, 400);
+  new MutationObserver(upgradeL5QuorumModal).observe(document.body, { childList: true, subtree: true });
+  setInterval(upgradeL5QuorumModal, 400);
+})();
 </script>
+
 
 
 
