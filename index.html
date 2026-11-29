@@ -2977,12 +2977,13 @@ document.addEventListener('click', function (e) {
     e.preventDefault();
     e.stopImmediatePropagation();
     var openReg = Array.from(document.querySelectorAll('button, a')).find(function (b) {
-      return /start\s*14-day\s*free\s*pilot|get\s*license|request\s*license/i.test((b.textContent || '').trim());
+      return /start\s*14-day\s*free\s*pilot/i.test((b.textContent || '').trim());
     });
     if (openReg) openReg.click();
   }
 }, true);
 </script>
+
 
 
 
