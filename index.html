@@ -2933,76 +2933,40 @@ document.querySelectorAll('div').forEach(function(d) {
 </script>
 <script>
 (function () {
-  function polishGlobooStrict() {
-    var headerBtns = Array.from(document.querySelectorAll('header button, header a, nav button, nav a'));
-    var loginBtn = headerBtns.find(function (el) {
-      return /^(client\s*login|login\s*\/\s*sign\s*up)$/i.test((el.textContent || '').trim());
-    });
-    var launchBtn = headerBtns.find(function (el) {
-      return /^launch\s*engine$/i.test((el.textContent || '').trim());
-    });
-
-    // 1. Hide "Launch Engine" permanently
-    if (launchBtn) {
-      launchBtn.style.display = 'none';
-    }
-
-    // 2. Keep top-right button VISIBLE as "Login / Sign Up" & open the 4-field Registration + glb-live Key modal
-    if (loginBtn) {
-      loginBtn.style.display = 'inline-flex';
-      loginBtn.textContent = 'Login / Sign Up';
-      if (loginBtn.tagName === 'A') loginBtn.removeAttribute('href');
-
-      if (!loginBtn.dataset.regModalBound) {
-        loginBtn.dataset.regModalBound = 'true';
-        loginBtn.addEventListener('click', function (e) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          // Hide old 1-field portal modal if it opened
-          document.querySelectorAll('div').forEach(function (d) {
-            if (d.children.length > 0 && /ZERO-TRUST ENTERPRISE PORTAL/i.test(d.textContent || '') && d.textContent.length < 350) {
-              var overlay = d.closest('[style*="fixed"]') || d.parentElement;
-              if (overlay) overlay.style.display = 'none';
-            }
-          });
-          // Trigger the 4-field Registration + glb-live Key modal
-          var regTrigger = Array.from(document.querySelectorAll('button, a')).find(function (b) {
-            return /start\s*14-day\s*free\s*pilot|get\s*license|request\s*license/i.test((b.textContent || '').trim());
-          });
-          if (regTrigger) regTrigger.click();
-        }, true);
-      }
-    }
-
-    // 3. Remove ONLY the word "CLIENT" from modal & drawer headings
-    document.querySelectorAll('h1, h2, h3, h4, div, span, p, button, a').forEach(function (el) {
-      if (el.children.length === 0) {
-        var t = el.textContent || '';
-        if (/ENTERPRISE\s+CLIENT\s+REGISTRATION/i.test(t)) {
-          el.textContent = t.replace(/CLIENT\s+/i, '');
-        } else if (/1\.\s*CLIENT\s+ACCOUNT\s+LOGIN/i.test(t)) {
-          el.textContent = t.replace(/CLIENT\s+/i, '');
-        } else if (/3\.\s*PRIVATE\s+CLIENT\s+DOCUMENT/i.test(t)) {
-          el.textContent = t.replace(/CLIENT\s+/i, '');
-        } else if (/Access\s*\/\s*Load\s*Client\s*Vault/i.test(t)) {
-          el.textContent = t.replace(/Client\s+/i, '');
-        }
+  function polishGlobooFinal() {
+    // 1. Header buttons: rename "Client Login" -> "Login / Sign Up" & hide "Launch Engine"
+    document.querySelectorAll('button, a').forEach(function (el) {
+      var txt = (el.textContent || '').trim();
+      if (/^client\s*login$/i.test(txt)) {
+        el.textContent = 'Login / Sign Up';
+      } else if (/^launch\s*engine$/i.test(txt)) {
+        el.style.display = 'none';
       }
     });
 
-    // 4. Footer: replace "Muhammad Owais" with "Owais M."
+    // 2. Replace "ENTERPRISE CLIENT REGISTRATION", "CLIENT" in drawer, and "Muhammad Owais" in footer
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
     var node;
     while ((node = walker.nextNode())) {
-      if (node.nodeValue && /Muhammad\s+Owais/i.test(node.nodeValue)) {
-        node.nodeValue = node.nodeValue.replace(/Muhammad\s+Owais/gi, 'Owais M.');
+      var v = node.nodeValue;
+      if (!v) continue;
+      if (/ENTERPRISE\s+CLIENT\s+REGISTRATION/i.test(v)) {
+        node.nodeValue = v.replace(/CLIENT\s+/i, '');
+      } else if (/1\.\s*CLIENT\s+ACCOUNT\s+LOGIN/i.test(v)) {
+        node.nodeValue = v.replace(/CLIENT\s+/i, '');
+      } else if (/3\.\s*PRIVATE\s+CLIENT\s+DOCUMENT/i.test(v)) {
+        node.nodeValue = v.replace(/CLIENT\s+/i, '');
+      } else if (/Access\s*\/\s*Load\s*Client\s*Vault/i.test(v)) {
+        node.nodeValue = v.replace(/Client\s+/i, '');
+      } else if (/Muhammad\s+Owais/i.test(v)) {
+        node.nodeValue = v.replace(/Muhammad\s+Owais/gi, 'Owais M.');
       }
     }
   }
 
-  polishGlobooStrict();
-  new MutationObserver(polishGlobooStrict).observe(document.body, { childList: true, subtree: true });
-  setInterval(polishGlobooStrict, 400);
+  polishGlobooFinal();
+  new MutationObserver(polishGlobooFinal).observe(document.body, { childList: true, subtree: true });
+  setInterval(polishGlobooFinal, 400);
 })();
 </script>
 
