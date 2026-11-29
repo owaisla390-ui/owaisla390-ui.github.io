@@ -2934,42 +2934,48 @@ document.querySelectorAll('div').forEach(function(d) {
 <script>
 (function () {
   function polishGlobooStrict() {
-    var clientLoginBtn = null;
-    var launchEngineBtn = null;
-
-    document.querySelectorAll('button, a').forEach(function (el) {
-      var txt = (el.textContent || '').trim();
-      if (/^(client\s*login|login\s*\/\s*sign\s*up)$/i.test(txt)) {
-        clientLoginBtn = el;
-      } else if (/^launch\s*engine$/i.test(txt)) {
-        launchEngineBtn = el;
-      } else if (/^access\s*\/\s*load\s*client\s*vault/i.test(txt)) {
-        el.textContent = el.textContent.replace(/client\s+/i, '');
-      }
+    var headerBtns = Array.from(document.querySelectorAll('header button, header a, nav button, nav a'));
+    var loginBtn = headerBtns.find(function (el) {
+      return /^(client\s*login|login\s*\/\s*sign\s*up)$/i.test((el.textContent || '').trim());
+    });
+    var launchBtn = headerBtns.find(function (el) {
+      return /^launch\s*engine$/i.test((el.textContent || '').trim());
     });
 
-    // Keep "Launch Engine" as the visible "Login / Sign Up" button (it opens the 4-field Registration + glb-live Key modal)
-    // and prevent "#sb" anchor jump so it stays at top & opens the modal cleanly!
-    if (launchEngineBtn) {
-      launchEngineBtn.style.display = '';
-      launchEngineBtn.textContent = 'Login / Sign Up';
-      if (launchEngineBtn.tagName === 'A') {
-        launchEngineBtn.removeAttribute('href');
-        launchEngineBtn.style.cursor = 'pointer';
-      }
-      if (!launchEngineBtn.dataset.noJumpBound) {
-        launchEngineBtn.dataset.noJumpBound = 'true';
-        launchEngineBtn.addEventListener('click', function (e) {
-          if (launchEngineBtn.tagName === 'A') e.preventDefault();
+    // 1. Hide "Launch Engine" permanently
+    if (launchBtn) {
+      launchBtn.style.display = 'none';
+    }
+
+    // 2. Keep top-right button VISIBLE as "Login / Sign Up" & open the 4-field Registration + glb-live Key modal
+    if (loginBtn) {
+      loginBtn.style.display = 'inline-flex';
+      loginBtn.textContent = 'Login / Sign Up';
+      if (loginBtn.tagName === 'A') loginBtn.removeAttribute('href');
+
+      if (!loginBtn.dataset.regModalBound) {
+        loginBtn.dataset.regModalBound = 'true';
+        loginBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          // Hide old 1-field portal modal if it opened
+          document.querySelectorAll('div').forEach(function (d) {
+            if (d.children.length > 0 && /ZERO-TRUST ENTERPRISE PORTAL/i.test(d.textContent || '') && d.textContent.length < 350) {
+              var overlay = d.closest('[style*="fixed"]') || d.parentElement;
+              if (overlay) overlay.style.display = 'none';
+            }
+          });
+          // Trigger the 4-field Registration + glb-live Key modal
+          var regTrigger = Array.from(document.querySelectorAll('button, a')).find(function (b) {
+            return /start\s*14-day\s*free\s*pilot|get\s*license|request\s*license/i.test((b.textContent || '').trim());
+          });
+          if (regTrigger) regTrigger.click();
         }, true);
       }
     }
-    if (clientLoginBtn && clientLoginBtn !== launchEngineBtn) {
-      clientLoginBtn.style.display = 'none';
-    }
 
-    // Remove ONLY the word "CLIENT" from modal & drawer headings
-    document.querySelectorAll('h1, h2, h3, h4, div, span, p').forEach(function (el) {
+    // 3. Remove ONLY the word "CLIENT" from modal & drawer headings
+    document.querySelectorAll('h1, h2, h3, h4, div, span, p, button, a').forEach(function (el) {
       if (el.children.length === 0) {
         var t = el.textContent || '';
         if (/ENTERPRISE\s+CLIENT\s+REGISTRATION/i.test(t)) {
@@ -2978,11 +2984,13 @@ document.querySelectorAll('div').forEach(function(d) {
           el.textContent = t.replace(/CLIENT\s+/i, '');
         } else if (/3\.\s*PRIVATE\s+CLIENT\s+DOCUMENT/i.test(t)) {
           el.textContent = t.replace(/CLIENT\s+/i, '');
+        } else if (/Access\s*\/\s*Load\s*Client\s*Vault/i.test(t)) {
+          el.textContent = t.replace(/Client\s+/i, '');
         }
       }
     });
 
-    // Footer: replace "Muhammad Owais" with "Owais M." without touching the link
+    // 4. Footer: replace "Muhammad Owais" with "Owais M."
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
     var node;
     while ((node = walker.nextNode())) {
@@ -2997,6 +3005,7 @@ document.querySelectorAll('div').forEach(function(d) {
   setInterval(polishGlobooStrict, 400);
 })();
 </script>
+
 
 
 
