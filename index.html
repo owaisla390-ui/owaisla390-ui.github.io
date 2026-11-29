@@ -2931,47 +2931,7 @@ document.querySelectorAll('div').forEach(function(d) {
   setInterval(upgradeL5QuorumModal, 400);
 })();
 </script>
-<script>
-(function () {
-  function polishGlobooUI() {
-    // 1. Replace "Client Login" button with "Login / Sign Up" & remove "Launch Engine" button
-    document.querySelectorAll('button, a').forEach(function (el) {
-      var txt = (el.textContent || '').trim();
-      if (/^client\s*login$/i.test(txt)) {
-        el.textContent = 'Login / Sign Up';
-      }
-      if (/^launch\s*engine$/i.test(txt)) {
-        el.style.display = 'none';
-      }
-    });
 
-    // 2. Remove "Client" word inside the Login Modal heading
-    document.querySelectorAll('h1, h2, h3, h4, div, span, p').forEach(function (el) {
-      if (el.children.length === 0) {
-        var t = (el.textContent || '').trim();
-        if (/client\s*login/i.test(t)) {
-          el.textContent = t.replace(/client\s*login/gi, 'Portal Login');
-        } else if (/client\s*portal/i.test(t)) {
-          el.textContent = t.replace(/client\s*portal/gi, 'Enterprise Portal');
-        } else if (/client\s*access/i.test(t)) {
-          el.textContent = t.replace(/client\s*access/gi, 'Enterprise Access');
-        }
-      }
-    });
-
-    // 3. Replace "Muhammad Owais" with "Owais M." in Footer / Links
-    document.querySelectorAll('footer a, footer span, footer p, a').forEach(function (el) {
-      if (el.children.length === 0 && /muhammad\s*owais/i.test(el.textContent || '')) {
-        el.textContent = el.textContent.replace(/muhammad\s*owais/gi, 'Owais M.');
-      }
-    });
-  }
-
-  polishGlobooUI();
-  new MutationObserver(polishGlobooUI).observe(document.body, { childList: true, subtree: true });
-  setInterval(polishGlobooUI, 400);
-})();
-</script>
 
 
 
