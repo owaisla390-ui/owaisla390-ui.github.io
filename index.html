@@ -2934,20 +2934,41 @@ document.querySelectorAll('div').forEach(function(d) {
 <script>
 (function () {
   function polishGlobooStrict() {
-    // 1. Keep "Client Login" visible (opens Registration + glb-live Key modal) & rename it "Login / Sign Up"; hide "Launch Engine"
+    var clientLoginBtn = null;
+    var launchEngineBtn = null;
+
     document.querySelectorAll('button, a').forEach(function (el) {
       var txt = (el.textContent || '').trim();
-      if (/^client\s*login$/i.test(txt)) {
-        el.style.display = '';
-        el.textContent = 'Login / Sign Up';
+      if (/^(client\s*login|login\s*\/\s*sign\s*up)$/i.test(txt)) {
+        clientLoginBtn = el;
       } else if (/^launch\s*engine$/i.test(txt)) {
-        el.style.display = 'none';
+        launchEngineBtn = el;
       } else if (/^access\s*\/\s*load\s*client\s*vault/i.test(txt)) {
         el.textContent = el.textContent.replace(/client\s+/i, '');
       }
     });
 
-    // 2. Remove ONLY the word "CLIENT" from modal & drawer headings
+    // Keep "Launch Engine" as the visible "Login / Sign Up" button (it opens the 4-field Registration + glb-live Key modal)
+    // and prevent "#sb" anchor jump so it stays at top & opens the modal cleanly!
+    if (launchEngineBtn) {
+      launchEngineBtn.style.display = '';
+      launchEngineBtn.textContent = 'Login / Sign Up';
+      if (launchEngineBtn.tagName === 'A') {
+        launchEngineBtn.removeAttribute('href');
+        launchEngineBtn.style.cursor = 'pointer';
+      }
+      if (!launchEngineBtn.dataset.noJumpBound) {
+        launchEngineBtn.dataset.noJumpBound = 'true';
+        launchEngineBtn.addEventListener('click', function (e) {
+          if (launchEngineBtn.tagName === 'A') e.preventDefault();
+        }, true);
+      }
+    }
+    if (clientLoginBtn && clientLoginBtn !== launchEngineBtn) {
+      clientLoginBtn.style.display = 'none';
+    }
+
+    // Remove ONLY the word "CLIENT" from modal & drawer headings
     document.querySelectorAll('h1, h2, h3, h4, div, span, p').forEach(function (el) {
       if (el.children.length === 0) {
         var t = el.textContent || '';
@@ -2961,7 +2982,7 @@ document.querySelectorAll('div').forEach(function(d) {
       }
     });
 
-    // 3. Footer: replace "Muhammad Owais" with "Owais M." without touching the link
+    // Footer: replace "Muhammad Owais" with "Owais M." without touching the link
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
     var node;
     while ((node = walker.nextNode())) {
@@ -2976,6 +2997,7 @@ document.querySelectorAll('div').forEach(function(d) {
   setInterval(polishGlobooStrict, 400);
 })();
 </script>
+
 
 
 
