@@ -2847,17 +2847,14 @@ document.querySelectorAll('div').forEach(function(d) {
 <script>
 (function() {
   function upgradeL5QuorumModal() {
-    const modals = Array.from(document.querySelectorAll('div, section')).filter(el =>
-      el.textContent.includes('L5 CFO ASYMMETRIC QUORUM CONSOLE') &&
-      el.textContent.includes('tx_9948_wire_q4') &&
-      !el.dataset.l5Upgraded
-    );
-    const modal = modals.sort((a, b) => a.textContent.length - b.textContent.length)[0];
-    if (!modal) return;
-    modal.dataset.l5Upgraded = 'true';
+    if (document.getElementById('l5-quorum-upgrade-box')) return;
+    const actionBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Sign & Approve'));
+    if (!actionBtn || !actionBtn.parentNode) return;
+    const modal = actionBtn.closest('div');
+    if (!modal || !document.body.textContent.includes('tx_9948_wire_q4')) return;
 
-    // 1. Inject 1-of-2 Executive Failover Signer Selector + Live 10:00 Fail-Closed TTL Bar
     const controlBox = document.createElement('div');
+    controlBox.id = 'l5-quorum-upgrade-box';
     controlBox.style.cssText = 'margin:10px 0;padding:10px 12px;border-radius:10px;background:rgba(15,23,42,0.85);border:1px solid rgba(56,189,248,0.35);font-size:12px;color:#e2e8f0;';
     controlBox.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
@@ -2873,25 +2870,17 @@ document.querySelectorAll('div').forEach(function(d) {
         <button id="l5-sim-timeout" type="button" style="background:rgba(239,68,68,0.18);color:#fca5a5;border:1px solid rgba(239,68,68,0.45);border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer;">Simulate 10m Timeout</button>
       </div>
     `;
+    actionBtn.parentNode.insertBefore(controlBox, actionBtn);
 
-    const actionBtn = Array.from(modal.querySelectorAll('button')).find(b => b.textContent.includes('Sign & Approve'));
-    if (actionBtn && actionBtn.parentNode) {
-      actionBtn.parentNode.insertBefore(controlBox, actionBtn);
-    }
-
-    // 2. Live Countdown Timer + Fail-Closed Auto-Cancel Simulation
-    let secondsLeft = 599;
-    let isResolved = false;
+    let secondsLeft = 599, isResolved = false;
     const ttlBadge = controlBox.querySelector('#l5-ttl-badge');
     const signerSelect = controlBox.querySelector('#l5-signer-select');
     const timeoutBtn = controlBox.querySelector('#l5-sim-timeout');
 
     const timer = setInterval(() => {
-      if (isResolved || !document.body.contains(modal)) { clearInterval(timer); return; }
+      if (isResolved || !document.body.contains(controlBox)) { clearInterval(timer); return; }
       secondsLeft = Math.max(0, secondsLeft - 1);
-      const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
-      const s = String(secondsLeft % 60).padStart(2, '0');
-      ttlBadge.textContent = `TTL: ${m}:${s}`;
+      ttlBadge.textContent = `TTL: ${String(Math.floor(secondsLeft / 60)).padStart(2, '0')}:${String(secondsLeft % 60).padStart(2, '0')}`;
       if (secondsLeft === 0) triggerAutoCancel();
     }, 1000);
 
@@ -2902,47 +2891,41 @@ document.querySelectorAll('div').forEach(function(d) {
       ttlBadge.textContent = 'TTL: 00:00 (EXPIRED)';
       ttlBadge.style.color = '#f87171';
       ttlBadge.style.borderColor = 'rgba(239,68,68,0.5)';
-      const statusBox = Array.from(modal.querySelectorAll('div')).find(d => d.textContent.includes('STATUS:'));
+      const statusBox = Array.from(document.querySelectorAll('div')).find(d => d.textContent.includes('STATUS: BLOCKED'));
       if (statusBox) {
         statusBox.innerHTML = `<div style="font-weight:700;color:#f87171;">STATUS: EXPIRED_AUTO_CANCELLED (Fail-Closed TTL)</div><div style="font-size:11px;color:#fca5a5;margin-top:2px;">10-minute executive window elapsed; idempotency lock released. Agent must re-initiate.</div>`;
       }
-      if (actionBtn) {
-        actionBtn.textContent = 'Transaction Auto-Cancelled (TTL Expired)';
-        actionBtn.disabled = true;
-        actionBtn.style.opacity = '0.55';
-      }
+      actionBtn.textContent = 'Transaction Auto-Cancelled (TTL Expired)';
+      actionBtn.disabled = true;
+      actionBtn.style.opacity = '0.55';
       timeoutBtn.disabled = true;
     }
 
     timeoutBtn.addEventListener('click', triggerAutoCancel);
-
-    if (actionBtn) {
-      actionBtn.addEventListener('click', () => {
-        if (isResolved) return;
-        isResolved = true;
-        clearInterval(timer);
-        const chosenSigner = signerSelect.value;
-        ttlBadge.textContent = 'SEALED WITHIN TTL ✓';
-        ttlBadge.style.color = '#34d399';
-        ttlBadge.style.borderColor = 'rgba(16,185,129,0.5)';
-        setTimeout(() => {
-          const statusBox = Array.from(modal.querySelectorAll('div')).find(d => d.textContent.includes('STATUS:'));
-          if (statusBox && !statusBox.textContent.includes('Authorized Signer:')) {
-            const note = document.createElement('div');
-            note.style.cssText = 'font-size:11px;color:#6ee7b7;margin-top:4px;';
-            note.textContent = `Authorized Signer: ${chosenSigner} • Policy: 1-of-2 Quorum`;
-            statusBox.appendChild(note);
-          }
-        }, 60);
-      });
-    }
+    actionBtn.addEventListener('click', () => {
+      if (isResolved) return;
+      isResolved = true;
+      clearInterval(timer);
+      ttlBadge.textContent = 'SEALED WITHIN TTL ✓';
+      ttlBadge.style.color = '#34d399';
+      ttlBadge.style.borderColor = 'rgba(16,185,129,0.5)';
+      setTimeout(() => {
+        const statusBox = Array.from(document.querySelectorAll('div')).find(d => d.textContent.includes('STATUS: APPROVED'));
+        if (statusBox && !statusBox.textContent.includes('Authorized Signer:')) {
+          const note = document.createElement('div');
+          note.style.cssText = 'font-size:11px;color:#6ee7b7;margin-top:4px;';
+          note.textContent = `Authorized Signer: ${signerSelect.value} • Policy: 1-of-2 Quorum`;
+          statusBox.appendChild(note);
+        }
+      }, 60);
+    });
   }
 
-  const observer = new MutationObserver(upgradeL5QuorumModal);
-  observer.observe(document.body, { childList: true, subtree: true });
-  setInterval(upgradeL5QuorumModal, 500);
+  new MutationObserver(upgradeL5QuorumModal).observe(document.body, { childList: true, subtree: true });
+  setInterval(upgradeL5QuorumModal, 400);
 })();
-</script>
+ </script>
+
 
 
 
