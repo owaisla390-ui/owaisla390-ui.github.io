@@ -2976,13 +2976,27 @@ document.addEventListener('click', function (e) {
   if (/^login\s*\/\s*sign\s*up$/i.test((btn.textContent || '').trim())) {
     e.preventDefault();
     e.stopImmediatePropagation();
+    // 1. Find the 4-field Registration modal directly in the DOM and open it
+    var regTitle = Array.from(document.querySelectorAll('h1, h2, h3, h4, div, span')).find(function (el) {
+      return /ENTERPRISE\s+(CLIENT\s+)?REGISTRATION/i.test((el.textContent || '').trim()) && el.children.length === 0;
+    });
+    if (regTitle) {
+      var overlay = regTitle.closest('[style*="fixed"], .fixed, [role="dialog"]') || regTitle.parentElement.parentElement.parentElement;
+      if (overlay) {
+        overlay.style.display = 'flex';
+        overlay.classList.remove('hidden');
+        return;
+      }
+    }
+    // 2. Fallback: trigger any Free Pilot / Register button
     var openReg = Array.from(document.querySelectorAll('button, a')).find(function (b) {
-      return /14.*free\s*pilot/i.test((b.textContent || '').trim());
+      return /free\s*pilot|register\s*&/i.test((b.textContent || '').trim());
     });
     if (openReg) openReg.click();
   }
 }, true);
 </script>
+
 
 
 
