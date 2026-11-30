@@ -2970,32 +2970,62 @@ document.querySelectorAll('div').forEach(function(d) {
 })();
 </script>
 <script>
-document.addEventListener('click', function (e) {
-  var btn = e.target.closest('button, a');
-  if (!btn) return;
-  if (/^login\s*\/\s*sign\s*up$/i.test((btn.textContent || '').trim())) {
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    // 1. Find the 4-field Registration modal directly in the DOM and open it
-    var regTitle = Array.from(document.querySelectorAll('h1, h2, h3, h4, div, span')).find(function (el) {
-      return /ENTERPRISE\s+(CLIENT\s+)?REGISTRATION/i.test((el.textContent || '').trim()) && el.children.length === 0;
-    });
-    if (regTitle) {
-      var overlay = regTitle.closest('[style*="fixed"], .fixed, [role="dialog"]') || regTitle.parentElement.parentElement.parentElement;
-      if (overlay) {
-        overlay.style.display = 'flex';
-        overlay.classList.remove('hidden');
-        return;
+(function () {
+  function removeLaunchBtn() {
+    document.querySelectorAll('button, a').forEach(function (el) {
+      if (/^launch\s*engine$/i.test((el.textContent || '').trim())) {
+        el.remove();
       }
-    }
-    // 2. Fallback: trigger any Free Pilot / Register button
-    var openReg = Array.from(document.querySelectorAll('button, a')).find(function (b) {
-      return /free\s*pilot|register\s*&/i.test((b.textContent || '').trim());
     });
-    if (openReg) openReg.click();
   }
-}, true);
+  removeLaunchBtn();
+  setInterval(removeLaunchBtn, 400);
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('button, a');
+    if (!btn) return;
+    if (/^login\s*\/\s*sign\s*up$/i.test((btn.textContent || '').trim())) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      // 1. Find the "Start 14-Day Free Pilot" button & run its exact inline onclick or click
+      var pilotBtn = Array.from(document.querySelectorAll('button, a')).find(function (b) {
+        return /14.*free\s*pilot/i.test((b.textContent || '').trim());
+      });
+      if (pilotBtn) {
+        var inlineFn = pilotBtn.getAttribute('onclick');
+        if (inlineFn) {
+          try { new Function(inlineFn).call(pilotBtn); } catch (err) {}
+        } else {
+          pilotBtn.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+        }
+      }
+
+      // 2. Also force-show the 4-field Registration modal in case it uses CSS classes/opacity
+      setTimeout(function () {
+        var regEl = Array.from(document.querySelectorAll('*')).find(function (el) {
+          return el.children.length === 0 && /ENTERPRISE\s+(CLIENT\s+)?REGISTRATION/i.test((el.textContent || '').trim());
+        });
+        if (regEl) {
+          var box = regEl;
+          for (var i = 0; i < 6 && box && box !== document.body; i++) {
+            var st = window.getComputedStyle(box);
+            if (st.position === 'fixed' || st.display === 'none' || st.opacity === '0' || st.visibility === 'hidden') {
+              box.style.display = 'flex';
+              box.style.opacity = '1';
+              box.style.visibility = 'visible';
+              box.style.pointerEvents = 'auto';
+              box.classList.remove('hidden', 'opacity-0', 'pointer-events-none', 'invisible');
+            }
+            box = box.parentElement;
+          }
+        }
+      }, 30);
+    }
+  }, true);
+})();
 </script>
+
 
 
 
