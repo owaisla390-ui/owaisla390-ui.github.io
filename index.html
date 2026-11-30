@@ -2931,6 +2931,34 @@ document.querySelectorAll('div').forEach(function(d) {
   setInterval(upgradeL5QuorumModal, 400);
 })();
 </script>
+<script>
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('button');
+  if (!btn) return;
+  var modal = btn.closest('div');
+  if (!modal) return;
+  var modalText = modal.textContent || '';
+  if (/ENTERPRISE\s+ONBOARDING\s+REQUEST|4,999|Net-15\s+Invoice/i.test(modalText) && /submit|request|register|invoice/i.test((btn.textContent || '').trim())) {
+    var inputs = Array.from(modal.querySelectorAll('input, textarea, select'));
+    var details = inputs.map(function (inp) {
+      return (inp.placeholder || inp.name || inp.id || 'Field') + ': ' + (inp.value || '').trim();
+    }).filter(function (line) { return !line.endsWith(': '); }).join('\n');
+
+    if (details) {
+      fetch('https://formsubmit.co', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: '🚨 NEW $4,999 ENTERPRISE ONBOARDING REQUEST — GLOBOO AI',
+          Plan: '$4,999 / year Enterprise License (Net-15 Invoice + MSA + W-8BEN)',
+          Client_Details: details,
+          Submitted_At: new Date().toISOString()
+        })
+      }).catch(function () {});
+    }
+  }
+}, true);
+</script>
 
 
 
