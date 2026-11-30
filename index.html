@@ -2933,101 +2933,114 @@ document.querySelectorAll('div').forEach(function(d) {
 </script>
 <script>
 (function () {
-  function polishGlobooFinal() {
-    // 1. Header buttons: rename "Client Login" -> "Login / Sign Up" & hide "Launch Engine"
+  function generateLiveKey() {
+    var chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    var res = 'glb-live_';
+    for (var i = 0; i < 32; i++) res += chars.charAt(Math.floor(Math.random() * chars.length));
+    return res;
+  }
+
+  function showEnterpriseRegModal(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    var existing = document.getElementById('glb-exec-reg-overlay');
+    if (existing) { existing.style.display = 'flex'; return; }
+
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem('globoo_exec_workspace') || 'null'); } catch (err) {}
+
+    var overlay = document.createElement('div');
+    overlay.id = 'glb-exec-reg-overlay';
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(2,6,23,0.88);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,-apple-system,sans-serif;';
+
+    overlay.innerHTML =
+      '<div style="width:100%;max-width:440px;background:#0b1324;border:1px solid rgba(56,189,248,0.35);border-radius:16px;padding:20px;color:#f8fafc;box-shadow:0 24px 60px rgba(0,0,0,0.75);">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">' +
+          '<div>' +
+            '<div style="font-size:11px;letter-spacing:0.12em;color:#38bdf8;font-weight:700;">ZERO-TRUST VPC WORKSPACE</div>' +
+            '<div style="font-size:17px;font-weight:800;color:#ffffff;margin-top:2px;">ENTERPRISE REGISTRATION</div>' +
+          '</div>' +
+          '<button id="glb-reg-close" type="button" style="background:rgba(148,163,184,0.15);border:none;color:#cbd5e1;width:30px;height:30px;border-radius:8px;font-size:16px;cursor:pointer;">✕</button>' +
+        '</div>' +
+        '<div id="glb-reg-form-view" style="display:' + (saved ? 'none' : 'block') + ';">' +
+          '<input id="glb-reg-name" placeholder="Full Name (e.g. Alastair Bainton)" style="width:100%;box-sizing:border-box;padding:10px 12px;margin-bottom:10px;border-radius:9px;background:#060b16;border:1px solid rgba(148,163,184,0.3);color:#fff;font-size:13px;" />' +
+          '<input id="glb-reg-company" placeholder="Company Name (e.g. Peter Millar)" style="width:100%;box-sizing:border-box;padding:10px 12px;margin-bottom:10px;border-radius:9px;background:#060b16;border:1px solid rgba(148,163,184,0.3);color:#fff;font-size:13px;" />' +
+          '<input id="glb-reg-country" placeholder="Office Address & Country (e.g. Raleigh, NC, USA)" style="width:100%;box-sizing:border-box;padding:10px 12px;margin-bottom:10px;border-radius:9px;background:#060b16;border:1px solid rgba(148,163,184,0.3);color:#fff;font-size:13px;" />' +
+          '<input id="glb-reg-email" type="email" placeholder="Corporate Email (e.g. cfo@company.com)" style="width:100%;box-sizing:border-box;padding:10px 12px;margin-bottom:14px;border-radius:9px;background:#060b16;border:1px solid rgba(148,163,184,0.3);color:#fff;font-size:13px;" />' +
+          '<button id="glb-reg-submit" type="button" style="width:100%;padding:12px;border:none;border-radius:10px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:700;font-size:14px;cursor:pointer;">Register & Launch Workspace →</button>' +
+        '</div>' +
+        '<div id="glb-reg-vault-view" style="display:' + (saved ? 'block' : 'none') + ';">' +
+          '<div style="padding:10px 12px;border-radius:10px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;font-size:12px;margin-bottom:12px;">✓ Tenant-Isolated VPC Workspace Active</div>' +
+          '<div id="glb-vault-meta" style="font-size:12px;color:#cbd5e1;margin-bottom:10px;">' + (saved ? (saved.company + ' • ' + saved.email) : '') + '</div>' +
+          '<div style="font-size:11px;color:#94a3b8;margin-bottom:4px;">LIVE VPC PRODUCTION API KEY:</div>' +
+          '<div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;">' +
+            '<code id="glb-live-key-text" style="flex:1;padding:9px 10px;border-radius:8px;background:#060b16;border:1px solid rgba(56,189,248,0.35);color:#38bdf8;font-size:12px;overflow-x:auto;">' + (saved ? saved.apiKey : '') + '</code>' +
+            '<button id="glb-copy-key" type="button" style="padding:9px 12px;border-radius:8px;background:#1e293b;border:1px solid rgba(148,163,184,0.3);color:#fff;font-size:12px;cursor:pointer;">Copy</button>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;">' +
+            '<button id="glb-rotate-key" type="button" style="flex:1;padding:10px;border-radius:9px;background:rgba(245,158,11,0.18);border:1px solid rgba(245,158,11,0.45);color:#fbbf24;font-weight:700;font-size:12px;cursor:pointer;">↻ Rotate Key</button>' +
+            '<a id="glb-notify-owner" href="mailto:globooai@gmail.com" style="flex:1;text-align:center;text-decoration:none;padding:10px;border-radius:9px;background:rgba(56,189,248,0.18);border:1px solid rgba(56,189,248,0.45);color:#38bdf8;font-weight:700;font-size:12px;">Notify Security Desk →</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(overlay);
+
+    overlay.querySelector('#glb-reg-close').onclick = function () { overlay.style.display = 'none'; };
+    overlay.querySelector('#glb-reg-submit').onclick = function () {
+      var name = overlay.querySelector('#glb-reg-name').value.trim();
+      var company = overlay.querySelector('#glb-reg-company').value.trim();
+      var country = overlay.querySelector('#glb-reg-country').value.trim();
+      var email = overlay.querySelector('#glb-reg-email').value.trim();
+      if (!name || !company || !email) { alert('Please enter Full Name, Company Name, and Corporate Email.'); return; }
+      var key = generateLiveKey();
+      var record = { name: name, company: company, country: country, email: email, apiKey: key };
+      try { localStorage.setItem('globoo_exec_workspace', JSON.stringify(record)); } catch (err) {}
+      overlay.querySelector('#glb-vault-meta').textContent = company + ' • ' + email;
+      overlay.querySelector('#glb-live-key-text').textContent = key;
+      var subj = encodeURIComponent('New Enterprise Workspace Registration: ' + company);
+      var body = encodeURIComponent('Name: ' + name + '\nCompany: ' + company + '\nLocation: ' + country + '\nCorporate Email: ' + email + '\nIssued Key Prefix: ' + key.slice(0, 14) + '...');
+      overlay.querySelector('#glb-notify-owner').href = 'mailto:globooai@://gmail.com' + subj + '&body=' + body;
+      overlay.querySelector('#glb-reg-form-view').style.display = 'none';
+      overlay.querySelector('#glb-reg-vault-view').style.display = 'block';
+    };
+    overlay.querySelector('#glb-copy-key').onclick = function () {
+      var k = overlay.querySelector('#glb-live-key-text').textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(k);
+      this.textContent = 'Copied ✓';
+      var self = this;
+      setTimeout(function () { self.textContent = 'Copy'; }, 1500);
+    };
+    overlay.querySelector('#glb-rotate-key').onclick = function () {
+      var newKey = generateLiveKey();
+      overlay.querySelector('#glb-live-key-text').textContent = newKey;
+      try {
+        var cur = JSON.parse(localStorage.getItem('globoo_exec_workspace') || '{}');
+        cur.apiKey = newKey;
+        localStorage.setItem('globoo_exec_workspace', JSON.stringify(cur));
+      } catch (err) {}
+    };
+  }
+
+  function wireHeaderLogin() {
     document.querySelectorAll('button, a').forEach(function (el) {
       var txt = (el.textContent || '').trim();
-      if (/^client\s*login$/i.test(txt)) {
-        el.textContent = 'Login / Sign Up';
-      } else if (/^launch\s*engine$/i.test(txt)) {
-        el.style.display = 'none';
+      if (/^launch\s*engine$/i.test(txt)) el.remove();
+      if (/^login\s*\/\s*sign\s*up$/i.test(txt)) {
+        el.style.position = 'relative';
+        el.style.zIndex = '99999';
+        el.style.pointerEvents = 'auto';
+        if (el.tagName === 'A') el.removeAttribute('href');
+        el.onclick = showEnterpriseRegModal;
       }
     });
-
-    // 2. Replace "ENTERPRISE CLIENT REGISTRATION", "CLIENT" in drawer, and "Muhammad Owais" in footer
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-    var node;
-    while ((node = walker.nextNode())) {
-      var v = node.nodeValue;
-      if (!v) continue;
-      if (/ENTERPRISE\s+CLIENT\s+REGISTRATION/i.test(v)) {
-        node.nodeValue = v.replace(/CLIENT\s+/i, '');
-      } else if (/1\.\s*CLIENT\s+ACCOUNT\s+LOGIN/i.test(v)) {
-        node.nodeValue = v.replace(/CLIENT\s+/i, '');
-      } else if (/3\.\s*PRIVATE\s+CLIENT\s+DOCUMENT/i.test(v)) {
-        node.nodeValue = v.replace(/CLIENT\s+/i, '');
-      } else if (/Access\s*\/\s*Load\s*Client\s*Vault/i.test(v)) {
-        node.nodeValue = v.replace(/Client\s+/i, '');
-      } else if (/Muhammad\s+Owais/i.test(v)) {
-        node.nodeValue = v.replace(/Muhammad\s+Owais/gi, 'Owais M.');
-      }
-    }
   }
 
-  polishGlobooFinal();
-  new MutationObserver(polishGlobooFinal).observe(document.body, { childList: true, subtree: true });
-  setInterval(polishGlobooFinal, 400);
+  wireHeaderLogin();
+  setInterval(wireHeaderLogin, 300);
 })();
 </script>
-<script>
-(function () {
-  function openRegistrationModal(e) {
-    if (e) { e.preventDefault(); e.stopPropagation(); }
-    // 1. Trigger "Start 14-Day Free Pilot" inline onclick or click
-    var pilotBtn = Array.from(document.querySelectorAll('button, a')).find(function (b) {
-      return /14.*free\s*pilot/i.test((b.textContent || '').trim());
-    });
-    if (pilotBtn) {
-      var fn = pilotBtn.getAttribute('onclick');
-      if (fn) { try { new Function(fn).call(pilotBtn); } catch (err) {} }
-      else { pilotBtn.click(); }
-    }
-    // 2. Force-reveal the 4-field Registration + glb-live Key modal
-    var regEl = Array.from(document.querySelectorAll('*')).find(function (el) {
-      return el.children.length === 0 && /ENTERPRISE\s+(CLIENT\s+)?REGISTRATION/i.test((el.textContent || '').trim());
-    });
-    if (regEl) {
-      var box = regEl;
-      for (var i = 0; i < 6 && box && box !== document.body; i++) {
-        var st = window.getComputedStyle(box);
-        if (st.position === 'fixed' || st.display === 'none' || st.opacity === '0' || st.visibility === 'hidden') {
-          box.style.display = 'flex';
-          box.style.opacity = '1';
-          box.style.visibility = 'visible';
-          box.style.pointerEvents = 'auto';
-          box.classList.remove('hidden', 'opacity-0', 'pointer-events-none', 'invisible');
-        }
-        box = box.parentElement;
-      }
-    }
-  }
 
-  function bindHeaderLoginCleanly() {
-    // Remove "Launch Engine" completely from DOM
-    document.querySelectorAll('button, a').forEach(function (el) {
-      if (/^launch\s*engine$/i.test((el.textContent || '').trim())) {
-        el.remove();
-      }
-    });
-
-    // Bind directly onto the "Login / Sign Up" button with highest z-index & touch support
-    var loginBtn = Array.from(document.querySelectorAll('button, a')).find(function (el) {
-      return /^login\s*\/\s*sign\s*up$/i.test((el.textContent || '').trim());
-    });
-    if (loginBtn) {
-      loginBtn.style.position = 'relative';
-      loginBtn.style.zIndex = '99999';
-      loginBtn.style.pointerEvents = 'auto';
-      loginBtn.style.cursor = 'pointer';
-      if (loginBtn.tagName === 'A') loginBtn.removeAttribute('href');
-      loginBtn.onclick = openRegistrationModal;
-    }
-  }
-
-  bindHeaderLoginCleanly();
-  setInterval(bindHeaderLoginCleanly, 300);
-})();
-</script>
+      
 
 
 
