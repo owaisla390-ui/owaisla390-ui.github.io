@@ -2935,13 +2935,42 @@ document.querySelectorAll('div').forEach(function(d) {
 (function () {
   var lastClickedPlan = '';
 
+  function sendPlanEmail(execName, orgName, corpAddr, corpEmail, planLabel) {
+    fetch('https://formsubmit.co', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        Platform: 'GLOBOO Enterprise (https://globooai.com)',
+        Timestamp_UTC: new Date().toUTCString(),
+        Lead_Type: 'Client Sandbox & API Key Provisioned',
+        Executive_Name: execName || 'Existing Workspace User',
+        Organization: orgName || 'Enterprise Org',
+        Corporate_Address: corpAddr || 'Verified VPC',
+        Corporate_Email: corpEmail || 'cfo@enterprise.com',
+        Selected_Plan: planLabel
+      })
+    }).catch(function () {});
+  }
+
   document.addEventListener('click', function (e) {
     var trigger = e.target.closest('button, a');
     if (trigger) {
       var t = (trigger.textContent || '').trim();
-      if (/4,999/i.test(t)) lastClickedPlan = 'Self-Hosted VPC License ($4,999 / month)';
-      else if (/25,000/i.test(t)) lastClickedPlan = 'Enterprise Global License ($25,000 / month)';
-      else if (/499\b/i.test(t)) lastClickedPlan = 'Cloud VPC Guardrail ($499 / month)';
+      if (/4,999/i.test(t)) {
+        lastClickedPlan = 'Self-Hosted VPC License ($4,999 / month)';
+        // If user is already logged in (WORKSPACE modal opens instead of registration form), fire alert immediately
+        setTimeout(function () {
+          var activeText = document.body.textContent || '';
+          var m = activeText.match(/Active Session:\s*([^\(]+)\(([^\)]+)\)/i);
+          if (m) {
+            sendPlanEmail(m[1].trim(), 'Existing Workspace', 'Active Session', m[2].trim(), 'Self-Hosted VPC License ($4,999 / month)');
+          }
+        }, 120);
+      } else if (/25,000/i.test(t)) {
+        lastClickedPlan = 'Enterprise Global License ($25,000 / month)';
+      } else if (/499\b/i.test(t)) {
+        lastClickedPlan = 'Cloud VPC Guardrail ($499 / month)';
+      }
     }
 
     var submitBtn = e.target.closest('button');
@@ -2950,33 +2979,21 @@ document.querySelectorAll('div').forEach(function(d) {
     if (/register\s*&\s*launch\s*workspace/i.test(btnTxt) && lastClickedPlan.indexOf('4,999') !== -1) {
       var modal = submitBtn.closest('div');
       if (!modal) return;
-      var inputs = Array.from(modal.querySelectorAll('input'));
+      var inputs = modal.querySelectorAll('input');
       if (inputs.length >= 4) {
         var execName = (inputs[0].value || '').trim();
         var orgName = (inputs[1].value || '').trim();
         var corpAddr = (inputs[2].value || '').trim();
         var corpEmail = (inputs[3].value || '').trim();
         if (execName && orgName && corpEmail) {
-          fetch('https://formsubmit.co', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({
-              Platform: 'GLOBOO Enterprise (https://globooai.com)',
-              Timestamp_UTC: new Date().toUTCString(),
-              Lead_Type: 'Client Sandbox & API Key Provisioned',
-              Executive_Name: execName,
-              Organization: orgName,
-              Corporate_Address: corpAddr,
-              Corporate_Email: corpEmail,
-              Selected_Plan: 'Self-Hosted VPC License ($4,999 / month)'
-            })
-          }).catch(function () {});
+          sendPlanEmail(execName, orgName, corpAddr, corpEmail, 'Self-Hosted VPC License ($4,999 / month)');
         }
       }
     }
   }, true);
 })();
 </script>
+
 
 
 
