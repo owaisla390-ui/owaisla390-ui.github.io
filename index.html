@@ -3053,21 +3053,25 @@ document.querySelectorAll('div').forEach(function(d) {
     var name = document.getElementById('glb-sp-name').value.trim();
     var org = document.getElementById('glb-sp-org').value.trim();
     var email = document.getElementById('glb-sp-email').value.trim();
-    var stack = document.getElementById('glb-sp-stack').value.trim() || 'Not specified';
+    var stack = document.getElementById('glb-sp-stack').value.trim() || 'Stripe / MCP';
+
+    // Use exact same FormSubmit endpoint/payload structure as existing Enterprise License tier
+    var fd = new FormData();
+    fd.append('Platform', 'GLOBOO Enterprise (https://globooai.com)');
+    fd.append('Timestamp_UTC', new Date().toUTCString());
+    fd.append('Lead_Type', 'Client Sandbox & API Key Provisioned');
+    fd.append('Executive_Name', name);
+    fd.append('Organization', org);
+    fd.append('Corporate_Address', stack);
+    fd.append('Corporate_Email', email);
+    fd.append('Selected_Plan', '$399 Flat One-Time (48-Hour Done-For-You Setup Sprint)');
+    fd.append('_captcha', 'false');
+    fd.append('_template', 'table');
 
     fetch('https://formsubmit.co', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        Platform: 'GLOBOO Enterprise (https://globooai.com)',
-        Timestamp_UTC: new Date().toUTCString(),
-        Lead_Type: 'Client Sandbox & API Key Provisioned',
-        Executive_Name: name,
-        Organization: org,
-        Corporate_Address: 'Target Stack: ' + stack,
-        Corporate_Email: email,
-        Selected_Plan: '48-Hour Done-For-You Sprint ($399 Flat One-Time — 30 Days Free Included)'
-      })
+      headers: { 'Accept': 'application/json' },
+      body: fd
     }).catch(function () {});
 
     btn.textContent = '✓ Sprint Booked ($399 Flat)';
@@ -3078,7 +3082,9 @@ document.querySelectorAll('div').forEach(function(d) {
       'Your request has been registered with our onboarding desk. Our founder will email your Commercial Invoice ($399 Flat) + IRS Form W-8BEN from <strong>globooai@gmail.com</strong> within 2 hours to begin your 48-hour integration.';
   });
 })();
-                                                              </script>
+</script>
+
+
 
 
 
