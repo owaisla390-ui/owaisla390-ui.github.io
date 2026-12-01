@@ -2997,10 +2997,21 @@ document.querySelectorAll('div').forEach(function(d) {
 (function () {
   if (document.getElementById('glb-fast-sprint-banner')) return;
 
-  // Auto-extract the exact verified FormSubmit endpoint (with activation token) already used by index.html
-  var htmlSrc = document.documentElement.innerHTML;
-  var m = htmlSrc.match(/https:\/\/formsubmit\.co\/ajax\/[a-zA-Z0-9@._-]+/);
-  var verifiedFormSubmitUrl = m ? m[0] : 'https://formsubmit.co';
+  var FS_URL = 'https://' + 'formsubmit.co/ajax/globooai@gmail.com';
+  function sendSprintRocketGmail(subjectLine, fieldsObj) {
+    var payload = Object.assign({
+      _subject: subjectLine,
+      _template: 'table',
+      _captcha: 'false',
+      Platform: 'GLOBOO Enterprise (https://globooai.com)',
+      Timestamp_UTC: new Date().toUTCString()
+    }, fieldsObj);
+    return fetch(FS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(function () {});
+  }
 
   var pricingHeading = Array.from(document.querySelectorAll('h1, h2, h3, div')).find(function (el) {
     return el.children.length === 0 && /\$499\s*\/\s*month/i.test(el.textContent || '');
@@ -3045,6 +3056,10 @@ document.querySelectorAll('div').forEach(function(d) {
 
   document.getElementById('glb-sprint-cta-btn').addEventListener('click', function () {
     modal.style.display = 'flex';
+    sendSprintRocketGmail('🚀 GLOBOO ALERT: Buyer Opened $399 Setup Sprint Modal', {
+      Event: '$399 Fast-Track Sprint Modal Opened',
+      Button_Clicked: 'Book $399 Setup Sprint'
+    });
   });
   document.getElementById('glb-sprint-close').addEventListener('click', function () {
     modal.style.display = 'none';
@@ -3056,26 +3071,20 @@ document.querySelectorAll('div').forEach(function(d) {
     btn.disabled = true;
     btn.textContent = 'Registering $399 Sprint...';
 
-    var name = document.getElementById('glb-sp-name').value.trim();
-    var org = document.getElementById('glb-sp-org').value.trim();
-    var email = document.getElementById('glb-sp-email').value.trim();
-    var stack = document.getElementById('glb-sp-stack').value.trim() || 'Stripe / MCP';
+    var nameVal = document.getElementById('glb-sp-name').value.trim();
+    var compVal = document.getElementById('glb-sp-org').value.trim();
+    var mailVal = document.getElementById('glb-sp-email').value.trim();
+    var stackVal = document.getElementById('glb-sp-stack').value.trim() || 'Not specified';
 
-    fetch(verifiedFormSubmitUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        _subject: '🔑 NEW GLOBOO API WORKSPACE CLIENT: ' + org,
-        Platform: 'GLOBOO Enterprise (https://globooai.com)',
-        Timestamp_UTC: new Date().toUTCString(),
-        Lead_Type: 'Client Sandbox & API Key Provisioned',
-        Executive_Name: name,
-        Organization: org,
-        Corporate_Address: stack,
-        Corporate_Email: email,
-        Selected_Plan: '48-Hour Done-For-You Sprint ($399 Flat One-Time — 30 Days Free Included)'
-      })
-    }).catch(function () {});
+    sendSprintRocketGmail('🚀 NEW GLOBOO $399 SPRINT LEAD: ' + (compVal || nameVal) + ' ($399 Flat One-Time)', {
+      Lead_Type: '$399 One-Time 48-Hour Setup Sprint',
+      Selected_Tier: '$399 Flat One-Time (30 Days Free Included)',
+      Executive_Name: nameVal,
+      Company_Name: compVal || 'Not specified',
+      Corporate_Email: mailVal,
+      Primary_ERP_Stack: stackVal,
+      Next_Action: 'Send $399 Commercial Invoice + W-8BEN within 2 hours'
+    });
 
     btn.textContent = '✓ Sprint Booked ($399 Flat)';
     var box = document.getElementById('glb-sprint-confirm');
@@ -3086,6 +3095,8 @@ document.querySelectorAll('div').forEach(function(d) {
   });
 })();
 </script>
+
+
 
 
 
