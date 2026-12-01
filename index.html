@@ -3019,16 +3019,25 @@ document.querySelectorAll('div').forEach(function(d) {
   modal.id = 'glb-sprint-modal';
   modal.style.cssText = 'display:none;position:fixed;inset:0;z-index:99999;background:rgba(2,6,23,0.85);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px;';
   modal.innerHTML =
-    '<div style="max-width:480px;width:100%;background:#0b1324;border:1px solid rgba(16,185,129,0.45);border-radius:16px;padding:22px;color:#f8fafc;position:relative;box-shadow:0 24px 60px rgba(0,0,0,0.65);">' +
-      '<button type="button" id="glb-sprint-close" style="position:absolute;top:14px;right:16px;background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;">✕</button>' +
-      '<div style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:#34d399;text-transform:uppercase;">FAST-TRACK EARLY ADOPTER SPRINT</div>' +
-      '<h3 style="margin:6px 0 4px 0;font-size:19px;font-weight:800;">48-Hour Done-For-You Setup ($399 Flat)</h3>' +
+    '<div style="max-width:460px;width:100%;background:#0b1324;border:1px solid rgba(16,185,129,0.45);border-radius:16px;padding:22px;color:#f8fafc;box-shadow:0 24px 60px rgba(0,0,0,0.65);">' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">' +
+        '<span style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:#34d399;text-transform:uppercase;">FAST-TRACK EARLY ADOPTER SPRINT</span>' +
+        '<button type="button" id="glb-sprint-close" aria-label="Close" style="width:32px;height:32px;border-radius:8px;background:rgba(148,163,184,0.14);border:1px solid rgba(148,163,184,0.25);color:#f8fafc;font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;">✕</button>' +
+      '</div>' +
+      '<h3 style="margin:0 0 6px 0;font-size:19px;font-weight:800;">48-Hour Done-For-You Setup ($399 Flat)</h3>' +
       '<p style="margin:0 0 14px 0;font-size:12.5px;color:#cbd5e1;">One-time setup fee ($399 upfront). Includes complete v3.9.1 MCP &amp; payout guardrail integration within 48 hours + 30 days free usage ($0 recurring for 30 days).</p>' +
-      '<form id="glb-sprint-form" style="display:flex;flex-direction:column;gap:10px;">' +
-        '<input type="text" id="glb-sp-name" required placeholder="Your Full Name (e.g., Alex Rivera)" style="padding:10px 12px;border-radius:8px;background:#060b16;border:1px solid rgba(148,163,184,0.3);color:#fff;font-size:13px;" />' +
-        '<input type="text" id="glb-sp-org" required placeholder="Company / Organization Name" style="padding:10px 12px;border-radius:8px;background:#060b16;border:1px solid rgba(148,163,184,0.3);color:#fff;font-size:13px;" />' +
-        '<input type="email" id="glb-sp-email" required placeholder="Work Email (for Wire Invoice &amp; W-8BEN)" style="padding:10px 12px;border-radius:8px;background:#060b16;border:1px solid rgba(148,163,184,0.3);color:#fff;font-size:13px;" />' +
-        '<input type="text" id="glb-sp-stack" placeholder="Target Payout Stack (e.g., Stripe, MCP, Python, SAP)" style="padding:10px 12px;border-radius:8px;background:#060b16;border:1px solid rgba(148,163,184,0.3);color:#fff;font-size:13px;" />' +
+      '<iframe name="glb-sprint-sink" style="display:none;"></iframe>' +
+      '<form id="glb-sprint-form" target="glb-sprint-sink" action="https://formsubmit.co" method="POST" style="display:flex;flex-direction:column;gap:10px;">' +
+        '<input type="hidden" name="_subject" value="🚨 NEW $399 ONE-TIME 48-HOUR SPRINT BOOKED — GLOBOO AI" />' +
+        '<input type="hidden" name="_captcha" value="false" />' +
+        '<input type="hidden" name="_template" value="table" />' +
+        '<input type="hidden" name="Platform" value="GLOBOO Enterprise (https://globooai.com)" />' +
+        '<input type="hidden" name="Lead_Type" value="$399 One-Time 48-Hour Integration Sprint" />' +
+        '<input type="hidden" name="Selected_Plan" value="48-Hour Done-For-You Sprint ($399 Flat One-Time — 30 Days Free Included)" />' +
+        '<input type="text" name="Executive_Name" id="glb-sp-name" required placeholder="Your Full Name (e.g., Alex Rivera)" style="padding:10px 12px;border-radius:8px;background:#060b16;border:1px solid rgba(148,163,184,0.3);color:#fff;font-size:13px;" />' +
+        '<input type="text" name="Organization" id="glb-sp-org" required placeholder="Company / Organization Name" style="padding:10px 12px;border-radius:8px;background:#060b16;border:1px solid rgba(148,163,184,0.3);color:#fff;font-size:13px;" />' +
+        '<input type="email" name="Corporate_Email" id="glb-sp-email" required placeholder="Work Email (for Commercial Invoice &amp; W-8BEN)" style="padding:10px 12px;border-radius:8px;background:#060b16;border:1px solid rgba(148,163,184,0.3);color:#fff;font-size:13px;" />' +
+        '<input type="text" name="Target_Stack" id="glb-sp-stack" placeholder="Target Payout Stack (e.g., Stripe, MCP, Python, SAP)" style="padding:10px 12px;border-radius:8px;background:#060b16;border:1px solid rgba(148,163,184,0.3);color:#fff;font-size:13px;" />' +
         '<button type="submit" id="glb-sp-submit" style="margin-top:4px;padding:12px;border-radius:9px;background:#10b981;color:#041019;font-weight:800;font-size:13.5px;border:none;cursor:pointer;">Request $399 Invoice &amp; Start 48h Setup →</button>' +
       '</form>' +
       '<div id="glb-sprint-confirm" style="display:none;margin-top:12px;padding:12px;border-radius:10px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.45);font-size:12.5px;color:#6ee7b7;line-height:1.5;"></div>' +
@@ -3042,42 +3051,22 @@ document.querySelectorAll('div').forEach(function(d) {
     modal.style.display = 'none';
   });
 
-  document.getElementById('glb-sprint-form').addEventListener('submit', function (e) {
-    e.preventDefault();
+  document.getElementById('glb-sprint-form').addEventListener('submit', function () {
     var btn = document.getElementById('glb-sp-submit');
-    btn.disabled = true;
-    btn.textContent = 'Registering $399 Sprint...';
-    var name = document.getElementById('glb-sp-name').value.trim();
-    var org = document.getElementById('glb-sp-org').value.trim();
     var email = document.getElementById('glb-sp-email').value.trim();
-    var stack = document.getElementById('glb-sp-stack').value.trim() || 'Not specified';
-
-    fetch('https://formsubmit.co', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        Platform: 'GLOBOO Enterprise (https://globooai.com)',
-        Timestamp_UTC: new Date().toUTCString(),
-        Lead_Type: '🚨 $399 ONE-TIME 48-HOUR SETUP SPRINT BOOKED',
-        Executive_Name: name,
-        Organization: org,
-        Corporate_Email: email,
-        Target_Stack: stack,
-        Selected_Plan: '48-Hour Done-For-You Sprint ($399 Flat One-Time — 30 Days Free Included)'
-      })
-    }).catch(function () {});
-
-    var box = document.getElementById('glb-sprint-confirm');
-    box.style.display = 'block';
-    box.innerHTML =
-      '<strong>✓ $399 Setup Sprint Reserved!</strong><br>' +
-      'We have dispatched your Commercial Wire Invoice ($399 Flat) + IRS Form W-8BEN request to <strong>globooai@gmail.com</strong>.<br>' +
-      '<strong>Direct International Wire (SWIFT):</strong> Meezan Bank (SWIFT: <code>MEZNPKKA</code>) | Account: <code>PK04MEZN0002810112582373</code> | Beneficiary: <code>MUHAMMAD OWAIS</code>.<br>' +
-      'Our founder will reach out to <strong>' + email + '</strong> within 2 hours to begin your 48-hour integration.';
-    btn.textContent = '✓ Sprint Booked ($399 Flat)';
+    setTimeout(function () {
+      btn.disabled = true;
+      btn.textContent = '✓ Sprint Booked ($399 Flat)';
+      var box = document.getElementById('glb-sprint-confirm');
+      box.style.display = 'block';
+      box.innerHTML =
+        '<strong>✓ $399 Setup Sprint Reserved!</strong><br>' +
+        'Your request has been registered with our onboarding desk. Our founder will email your Commercial Invoice ($399 Flat) + IRS Form W-8BEN directly to <strong>' + email + '</strong> within 2 hours to begin your 48-hour integration.';
+    }, 150);
   });
 })();
-      </script>
+</script>
+
 
 
 
