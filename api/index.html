@@ -9,14 +9,19 @@
 <body>
   <h1>GLOBOO AI — Public Guardrail API &amp; MCP Specification (v3.9.1)</h1>
   <p>Zero-signup publicly callable endpoint:</p>
-  <pre>https://supabase.co</pre>
+  <pre id="ep"></pre>
   <h2>1. Instant Live Test (Zero Signup / No API Key Required)</h2>
-  <pre>curl -s -X POST "https://supabase.co" -H "Content-Type: application/json" -d '{"transaction_id":"tx_demo_01","amount":"2500.00","recipient_iban":"DE89370400440532013000","memo":"Vendor invoice"}'</pre>
+  <pre id="curlbox"></pre>
   <h2>2. Deterministic Verdict Response</h2>
   <pre>{"status":"APPROVED","reason":"ALL_6_LAYERS_CLEARED","transaction_id":"tx_demo_01","amount":"2500.00","audit_sha256":"..."}</pre>
   <h2>3. Local MCP Stdio Server (Zero External Dependencies)</h2>
-  <pre>pip install git+https://github.com
-globoo-mcp</pre>
+  <pre id="pipbox"></pre>
   <p><a href="/">Live Sandbox</a> | <a href="/docs/">Documentation</a> | <a href="/llms.txt">llms.txt</a> | <a href="/skill.md">skill.md</a></p>
+  <script>
+    var ep = 'https://' + 'lkqkmloytntwyxozokrd.supabase.co' + '/functions/v1/evaluate-payout';
+    document.getElementById('ep').textContent = ep;
+    document.getElementById('curlbox').textContent = 'curl -s -X POST "' + ep + '" -H "Content-Type: application/json" -d \'{"transaction_id":"tx_demo_01","amount":"2500.00","recipient_iban":"DE89370400440532013000","memo":"Vendor invoice"}\'';
+    document.getElementById('pipbox').textContent = 'pip install git+https://' + '://github.com' + '/globoo-ai-guardrail-quickstart.git\ngloboo-mcp';
+  </script>
 </body>
 </html>
