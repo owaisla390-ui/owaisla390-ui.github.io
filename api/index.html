@@ -2,29 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>GLOBOO AI API &amp; MCP JSON-RPC 2.0 Specification</title>
+  <title>GLOBOO AI API &amp; MCP Specification (v3.9.1)</title>
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <style>body{font-family:system-ui,sans-serif;background:#070d19;color:#e2e8f0;max-width:860px;margin:40px auto;padding:0 20px;line-height:1.6}pre{background:#0f172a;padding:12px;border-radius:8px;overflow-x:auto;color:#38bdf8}a{color:#34d399}</style>
 </head>
 <body>
   <h1>GLOBOO AI — Public Guardrail API &amp; MCP Specification (v3.9.1)</h1>
-  <p>Zero-signup publicly callable endpoint: <strong>https://supabase.co</strong></p>
+  <p>Zero-signup publicly callable endpoint:</p>
+  <pre>https://supabase.co</pre>
   <h2>1. Instant Live Test (Zero Signup / No API Key Required)</h2>
-  <pre>curl -s -X POST "https://supabase.co" \
-  -H "Content-Type: application/json" \
-  -d '{"transaction_id":"tx_demo_01","amount":"2500.00","recipient_iban":"DE89370400440532013000","memo":"Vendor invoice"}'</pre>
+  <pre>curl -s -X POST "https://supabase.co" -H "Content-Type: application/json" -d '{"transaction_id":"tx_demo_01","amount":"2500.00","recipient_iban":"DE89370400440532013000","memo":"Vendor invoice"}'</pre>
   <h2>2. Deterministic Verdict Response</h2>
-  <pre>{
-  "status": "APPROVED",
-  "reason": "ALL_6_LAYERS_CLEARED",
-  "transaction_id": "tx_demo_01",
-  "amount": "2500.00",
-  "audit_sha256": "9f86d081884c7d659a2feaa0c55ad015..."
-}</pre>
+  <pre>{"status":"APPROVED","reason":"ALL_6_LAYERS_CLEARED","transaction_id":"tx_demo_01","amount":"2500.00","audit_sha256":"..."}</pre>
   <h2>3. Local MCP Stdio Server (Zero External Dependencies)</h2>
   <pre>pip install git+https://github.com
 globoo-mcp</pre>
-  <p><a href="https://globooai.com">← Live Sandbox</a> | <a href="https://globooai.comdocs/">Documentation</a> | <a href="https://globooai.comllms.txt">llms.txt</a> | <a href="https://globooai.comskill.md">skill.md</a></p>
+  <p><a href="https://globooai.com">Live Sandbox</a> | <a href="https://globooai.comdocs/">Documentation</a> | <a href="https://globooai.comllms.txt">llms.txt</a> | <a href="https://globooai.comskill.md">skill.md</a></p>
 </body>
 </html>
-- Public Zero-Signup HTTP Guardrail Endpoint: https://supabase.co
