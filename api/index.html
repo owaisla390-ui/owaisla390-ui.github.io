@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>GLOBOO AI API &amp; MCP JSON-RPC 2.0 Specification</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>body{font-family:system-ui,sans-serif;background:#070d19;color:#e2e8f0;max-width:860px;margin:40px auto;padding:0 20px;line-height:1.6}pre{background:#0f172a;padding:12px;border-radius:8px;overflow-x:auto;color:#38bdf8}a{color:#34d399}</style>
+</head>
+<body>
+  <h1>GLOBOO AI — MCP JSON-RPC 2.0 &amp; Guardrail API Specification</h1>
+  <p>Tool name: <strong>globoo_evaluate_payout</strong> (MCP Protocol <code>2024-11-05</code>)</p>
+  <h2>Request Payload (JSON-RPC 2.0)</h2>
+  <pre>{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "globoo_evaluate_payout",
+    "arguments": {
+      "transaction_id": "tx_9001",
+      "amount": "2500.00",
+      "recipient_iban": "DE89370400440532013000",
+      "memo": "Invoice #402"
+    }
+  }
+}</pre>
+  <h2>Deterministic Verdict Response</h2>
+  <pre>{
+  "status": "APPROVED",
+  "reason": "ALL_6_LAYERS_CLEARED",
+  "transaction_id": "tx_9001",
+  "amount": "2500.00",
+  "audit_sha256": "9f86d081884c7d659a2feaa0c55ad015..."
+}</pre>
+  <p><a href="https://globooai.com">← Live Sandbox</a> | <a href="https://globooai.comdocs/">Documentation</a> | <a href="https://globooai.comskill.md">SKILL.md</a></p>
+</body>
+</html>
