@@ -3,15 +3,9 @@
 > Zero-egress, ~0.04ms deterministic 6-layer execution guardrail and Model Context Protocol (MCP) server for autonomous AI agents interacting with Stripe, SAP S/4HANA, Oracle NetSuite, and ERP payout rails.
 
 ## Machine-Readable Endpoints & Documentation
-- Live Browser Sandbox & Overview:
-  https://globooai.com/
-- Agent Skill Manifest (SKILL.md):
-  https://globooai.com/skill.md
-- Technical Documentation:
-  https://globooai.com/docs/
-- JSON-RPC / REST API Specification:
-  https://globooai.com/api/
-- Public Zero-Signup HTTP Guardrail Endpoint:
-  https://lkqkmloytntwyxozokrd.supabase.co/functions/v1/evaluate-payout
-- Public MCP Server & Security Test Suite (MIT):
-  https://github.com/owaisla390-ui/globoo-ai-guardrail-quickstart
+- [Live Browser Sandbox & Overview](https://globooai.com): Interactive 6-layer payout policy sandbox and vulnerability scanner.
+- [Agent Skill Manifest (SKILL.md)](https://globooai.comskill.md): Structured instructions for autonomous agents configuring GLOBOO guardrails.
+- [Technical Documentation](https://globooai.comdocs/): Deterministic invariants, Mod-97 IBAN rules, and Ed25519 quorum verification.
+- [JSON-RPC / REST API Specification](https://globooai.comapi/): Live zero-signup HTTP endpoint and JSON-RPC 2.0 schema.
+- [Public Zero-Signup HTTP Guardrail Endpoint](https://supabase.co): Direct unauthenticated POST endpoint for testing payout evaluation.
+- [Public MCP Server & Security Test Suite](https://github.com): MIT-licensed stdio MCP server and deterministic test suite.
