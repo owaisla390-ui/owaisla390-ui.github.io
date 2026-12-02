@@ -16,4 +16,5 @@
 4. NFKC Unicode normalization + BiDi control character / prompt-injection filtering.
 5. Pure-Python RFC-8032 Ed25519 cryptographic CFO quorum verification over canonical payout bytes.
 6. Tamper-evident HMAC-SHA256 hash-chained audit ledger (`verify_chain()`).
+- Public Zero-Signup HTTP Guardrail Endpoint: https://supabase.co
 
