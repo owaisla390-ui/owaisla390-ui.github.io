@@ -1,9 +1,19 @@
-# GLOBOO
+# GLOBOO AI — Deterministic Pre-Execution Payout Firewall & MCP Server (v3.9.1)
 
-> Zero-Loss Enterprise AI Execution Firewall & Autonomous CFO Platform.
+> Zero-egress, ~0.04ms deterministic 6-layer execution guardrail and Model Context Protocol (MCP) server for autonomous AI agents interacting with Stripe, SAP S/4HANA, Oracle NetSuite, and ERP payout rails.
 
-## Documentation & Live Endpoints
-- [GLOBOO Live Platform & Sandbox](https://github.io): Deterministic 0.04ms AI execution firewall, SHA-256 audit vault, and multi-language autonomous CFO.
-- [Python SDK & Firewall Architecture](https://github.io#sdk): Zero-loss policy engine and latency benchmarks.
-- [Enterprise Licensing Tiers](https://github.io#tiers): Self-hosted SDK and USA Enterprise Global license specifications.
+## Machine-Readable Endpoints & Documentation
+- Live Browser Sandbox & Overview: https://globooai.com
+- Agent Skill Manifest (`SKILL.md`): https://globooai.comskill.md
+- Technical Documentation: https://globooai.comdocs/
+- JSON-RPC / REST API Specification: https://globooai.comapi/
+- Public MCP Server & Security Test Suite (MIT): https://github.com
+
+## Core Deterministic Invariants
+1. Strict ASCII `Decimal` money parsing (`^[0-9]+(\.[0-9]{1,2})?$`) + atomic SQLite 24h cumulative velocity caps.
+2. ISO-13616 Mod-97 IBAN checksum validation + persistent beneficiary allow-listing.
+3. Persistent `UNIQUE` idempotency nonces preventing TOCTOU & replay bursts.
+4. NFKC Unicode normalization + BiDi control character / prompt-injection filtering.
+5. Pure-Python RFC-8032 Ed25519 cryptographic CFO quorum verification over canonical payout bytes.
+6. Tamper-evident HMAC-SHA256 hash-chained audit ledger (`verify_chain()`).
 
