@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>GLOBOO AI Documentation — Deterministic Payout Firewall &amp; MCP Server</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>body{font-family:system-ui,sans-serif;background:#070d19;color:#e2e8f0;max-width:860px;margin:40px auto;padding:0 20px;line-height:1.6}code,pre{background:#0f172a;padding:12px;border-radius:8px;display:block;overflow-x:auto;color:#38bdf8}a{color:#34d399}</style>
+</head>
+<body>
+  <h1>GLOBOO AI — Technical Documentation (v3.9.1)</h1>
+  <p>Deterministic ~0.04ms 6-layer pre-execution payout guardrail and Model Context Protocol (MCP) server for AI agents.</p>
+  <h2>1. Quickstart Installation (Zero External Dependencies)</h2>
+  <pre>pip install git+https://github.com
+globoo-mcp</pre>
+  <h2>2. Six Deterministic Guardrail Layers</h2>
+  <ul>
+    <li><strong>L1 — Strict ASCII Decimal &amp; Atomic 24h Velocity Cap:</strong> Rejects float drift, NaN/Infinity, and TOCTOU burst splits via SQLite compare-and-set minor units.</li>
+    <li><strong>L2 — ISO-13616 Mod-97 IBAN Checksum &amp; Allow-List:</strong> Blocks unverified beneficiaries before rail execution.</li>
+    <li><strong>L3 — Persistent UNIQUE Idempotency Lock:</strong> Prevents duplicate transaction and quorum nonce replays.</li>
+    <li><strong>L4 — NFKC Unicode &amp; Prompt-Injection Filter:</strong> Blocks BiDi override smuggling in payment memos.</li>
+    <li><strong>L5 — Pure-Python RFC-8032 Ed25519 CFO Quorum:</strong> Verifies executive cryptographic signatures bound to canonical payout bytes.</li>
+    <li><strong>L6 — Tamper-Evident HMAC-SHA256 Audit Chain:</strong> Hash-chained immutable proof verifiable via <code>verify_chain()</code>.</li>
+  </ul>
+  <p><a href="https://globooai.com">← Back to Live Browser Sandbox</a> | <a href="https://globooai.comapi/">API Specification →</a></p>
+</body>
+</html>
