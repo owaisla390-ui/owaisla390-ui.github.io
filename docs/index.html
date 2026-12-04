@@ -10,8 +10,10 @@
   <h1>GLOBOO AI — Technical Documentation (v3.9.1)</h1>
   <p>Deterministic ~0.04ms 6-layer pre-execution payout guardrail and Model Context Protocol (MCP) server for AI agents.</p>
   <h2>1. Quickstart Installation (Zero External Dependencies)</h2>
-  <pre>pip install git+https://github.com
-globoo-mcp</pre>
+    <pre>git clone https://github.com
+cd globoo-ai-guardrail-quickstart
+python3 globoo_mcp_server.py</pre>
+  
   <h2>2. Six Deterministic Guardrail Layers</h2>
   <ul>
     <li><strong>L1 — Strict ASCII Decimal &amp; Atomic 24h Velocity Cap:</strong> Rejects float drift, NaN/Infinity, and TOCTOU burst splits via SQLite compare-and-set minor units.</li>
@@ -21,6 +23,7 @@ globoo-mcp</pre>
     <li><strong>L5 — Pure-Python RFC-8032 Ed25519 CFO Quorum:</strong> Verifies executive cryptographic signatures bound to canonical payout bytes.</li>
     <li><strong>L6 — Tamper-Evident HMAC-SHA256 Audit Chain:</strong> Hash-chained immutable proof verifiable via <code>verify_chain()</code>.</li>
   </ul>
-  <p><a href="https://globooai.com">← Back to Live Browser Sandbox</a> | <a href="https://globooai.comapi/">API Specification →</a></p>
+    <p><a href="https://globooai.com">← Back to Live Browser Sandbox</a> | <a href="https://globooai.comapi/">API &amp; MCP Spec</a> | <a href="https://globooai.comskill.md">Agent Skill Manifest (skill.md)</a></p>
+  
 </body>
 </html>
