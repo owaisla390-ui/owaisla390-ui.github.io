@@ -3220,31 +3220,34 @@ document.querySelectorAll('div').forEach(function(d) {
 </script>
 <style>*{-webkit-tap-highlight-color:transparent!important;outline:none!important}button,a{touch-action:manipulation}</style>
 <script>
-document.addEventListener('click',function(e){
-  var b=e.target.closest('button,input[type="submit"],[role="button"]');
-  if(!b) return;
-  var box=b.closest('[role="dialog"],.modal,[class*="modal"],[id*="modal"],form')||b.parentElement.parentElement;
-  if(!box) return;
-  var inputs=Array.from(box.querySelectorAll('input,textarea,select'));
-  var data={_subject:'🚀 $399 SPRINT / BUYER FORM SUBMITTED — GLOBOO AI',Platform:'GLOBOO Enterprise (https://globooai.com)',Timestamp_UTC:new Date().toUTCString()};
-  var found=0;
-  inputs.forEach(function(el,i){
-    var v=(el.value||'').trim();
-    if(!v || el.type==='hidden' || el.type==='submit' || el.type==='button') return;
-    if(el.id==='amount'||el.id==='iban'||el.id==='vendor'||el.id==='txid') return;
-    var k=(el.name||el.id||el.placeholder||el.type||('Field_'+(i+1))).replace(/[^a-zA-Z0-9_]/g,'_').slice(0,30);
-    data[k]=v;
-    found++;
-  });
-  if(found>0){
-    fetch('https://formsubmit.co',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify(data)
-    }).catch(function(){});
-  }
+document.addEventListener('pointerdown',function(e){
+  var b=e.target.closest('button');
+  if(!b || (b.textContent||'').indexOf('Request $399')===-1) return;
+  var box=b.parentElement;
+  var ins=box?Array.from(box.querySelectorAll('input')): [];
+  var name=ins[0]?ins[0].value.trim():'';
+  var org=ins[1]?ins[1].value.trim():'';
+  var email=ins[2]?ins[2].value.trim():'';
+  var stack=ins[3]?ins[3].value.trim():'Not specified';
+  if(!email && !name) return;
+  fetch('https://formsubmit.co',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({
+      _subject:'🚀 $399 Setup Sprint Booked — '+name,
+      Platform:'GLOBOO Enterprise (https://globooai.com)',
+      Timestamp_UTC:new Date().toUTCString(),
+      Lead_Type:'$399 Fast-Track 48h Setup Sprint',
+      Executive_Name:name,
+      Organization:org,
+      Corporate_Email:email,
+      Target_Payout_Stack:stack,
+      Selected_Plan:'48-Hour Done-For-You Setup ($399 Flat)'
+    })
+  }).catch(function(){});
 },true);
 </script>
+
 
 
 
