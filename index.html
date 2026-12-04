@@ -3220,40 +3220,32 @@ document.querySelectorAll('div').forEach(function(d) {
 </script>
 <style>*{-webkit-tap-highlight-color:transparent!important;outline:none!important}button,a{touch-action:manipulation}</style>
 <script>
-(function(){
-  function sendLead(root){
-    var scope=root||document;
-    var fields=Array.from(scope.querySelectorAll('input,textarea,select'));
-    var data={_subject:'🚀 NEW BUYER LEAD — GLOBOO AI',Platform:'GLOBOO Enterprise (globooai.com)',Timestamp_UTC:new Date().toUTCString()};
-    var count=0;
-    fields.forEach(function(el,i){
-      var v=(el.value||'').trim();
-      if(!v || el.type==='hidden' || el.type==='submit' || el.type==='button') return;
-      if(el.closest && el.closest('#sandbox, .sandbox')) return;
-      var k=(el.name||el.id||el.placeholder||el.type||('Field_'+(i+1))).replace(/[^a-zA-Z0-9_]/g,'_').slice(0,32);
-      data[k]=v;
-      count++;
-    });
-    if(count>0){
-      fetch('https://formsubmit.co',{
-        method:'POST',
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify(data)
-      }).catch(function(){});
-    }
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button,input[type="submit"],[role="button"]');
+  if(!b) return;
+  var box=b.closest('[role="dialog"],.modal,[class*="modal"],[id*="modal"],form')||b.parentElement;
+  if(!box) return;
+  var inputs=Array.from(box.querySelectorAll('input,textarea,select'));
+  var data={_subject:'🚀 NEW BUYER LEAD — GLOBOO AI',Platform:'GLOBOO Enterprise (globooai.com)',Timestamp_UTC:new Date().toUTCString()};
+  var found=0;
+  inputs.forEach(function(el,i){
+    var v=(el.value||'').trim();
+    if(!v || el.type==='hidden' || el.type==='submit' || el.type==='button') return;
+    if(el.id==='amount'||el.id==='iban'||el.id==='vendor'||el.id==='txid') return;
+    var k=(el.name||el.id||el.placeholder||el.type||('Field_'+(i+1))).replace(/[^a-zA-Z0-9_]/g,'_').slice(0,30);
+    data[k]=v;
+    found++;
+  });
+  if(found>0){
+    fetch('https://formsubmit.co',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(data)
+    }).catch(function(){});
   }
-  document.addEventListener('submit',function(e){sendLead(e.target);},true);
-  document.addEventListener('click',function(e){
-    var b=e.target.closest('button,input[type="submit"],[role="button"]');
-    if(!b) return;
-    var txt=(b.textContent||b.value||'').toLowerCase();
-    if(txt.indexOf('submit')!==-1 || txt.indexOf('book')!==-1 || txt.indexOf('request')!==-1 || txt.indexOf('send')!==-1 || txt.indexOf('confirm')!==-1 || txt.indexOf('get ')!==-1){
-      var modal=b.closest('[role="dialog"],.modal,[class*="modal"],[id*="modal"],form')||b.parentElement.parentElement;
-      sendLead(modal);
-    }
-  },true);
-})();
+},true);
 </script>
+
 
 
 
