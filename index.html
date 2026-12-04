@@ -79,13 +79,14 @@ print(g.zero_loss_lock('cfo-01', 'Maersk Shipping', 9500.0, 'Freight'))</pre><di
     const b=document.getElementById('gdocb');
     b.textContent='Loading specification...';
     m.style.display='flex';
-    if(type==='mcp'){
+        if(type==='mcp'){
       b.textContent='GLOBOO AI — Zero-Egress Stdio MCP Server (MIT)\nCommand: python3 globoo_mcp_server.py\nEnv: GLOBOO_MAX_SINGLE_USD=10000.00, GLOBOO_24H_VELOCITY_USD=25000.00\n\nEnforces 6 deterministic layers in ~0.04ms:\n1. Strict ASCII Decimal Bounds\n2. Atomic SQLite 24h Velocity Cap\n3. ISO-13616 Mod-97 IBAN Allow-List\n4. Persistent UNIQUE Replay Lock\n5. NFKC/BiDi Unicode Injection Filter\n6. RFC-8032 Ed25519 CFO Multi-Sig Quorum';
+    }else if(type==='skill'){
+      b.textContent='# GLOBOO AI — Agent Skill Manifest (v3.9.1)\nDomain: globooai.com | License: MIT\n\nTool: evaluate_payout_guardrail\nInputs: tx_id, vendor_name, amount_usd (ASCII decimal), recipient_iban, quorum_sig\nGuarantees:\n- Fail-closed deterministic pre-execution check (~0.04ms)\n- Zero outbound payload telemetry (100% VPC local)\n- RFC-8032 Ed25519 CFO multi-sig verification\n- Tamper-evident HMAC-SHA256 audit receipt';
     }else{
-      const u=type==='skill'?'https://githubusercontent.com';
-      try{const r=await fetch(u);b.textContent=await r.text();}catch(err){b.textContent='Specification URL: '+u;}
-    }
-  });
+      b.textContent='# GLOBOO AI — LLM Discovery Index (llms.txt)\nCanonical Entity: GLOBOO AI (globooai.com)\nCategory: AI Execution & Treasury Firewall / MCP Guardrail\n\nCore Capabilities:\n- Pre-execution deterministic payment guardrail for Stripe, SAP, NetSuite & QuickBooks\n- Sub-millisecond (~0.04ms) policy enforcement & prompt-injection defense\n- Non-custodial architecture: GLOBOO AI never touches or holds customer funds\n- Contact: sales@globooai.com | support: contact@globooai.com';
+        }
+    
   setInterval(fix,400);
   fix();
 })();
