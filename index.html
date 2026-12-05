@@ -3056,66 +3056,7 @@ document.querySelectorAll('div').forEach(function(d) {
   }, true);
 })();
 </script>
-  document.getElementById('glb-sprint-cta-btn').addEventListener('click', function (e) {
-    e.preventDefault();
-    e.stopPropagation();
-    modal.style.display = 'flex';
-    sendSprintRocketGmail('👀 GLOBOO ALERT: Buyer Opened $399 Setup Sprint Modal', {
-      Event: '$399 Fast-Track Sprint Modal Opened',
-      Button_Clicked: 'Book $399 Setup Sprint'
-    });
-  }, true);
-  document.getElementById('glb-sprint-close').addEventListener('click', function (e) {
-    e.preventDefault();
-    e.stopPropagation();
-    modal.style.display = 'none';
-  }, true);
-  modal.addEventListener('click', function (e) {
-    e.stopPropagation();
-  });
-
-  function submitSprintNow(e) {
-    if (e) { e.preventDefault(); e.stopPropagation(); }
-    var nameEl = document.getElementById('glb-sp-name');
-    var orgEl = document.getElementById('glb-sp-org');
-    var mailEl = document.getElementById('glb-sp-email');
-    var stackEl = document.getElementById('glb-sp-stack');
-    var nameVal = nameEl.value.trim();
-    var compVal = orgEl.value.trim();
-    var mailVal = mailEl.value.trim();
-    var stackVal = stackEl.value.trim() || 'Not specified';
-
-    if (!nameVal || !mailVal || mailVal.indexOf('@') === -1) {
-      alert('Please enter your Full Name and Work Email.');
-      return;
-    }
-
-    var btn = document.getElementById('glb-sp-submit');
-    btn.disabled = true;
-    btn.textContent = 'Registering $399 Sprint...';
-
-    sendSprintRocketGmail('🚀 NEW GLOBOO $399 SPRINT LEAD: ' + (compVal || nameVal) + ' ($399 Flat Onboarding)', {
-      Lead_Type: '$399 One-Time 48-Hour Setup Sprint',
-      Selected_Tier: '$399 Flat One-Time (30 Days Free Included)',
-      Executive_Name: nameVal,
-      Company_Name: compVal || 'Not specified',
-      Corporate_Email: mailVal,
-      Primary_ERP_Stack: stackVal,
-      Next_Action: 'Send $399 Commercial Invoice + W-8BEN within 2 hours'
-    });
-
-    btn.textContent = '✓ Sprint Booked ($399 Flat)';
-    var box = document.getElementById('glb-sprint-confirm');
-    box.style.display = 'block';
-    box.innerHTML =
-      '<strong>✓ $399 Setup Sprint Reserved!</strong><br>' +
-      'Your request for <strong>' + mailVal + '</strong> has been registered with our onboarding desk. Our founder will email your Commercial Invoice &amp; onboarding link within 2 hours.';
-  }
-
-  document.getElementById('glb-sprint-form').addEventListener('submit', submitSprintNow, true);
-  document.getElementById('glb-sp-submit').addEventListener('click', submitSprintNow, true);
-})();
-</script>
+  
 
 <a href="https://postyourstartup.com/startup/globoo-ai?ref=badge" target="_blank">
   <img src="https://postyourstartup.com/api/badge/globoo-ai?theme=light" alt="Featured on PostYourStartup" width="212" height="55" />
