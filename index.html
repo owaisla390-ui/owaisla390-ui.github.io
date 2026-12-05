@@ -3056,90 +3056,45 @@ document.querySelectorAll('div').forEach(function(d) {
   }, true);
 })();
 </script>
-<script>
-(function () {
-  if (document.getElementById('glb-fast-sprint-banner')) return;
-
-  var FS_URL = 'https://' + 'formsubmit.co/ajax/globooai@gmail.com';
-  function sendSprintRocketGmail(subjectLine, fieldsObj) {
-    var payload = Object.assign({
-      _subject: subjectLine,
-      _template: 'table',
-      _captcha: 'false',
-      Platform: 'GLOBOO Enterprise (https://globooai.com)',
-      Timestamp_UTC: new Date().toUTCString()
-    }, fieldsObj);
-    return fetch(FS_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
-    }).catch(function () {});
-  }
-
-  var pricingHeading = Array.from(document.querySelectorAll('h1, h2, h3, div')).find(function (el) {
-    return el.children.length === 0 && /\$499\s*\/\s*month/i.test(el.textContent || '');
-  });
-  var anchor = pricingHeading ? pricingHeading.closest('section') || pricingHeading.parentElement : null;
-  if (!anchor) return;
-
-  var banner = document.createElement('div');
-  banner.id = 'glb-fast-sprint-banner';
-  banner.style.cssText = 'max-width:960px;margin:0 auto 24px auto;padding:18px 22px;border-radius:14px;background:linear-gradient(135deg,rgba(16,185,129,0.12),rgba(56,189,248,0.10));border:1px solid rgba(16,185,129,0.45);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;';
-  banner.innerHTML =
-    '<div style="flex:1;min-width:240px;">' +
-      '<div style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:#34d399;text-transform:uppercase;">FAST-TRACK EARLY ADOPTER SPRINT</div>' +
-      '<div style="font-size:16px;font-weight:700;color:#f8fafc;margin-top:4px;">48-Hour Done-For-You MCP &amp; Payout Firewall Setup — <span style="color:#38bdf8;">$399 Flat (One-Time)</span></div>' +
-      '<div style="font-size:12.5px;color:#cbd5e1;margin-top:4px;">We wire our v3.9.1 MCP server, Decimal spend caps, Mod-97 IBAN allow-lists &amp; RFC-8032 Ed25519 CFO quorum directly into your staging/prod Stripe or ERP stack in 48 hours. Includes 30 days free cloud/VPC usage.</div>' +
-    '</div>' +
-    '<button type="button" id="glb-sprint-cta-btn" style="padding:11px 18px;border-radius:9px;background:#10b981;color:#041019;font-weight:800;font-size:13px;border:none;cursor:pointer;white-space:nowrap;">Book $399 Setup Sprint →</button>';
-
-  anchor.parentNode.insertBefore(banner, anchor);
-
-  var modal = document.createElement('div');
-  modal.id = 'glb-sprint-modal';
-  modal.style.cssText = 'display:none;position:fixed;inset:0;z-index:99999;background:rgba(2,6,23,0.85);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:16px;';
-  modal.innerHTML =
-    '<div style="max-width:460px;width:100%;background:#0b1324;border:1px solid rgba(16,185,129,0.45);border-radius:16px;padding:22px;color:#f8fafc;box-shadow:0 24px 60px rgba(0,0,0,0.65);">' +
-      '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">' +
-        '<span style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:#34d399;text-transform:uppercase;white-space:nowrap;">FAST-TRACK EARLY ADOPTER SPRINT</span>' +
-        '<button type="button" id="glb-sprint-close" aria-label="Close" style="width:30px!important;min-width:30px!important;max-width:30px!important;height:30px!important;padding:0!important;margin:0!important;flex:0 0 30px!important;border-radius:8px;background:rgba(148,163,184,0.14);border:1px solid rgba(148,163,184,0.28);color:#f8fafc;font-size:15px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">✕</button>' +
-      '</div>' +
-      '<h3 style="margin:0 0 6px 0;font-size:19px;font-weight:800;">48-Hour Done-For-You Setup ($399 Flat)</h3>' +
-      '<p style="margin:0 0 14px 0;font-size:12.5px;color:#cbd5e1;">One-time setup fee ($399 upfront). Includes complete v3.9.1 MCP &amp; payout guardrail integration within 48 hours + 30 days free usage ($0 recurring for 30 days).</p>' +
-      '<form id="glb-sprint-form" style="display:flex;flex-direction:column;gap:10px;">' +
-        '<input type="text" id="glb-sp-name" required placeholder="Your Full Name (e.g., Alex Rivera)" style="padding:10px 12px;border-radius:8px;background:#060b16;border:1px solid rgba(148,163,184,0.3);color:#fff;font-size:13px;" />' +
-        '<input type="text" id="glb-sp-org" required placeholder="Company / Organization Name" style="padding:10px 12px;border-radius:8px;background:#060b16;border:1px solid rgba(148,163,184,0.3);color:#fff;font-size:13px;" />' +
-        '<input type="email" id="glb-sp-email" required placeholder="Work Email (for Commercial Invoice &amp; W-8BEN)" style="padding:10px 12px;border-radius:8px;background:#060b16;border:1px solid rgba(148,163,184,0.3);color:#fff;font-size:13px;" />' +
-        '<input type="text" id="glb-sp-stack" placeholder="Target Payout Stack (e.g., Stripe, MCP, Python, SAP)" style="padding:10px 12px;border-radius:8px;background:#060b16;border:1px solid rgba(148,163,184,0.3);color:#fff;font-size:13px;" />' +
-        '<button type="submit" id="glb-sp-submit" style="margin-top:4px;padding:12px;border-radius:9px;background:#10b981;color:#041019;font-weight:800;font-size:13.5px;border:none;cursor:pointer;">Request $399 Invoice &amp; Start 48h Setup →</button>' +
-      '</form>' +
-      '<div id="glb-sprint-confirm" style="display:none;margin-top:12px;padding:12px;border-radius:10px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.45);font-size:12.5px;color:#6ee7b7;line-height:1.5;"></div>' +
-    '</div>';
-  document.body.appendChild(modal);
-
-  document.getElementById('glb-sprint-cta-btn').addEventListener('click', function () {
+  document.getElementById('glb-sprint-cta-btn').addEventListener('click', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
     modal.style.display = 'flex';
-    sendSprintRocketGmail('🚀 GLOBOO ALERT: Buyer Opened $399 Setup Sprint Modal', {
+    sendSprintRocketGmail('👀 GLOBOO ALERT: Buyer Opened $399 Setup Sprint Modal', {
       Event: '$399 Fast-Track Sprint Modal Opened',
       Button_Clicked: 'Book $399 Setup Sprint'
     });
-  });
-  document.getElementById('glb-sprint-close').addEventListener('click', function () {
+  }, true);
+  document.getElementById('glb-sprint-close').addEventListener('click', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
     modal.style.display = 'none';
+  }, true);
+  modal.addEventListener('click', function (e) {
+    e.stopPropagation();
   });
 
-  document.getElementById('glb-sprint-form').addEventListener('submit', function (e) {
-    e.preventDefault();
+  function submitSprintNow(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    var nameEl = document.getElementById('glb-sp-name');
+    var orgEl = document.getElementById('glb-sp-org');
+    var mailEl = document.getElementById('glb-sp-email');
+    var stackEl = document.getElementById('glb-sp-stack');
+    var nameVal = nameEl.value.trim();
+    var compVal = orgEl.value.trim();
+    var mailVal = mailEl.value.trim();
+    var stackVal = stackEl.value.trim() || 'Not specified';
+
+    if (!nameVal || !mailVal || mailVal.indexOf('@') === -1) {
+      alert('Please enter your Full Name and Work Email.');
+      return;
+    }
+
     var btn = document.getElementById('glb-sp-submit');
     btn.disabled = true;
     btn.textContent = 'Registering $399 Sprint...';
 
-    var nameVal = document.getElementById('glb-sp-name').value.trim();
-    var compVal = document.getElementById('glb-sp-org').value.trim();
-    var mailVal = document.getElementById('glb-sp-email').value.trim();
-    var stackVal = document.getElementById('glb-sp-stack').value.trim() || 'Not specified';
-
-    sendSprintRocketGmail('🚀 NEW GLOBOO $399 SPRINT LEAD: ' + (compVal || nameVal) + ' ($399 Flat One-Time)', {
+    sendSprintRocketGmail('🚀 NEW GLOBOO $399 SPRINT LEAD: ' + (compVal || nameVal) + ' ($399 Flat Onboarding)', {
       Lead_Type: '$399 One-Time 48-Hour Setup Sprint',
       Selected_Tier: '$399 Flat One-Time (30 Days Free Included)',
       Executive_Name: nameVal,
@@ -3154,10 +3109,14 @@ document.querySelectorAll('div').forEach(function(d) {
     box.style.display = 'block';
     box.innerHTML =
       '<strong>✓ $399 Setup Sprint Reserved!</strong><br>' +
-      'Your request has been registered with our onboarding desk. Our founder will email your Commercial Invoice ($399 Flat) + IRS Form W-8BEN from <strong>globooai@gmail.com</strong> within 2 hours to begin your 48-hour integration.';
-  });
+      'Your request for <strong>' + mailVal + '</strong> has been registered with our onboarding desk. Our founder will email your Commercial Invoice &amp; onboarding link within 2 hours.';
+  }
+
+  document.getElementById('glb-sprint-form').addEventListener('submit', submitSprintNow, true);
+  document.getElementById('glb-sp-submit').addEventListener('click', submitSprintNow, true);
 })();
 </script>
+
 <a href="https://postyourstartup.com/startup/globoo-ai?ref=badge" target="_blank">
   <img src="https://postyourstartup.com/api/badge/globoo-ai?theme=light" alt="Featured on PostYourStartup" width="212" height="55" />
 </a>
