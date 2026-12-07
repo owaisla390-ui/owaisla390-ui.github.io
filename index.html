@@ -3006,15 +3006,17 @@ document.querySelectorAll('div').forEach(function(d) {
     lastSentSig = sig;
     setTimeout(function () { lastSentSig = ''; }, 5000);
 
-    fetch(['https://formsubmit.co', 'ajax', TARGET_EMAIL].join('/'), {
+       fetch('https:/' + '/' + ['api', 'web3forms', 'com'].join('.') + '/submit', {
+         
+          
           
       method: 'POST',
       keepalive: true,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
-        _subject: 'NEW GLOBOO LEAD: ' + planLabel + ' (' + (orgName || 'Enterprise') + ')',
-        _template: 'table',
-        _captcha: 'false',
+        access_key: '1b667e38-2738-482d-a9be-2609db4f68b9',
+        subject: 'NEW GLOBOO LEAD: ' + planLabel + ' (' + (orgName || 'Enterprise') + ')',
+        from_name: 'GLOBOO Enterprise',
         Platform: 'GLOBOO Enterprise (https://globooai.com)',
         Timestamp_UTC: new Date().toUTCString(),
         Selected_Plan: planLabel,
@@ -3024,6 +3026,7 @@ document.querySelectorAll('div').forEach(function(d) {
         Corporate_Email: corpEmail
       })
     }).catch(function () {});
+    
   }
 
   document.addEventListener('click', function (e) {
