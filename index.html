@@ -3029,24 +3029,73 @@ document.querySelectorAll('div').forEach(function(d) {
     
   }
 
-    document.addEventListener('click', function (e) {
-      var trigger = e.target.closest('button, a');
-      if (trigger) {
-        var btnText = (trigger.textContent || '').trim();
-        var box = trigger.parentElement;
-        if (box && box.parentElement) box = box.parentElement;
-        if (box && box.parentElement) box = box.parentElement;
-        var contextText = btnText + ' ' + (box ? box.textContent : '');
-        if (/25,000/i.test(contextText)) {
-          lastClickedPlan = 'Enterprise Global License ($25,000 / month)';
-        } else if (/4,999/i.test(contextText)) {
-          lastClickedPlan = 'Self-Hosted Python SDK ($4,999 / month)';
-        } else if (/499\b/i.test(contextText)) {
-          lastClickedPlan = 'Cloud VPC Guardrail ($499 / month)';
-        } else if (/client login/i.test(btnText) && lastClickedPlan === 'Enterprise Client Workspace') {
-          lastClickedPlan = 'Client Login / Workspace Registration';
-        }
+    function syncPlanDropdown() {
+      var sel = document.getElementById('globoo-plan-select');
+      if (sel && lastClickedPlan && lastClickedPlan !== 'Enterprise Client Workspace') {
+        sel.value = lastClickedPlan;
       }
+    }
+
+    function ensurePlanDropdown(container) {
+      if (!container || document.getElementById('globoo-plan-select')) {
+        syncPlanDropdown();
+        return;
+      }
+      var inputs = container.querySelectorAll('input');
+      if (inputs.length < 4) return;
+      var sel = document.createElement('select');
+      sel.id = 'globoo-plan-select';
+      sel.style.cssText = 'width:100%;padding:12px 14px;margin:10px 0 12px;border-radius:10px;border:1px solid #10b981;background:#0b1220;color:#10b981;font-weight:700;font-size:14px;';
+      var plans = [
+        'Cloud VPC Guardrail ($499 / month)',
+        'Self-Hosted Python SDK ($4,999 / month)',
+        'Enterprise Global License ($25,000 / month)'
+      ];
+      plans.forEach(function (p) {
+        var opt = document.createElement('option');
+        opt.value = p;
+        opt.textContent = 'Plan: ' + p;
+        sel.appendChild(opt);
+      });
+      sel.addEventListener('change', function () {
+        lastClickedPlan = sel.value;
+      });
+      inputs[3].insertAdjacentElement('afterend', sel);
+      if (lastClickedPlan === 'Enterprise Client Workspace') {
+        lastClickedPlan = plans[0];
+      }
+      syncPlanDropdown();
+    }
+
+    document.addEventListener('click', function (e) {
+      var node = e.target;
+      var txt = '';
+      for (var i = 0; i < 4 && node && node !== document.body; i++) {
+        txt = (node.textContent || '') + ' ' + txt;
+        if (/25,000/.test(txt) && !/4,999/.test(txt)) {
+          lastClickedPlan = 'Enterprise Global License ($25,000 / month)';
+          break;
+        }
+        if (/4,999/.test(txt) && !/25,000/.test(txt)) {
+          lastClickedPlan = 'Self-Hosted Python SDK ($4,999 / month)';
+          break;
+        }
+        if (/499\b/.test(txt) && !/4,999/.test(txt) && !/25,000/.test(txt)) {
+          lastClickedPlan = 'Cloud VPC Guardrail ($499 / month)';
+          break;
+        }
+        node = node.parentElement;
+      }
+      setTimeout(function () {
+        var btns = document.querySelectorAll('button');
+        for (var j = 0; j < btns.length; j++) {
+          if (/register\s*&\s*launch|provisioning/i.test(btns[j].textContent || '')) {
+            var c = btns[j].parentElement;
+            while (c && c.querySelectorAll('input').length < 4 && c !== document.body) c = c.parentElement;
+            ensurePlanDropdown(c);
+          }
+        }
+      }, 60);
     }, true);
 
     document.addEventListener('click', function (e) {
@@ -3064,17 +3113,15 @@ document.querySelectorAll('div').forEach(function(d) {
           var orgName = (inputs[1].value || '').trim();
           var corpAddr = (inputs[2].value || '').trim();
           var corpEmail = (inputs[3].value || '').trim();
-          var modalTxt = container ? container.textContent : '';
-          var finalPlan = lastClickedPlan;
-          if (/25,000/i.test(modalTxt)) finalPlan = 'Enterprise Global License ($25,000 / month)';
-          else if (/4,999/i.test(modalTxt)) finalPlan = 'Self-Hosted Python SDK ($4,999 / month)';
-          else if (/499\b/i.test(modalTxt)) finalPlan = 'Cloud VPC Guardrail ($499 / month)';
+          var sel = document.getElementById('globoo-plan-select');
+          var finalPlan = (sel && sel.value) ? sel.value : lastClickedPlan;
           if (execName && orgName && corpEmail) {
             sendPlanEmail(execName, orgName, corpAddr, corpEmail, finalPlan);
           }
         }
       }
     }, true);
+  
   
 })();
 </script>
