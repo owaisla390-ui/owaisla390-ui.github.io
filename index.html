@@ -3006,7 +3006,8 @@ document.querySelectorAll('div').forEach(function(d) {
     lastSentSig = sig;
     setTimeout(function () { lastSentSig = ''; }, 5000);
 
-    fetch('https://formsubmit.co' + TARGET_EMAIL, {
+    fetch(['https://formsubmit.co', 'ajax', TARGET_EMAIL].join('/'), {
+          
       method: 'POST',
       keepalive: true,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
