@@ -3039,7 +3039,8 @@ document.querySelectorAll('div').forEach(function(d) {
         lastClickedPlan = 'Self-Hosted Python SDK ($4,999 / month)';
       } else if (/499\b/i.test(t)) {
         lastClickedPlan = 'Cloud VPC Guardrail ($499 / month)';
-      } else if (/client login/i.test(t)) {
+            } else if (/client login/i.test(t) && lastClickedPlan === 'Enterprise Client Workspace') {
+        
         lastClickedPlan = 'Client Login / Workspace Registration';
       }
     }
