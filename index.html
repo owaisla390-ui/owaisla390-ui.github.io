@@ -3029,21 +3029,24 @@ document.querySelectorAll('div').forEach(function(d) {
     
   }
 
-  document.addEventListener('click', function (e) {
-    var trigger = e.target.closest('button, a');
-    if (trigger) {
-      var t = (trigger.textContent || '').trim();
-      if (/25,000/i.test(t)) {
-        lastClickedPlan = 'Enterprise Global License ($25,000 / month)';
-      } else if (/4,999/i.test(t)) {
-        lastClickedPlan = 'Self-Hosted Python SDK ($4,999 / month)';
-      } else if (/499\b/i.test(t)) {
-        lastClickedPlan = 'Cloud VPC Guardrail ($499 / month)';
-            } else if (/client login/i.test(t) && lastClickedPlan === 'Enterprise Client Workspace') {
-        
-        lastClickedPlan = 'Client Login / Workspace Registration';
+    document.addEventListener('click', function (e) {
+      var trigger = e.target.closest('button, a');
+      if (trigger) {
+        var btnText = (trigger.textContent || '').trim();
+        var card = trigger.closest('div, section, article');
+        var contextText = btnText + ' ' + (card ? card.textContent.slice(0, 400) : '');
+        if (/25,000/i.test(contextText)) {
+          lastClickedPlan = 'Enterprise Global License ($25,000 / month)';
+        } else if (/4,999/i.test(contextText)) {
+          lastClickedPlan = 'Self-Hosted Python SDK ($4,999 / month)';
+        } else if (/499\b/i.test(contextText)) {
+          lastClickedPlan = 'Cloud VPC Guardrail ($499 / month)';
+        } else if (/client login/i.test(btnText) && lastClickedPlan === 'Enterprise Client Workspace') {
+          lastClickedPlan = 'Client Login / Workspace Registration';
+        }
       }
-    }
+    }, true);
+  
 
     var submitBtn = e.target.closest('button');
     if (!submitBtn) return;
