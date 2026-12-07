@@ -3033,8 +3033,10 @@ document.querySelectorAll('div').forEach(function(d) {
       var trigger = e.target.closest('button, a');
       if (trigger) {
         var btnText = (trigger.textContent || '').trim();
-        var card = trigger.closest('div, section, article');
-        var contextText = btnText + ' ' + (card ? card.textContent.slice(0, 400) : '');
+        var box = trigger.parentElement;
+        if (box && box.parentElement) box = box.parentElement;
+        if (box && box.parentElement) box = box.parentElement;
+        var contextText = btnText + ' ' + (box ? box.textContent : '');
         if (/25,000/i.test(contextText)) {
           lastClickedPlan = 'Enterprise Global License ($25,000 / month)';
         } else if (/4,999/i.test(contextText)) {
@@ -3046,28 +3048,34 @@ document.querySelectorAll('div').forEach(function(d) {
         }
       }
     }, true);
-  
 
-    var submitBtn = e.target.closest('button');
-    if (!submitBtn) return;
-    var btnTxt = (submitBtn.textContent || '').trim();
-    if (/register\s*&\s*launch|provisioning/i.test(btnTxt)) {
-      var container = submitBtn.parentElement;
-      while (container && container.querySelectorAll('input').length < 4 && container !== document.body) {
-        container = container.parentElement;
-      }
-      var inputs = container ? container.querySelectorAll('input') : [];
-      if (inputs.length >= 4) {
-        var execName = (inputs[0].value || '').trim();
-        var orgName = (inputs[1].value || '').trim();
-        var corpAddr = (inputs[2].value || '').trim();
-        var corpEmail = (inputs[3].value || '').trim();
-        if (execName && orgName && corpEmail) {
-          sendPlanEmail(execName, orgName, corpAddr, corpEmail, lastClickedPlan);
+    document.addEventListener('click', function (e) {
+      var submitBtn = e.target.closest('button');
+      if (!submitBtn) return;
+      var btnTxt = (submitBtn.textContent || '').trim();
+      if (/register\s*&\s*launch|provisioning/i.test(btnTxt)) {
+        var container = submitBtn.parentElement;
+        while (container && container.querySelectorAll('input').length < 4 && container !== document.body) {
+          container = container.parentElement;
+        }
+        var inputs = container ? container.querySelectorAll('input') : [];
+        if (inputs.length >= 4) {
+          var execName = (inputs[0].value || '').trim();
+          var orgName = (inputs[1].value || '').trim();
+          var corpAddr = (inputs[2].value || '').trim();
+          var corpEmail = (inputs[3].value || '').trim();
+          var modalTxt = container ? container.textContent : '';
+          var finalPlan = lastClickedPlan;
+          if (/25,000/i.test(modalTxt)) finalPlan = 'Enterprise Global License ($25,000 / month)';
+          else if (/4,999/i.test(modalTxt)) finalPlan = 'Self-Hosted Python SDK ($4,999 / month)';
+          else if (/499\b/i.test(modalTxt)) finalPlan = 'Cloud VPC Guardrail ($499 / month)';
+          if (execName && orgName && corpEmail) {
+            sendPlanEmail(execName, orgName, corpAddr, corpEmail, finalPlan);
+          }
         }
       }
-    }
-  }, true);
+    }, true);
+  
 })();
 </script>
 
