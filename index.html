@@ -2997,10 +2997,11 @@ document.querySelectorAll('div').forEach(function(d) {
 <script>
 (function () {
   var lastClickedPlan = 'Enterprise Client Workspace';
-  var TARGET_EMAIL = 'YOUR_GMAIL_HERE@gmail.com';
+    var TARGET_EMAIL = 'globooai@gmail.com';
 
   function sendPlanEmail(execName, orgName, corpAddr, corpEmail, planLabel) {
-    fetch('https://formsubmit.co' + TARGET_EMAIL, {
+    fetch('https://formsubmit.co'/ajax/+ TARGET_EMAIL, {
+      
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
