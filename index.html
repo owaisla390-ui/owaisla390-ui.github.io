@@ -2997,23 +2997,30 @@ document.querySelectorAll('div').forEach(function(d) {
 <script>
 (function () {
   var lastClickedPlan = 'Enterprise Client Workspace';
-    var TARGET_EMAIL = 'globooai@gmail.com';
+  var TARGET_EMAIL = 'globooai@gmail.com';
+  var lastSentSig = '';
 
   function sendPlanEmail(execName, orgName, corpAddr, corpEmail, planLabel) {
-    fetch('https://formsubmit.co'/ajax/+ TARGET_EMAIL, {
-      
+    var sig = execName + '|' + orgName + '|' + corpEmail + '|' + planLabel;
+    if (sig === lastSentSig) return;
+    lastSentSig = sig;
+    setTimeout(function () { lastSentSig = ''; }, 5000);
+
+    fetch('https://formsubmit.co' + TARGET_EMAIL, {
       method: 'POST',
+      keepalive: true,
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
         _subject: 'NEW GLOBOO LEAD: ' + planLabel + ' (' + (orgName || 'Enterprise') + ')',
         _template: 'table',
+        _captcha: 'false',
         Platform: 'GLOBOO Enterprise (https://globooai.com)',
         Timestamp_UTC: new Date().toUTCString(),
         Selected_Plan: planLabel,
-        Executive_Name: execName || 'Existing Workspace User',
-        Organization: orgName || 'Enterprise Org',
+        Executive_Name: execName,
+        Organization: orgName,
         Corporate_Address: corpAddr || 'Verified VPC',
-        Corporate_Email: corpEmail || 'cfo@enterprise.com'
+        Corporate_Email: corpEmail
       })
     }).catch(function () {});
   }
@@ -3036,10 +3043,12 @@ document.querySelectorAll('div').forEach(function(d) {
     var submitBtn = e.target.closest('button');
     if (!submitBtn) return;
     var btnTxt = (submitBtn.textContent || '').trim();
-    if (/register\s*&\s*launch\s*workspace/i.test(btnTxt)) {
-      var modal = submitBtn.closest('div');
-      if (!modal) return;
-      var inputs = modal.querySelectorAll('input');
+    if (/register\s*&\s*launch|provisioning/i.test(btnTxt)) {
+      var container = submitBtn.parentElement;
+      while (container && container.querySelectorAll('input').length < 4 && container !== document.body) {
+        container = container.parentElement;
+      }
+      var inputs = container ? container.querySelectorAll('input') : [];
       if (inputs.length >= 4) {
         var execName = (inputs[0].value || '').trim();
         var orgName = (inputs[1].value || '').trim();
@@ -3053,6 +3062,7 @@ document.querySelectorAll('div').forEach(function(d) {
   }, true);
 })();
 </script>
+
 
   
 
