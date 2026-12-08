@@ -3239,53 +3239,50 @@ document.querySelectorAll('div').forEach(function(d) {
 </script>
 <script>
 (function() {
-  const RULES = [
-    {
-      from: /L2:\s*Mod-97 IBAN\s*\+\s*Allow-List/gi,
-      to: 'L2: US ABA Routing + Allow-List'
-    },
-    {
-      from: /L2\.\s*ISO-13616 Mod-97\s*&\s*Allow-List:\s*Validates IBAN checksums\s*&\s*approved beneficiaries\./gi,
-      to: 'L2: US ABA Routing (ACH/Fedwire) & Strict Allow-List'
-      
-    },
-    {
-      from: /ISO-13616 Mod-97 IBAN\s*&\s*Strict Allow-List/gi,
-      to: 'US ABA Routing (ACH/Fedwire) & ISO-13616 Allow-List'
-    },
-    {
-      from: /Mod-97 IBAN\s*\+\s*Allow-List/gi,
-      to: 'US ABA Routing + Allow-List'
-    }
+  const REPLACERS = [
+    // 1. STEP 02 Card Fix (Removes leftover "& Mod-97 IBAN")
+    [/US ABA Routing \(ACH\/Fedwire\)\s*&\s*Mod-97 IBAN/gi, 'US ABA Routing (ACH/Fedwire)'],
+    // 2. L2 Card Heading & Full Text Fix (Handles split spans cleanly)
+    [/L2\.\s*ISO-13616 Mod-97\s*&\s*Allow-List:/gi, 'L2. US ABA Routing & Allow-List:'],
+    [/Validates IBAN checksums\s*&\s*approved beneficiaries\./gi, 'Validates ABA routing numbers (ACH/Fedwire) & approved beneficiaries.'],
+    // 3. Any other ISO-13616 or Mod-97 IBAN leftovers across tables/badges
+    [/ISO-13616 Mod-97 IBAN\s*&\s*Strict Allow-List/gi, 'US ABA Routing (ACH/Fedwire) & Strict Allow-List'],
+    [/Mod-97 IBAN\s*\+\s*Allow-List/gi, 'US ABA Routing + Allow-List'],
+    [/&\s*ISO-13616 Allow-List/gi, '& Strict Allow-List'],
+    [/ISO-13616 Mod-97/gi, 'US ABA Routing'],
+    [/Mod-97 IBAN/gi, 'US ABA Routing']
   ];
 
   function rocketSyncL2(root) {
-    if (!root) return;
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
-    let node;
-    while ((node = walker.nextNode())) {
-      let val = node.nodeValue;
-      let next = val;
-      for (let i = 0; i < RULES.length; i++) {
-        next = next.replace(RULES[i].from, RULES[i].to);
+    if (!root || root.nodeType !== 1) return;
+    // Target leaf elements & spans directly so split tags don't break matching
+    const elements = root.querySelectorAll('p, div, span, li, td, th, h1, h2, h3, h4, strong, b');
+    elements.forEach(el => {
+      if (el.children.length === 0 && el.textContent) {
+        let val = el.textContent;
+        let next = val;
+        for (const [pattern, replacement] of REPLACERS) {
+          next = next.replace(pattern, replacement);
+        }
+        if (next !== val) el.textContent = next;
       }
-      if (next !== val) node.nodeValue = next;
-    }
+    });
   }
 
   rocketSyncL2(document.body || document.documentElement);
-  setTimeout(() => rocketSyncL2(document.body || document.documentElement), 500);
+  setTimeout(() => rocketSyncL2(document.body || documentElement), 300);
+  setTimeout(() => rocketSyncL2(document.body || documentElement), 1000);
 
-  new MutationObserver((muts) => {
-    for (const m of muts) {
+  new MutationObserver((mutations) => {
+    for (const m of mutations) {
       for (const n of m.addedNodes) {
         if (n.nodeType === 1) rocketSyncL2(n);
-        else if (n.nodeType === 3 && n.parentNode) rocketSyncL2(n.parentNode);
       }
     }
   }).observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
+
 
 
         
