@@ -3191,6 +3191,7 @@ document.querySelectorAll('div').forEach(function(d) {
 </script>
 <script>
 (function() {
+  // 1. US ABA Routing (ACH/Fedwire) + Mod-97 IBAN in Python SDK
   document.querySelectorAll('pre, code, div').forEach(function(el) {
     if (!el.querySelector('div, pre') && el.textContent.indexOf('GloboPolicyShield') !== -1 && el.textContent.indexOf('allowed_ibans') !== -1) {
       el.textContent = [
@@ -3201,13 +3202,26 @@ document.querySelectorAll('div').forEach(function(d) {
     }
   });
 
-  document.querySelectorAll('p, span, div, li').forEach(function(el) {
-    if (el.children.length === 0 && el.textContent && el.textContent.indexOf('Mod-97 IBAN') !== -1 && el.textContent.indexOf('ABA Routing') === -1) {
-      el.textContent = el.textContent.replace(/Mod-97 IBAN/g, 'US ABA Routing (ACH/Fedwire) & Mod-97 IBAN');
-    }
-  });
+  // 2. Full US ABA Routing & L2 Card + Founder Name ("Owais Munir") Sync
+  function applyEnterprisePolish() {
+    document.querySelectorAll('p, span, div, li, b, strong').forEach(function(el) {
+      if (el.children.length === 0 && el.textContent) {
+        if (el.textContent.indexOf('Mod-97 IBAN') !== -1 && el.textContent.indexOf('ABA Routing') === -1) {
+          el.textContent = el.textContent.replace(/Mod-97 IBAN/g, 'US ABA Routing (ACH/Fedwire) & Mod-97 IBAN');
+        }
+        if (el.textContent.indexOf('L2: ISO-13616 Mod-97 & Allow-List') !== -1) {
+          el.textContent = 'L2: US ABA Routing & Allow-List';
+        }
+        if (el.textContent.indexOf('Validates IBAN checksums & approved beneficiaries') !== -1) {
+          el.textContent = 'Validates US ABA Routing (ACH/Fedwire), Mod-97 IBAN checksums & approved beneficiaries.';
+        }
+        if (el.textContent.indexOf('Owais M.') !== -1) {
+          el.textContent = el.textContent.replace(/Owais M\./g, 'Owais Munir');
+        }
+      }
+    });
 
-  function moveFooterToBottom() {
+    // 3. Keep Footer at the very bottom
     var f = Array.from(document.querySelectorAll('div, footer')).find(function(el) {
       return el.textContent && el.textContent.indexOf('© 2026 GLOBOO Inc.') !== -1 && el.textContent.indexOf('Loss-Prevention Business AI') !== -1 && el.querySelectorAll('div').length <= 6;
     });
@@ -3218,10 +3232,12 @@ document.querySelectorAll('div').forEach(function(d) {
       document.body.appendChild(f);
     }
   }
-  moveFooterToBottom();
-  setTimeout(moveFooterToBottom, 400);
+
+  applyEnterprisePolish();
+  setTimeout(applyEnterprisePolish, 400);
 })();
 </script>
+
 
         
 
