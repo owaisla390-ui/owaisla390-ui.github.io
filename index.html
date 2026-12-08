@@ -3237,6 +3237,54 @@ document.querySelectorAll('div').forEach(function(d) {
   setTimeout(applyEnterprisePolish, 400);
 })();
 </script>
+<script>
+(function() {
+  const RULES = [
+    {
+      from: /L2:\s*Mod-97 IBAN\s*\+\s*Allow-List/gi,
+      to: 'L2: US ABA Routing + Allow-List'
+    },
+    {
+      from: /L2\.\s*ISO-13616 Mod-97\s*&\s*Allow-List:\s*Validates IBAN checksums\s*&\s*approved beneficiaries\./gi,
+      to: 'L2. US ABA Routing & ISO-13616 Allow-List: Validates ACH/Fedwire routing checksums & approved beneficiaries.'
+    },
+    {
+      from: /ISO-13616 Mod-97 IBAN\s*&\s*Strict Allow-List/gi,
+      to: 'US ABA Routing (ACH/Fedwire) & ISO-13616 Allow-List'
+    },
+    {
+      from: /Mod-97 IBAN\s*\+\s*Allow-List/gi,
+      to: 'US ABA Routing + Allow-List'
+    }
+  ];
+
+  function rocketSyncL2(root) {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    let node;
+    while ((node = walker.nextNode())) {
+      let val = node.nodeValue;
+      let next = val;
+      for (let i = 0; i < RULES.length; i++) {
+        next = next.replace(RULES[i].from, RULES[i].to);
+      }
+      if (next !== val) node.nodeValue = next;
+    }
+  }
+
+  rocketSyncL2(document.body || document.documentElement);
+  setTimeout(() => rocketSyncL2(document.body || document.documentElement), 500);
+
+  new MutationObserver((muts) => {
+    for (const m of muts) {
+      for (const n of m.addedNodes) {
+        if (n.nodeType === 1) rocketSyncL2(n);
+        else if (n.nodeType === 3 && n.parentNode) rocketSyncL2(n.parentNode);
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
 
 
         
