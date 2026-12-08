@@ -3219,7 +3219,13 @@ document.querySelectorAll('div').forEach(function(d) {
   }
 })();
 </script>
-
+  setTimeout(function() {
+    var f = Array.from(document.querySelectorAll('div, footer')).find(function(el) {
+      return el.textContent && el.textContent.indexOf('© 2026 GLOBOO Inc.') !== -1 && el.querySelectorAll('div').length <= 6;
+    });
+    if (f) document.body.appendChild(f);
+  }, 300);
+        
 
 
 
