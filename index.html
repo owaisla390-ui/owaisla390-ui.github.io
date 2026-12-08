@@ -3189,10 +3189,8 @@ document.querySelectorAll('div').forEach(function(d) {
   run();
 })();
 </script>
-<style>*{-webkit-tap-highlight-color:transparent!important;outline:none!important}button,a{touch-action:manipulation}</style>
 <script>
 (function() {
-  // 1. Upgrade Python SDK snippet to support both US ABA Routing (ACH/Fedwire) & ISO-13616 Mod-97 IBAN
   document.querySelectorAll('pre, code, div').forEach(function(el) {
     if (!el.querySelector('div, pre') && el.textContent.indexOf('GloboPolicyShield') !== -1 && el.textContent.indexOf('allowed_ibans') !== -1) {
       el.textContent = [
@@ -3203,28 +3201,28 @@ document.querySelectorAll('div').forEach(function(d) {
     }
   });
 
-  // 2. Localize Banking Rail labels to include US ABA Routing / ACH & Fedwire alongside Mod-97 IBAN
   document.querySelectorAll('p, span, div, li').forEach(function(el) {
     if (el.children.length === 0 && el.textContent && el.textContent.indexOf('Mod-97 IBAN') !== -1 && el.textContent.indexOf('ABA Routing') === -1) {
       el.textContent = el.textContent.replace(/Mod-97 IBAN/g, 'US ABA Routing (ACH/Fedwire) & Mod-97 IBAN');
     }
   });
 
-  // 3. Move "© 2026 GLOBOO Inc." footer to the very bottom of the page
-  var footerEl = Array.from(document.querySelectorAll('div, footer')).find(function(el) {
-    return el.textContent && el.textContent.indexOf('© 2026 GLOBOO Inc.') !== -1 && el.textContent.indexOf('Zero-Loss Business AI') !== -1 && el.querySelectorAll('div').length <= 6;
-  });
-  if (footerEl && footerEl.parentElement) {
-    footerEl.parentElement.appendChild(footerEl);
+  function moveFooterToBottom() {
+    var f = Array.from(document.querySelectorAll('div, footer')).find(function(el) {
+      return el.textContent && el.textContent.indexOf('© 2026 GLOBOO Inc.') !== -1 && el.textContent.indexOf('Loss-Prevention Business AI') !== -1 && el.querySelectorAll('div').length <= 6;
+    });
+    if (f) {
+      f.style.maxWidth = '1120px';
+      f.style.margin = '48px auto 24px auto';
+      f.style.padding = '24px 20px';
+      document.body.appendChild(f);
+    }
   }
+  moveFooterToBottom();
+  setTimeout(moveFooterToBottom, 400);
 })();
 </script>
-  setTimeout(function() {
-    var f = Array.from(document.querySelectorAll('div, footer')).find(function(el) {
-      return el.textContent && el.textContent.indexOf('© 2026 GLOBOO Inc.') !== -1 && el.querySelectorAll('div').length <= 6;
-    });
-    if (f) document.body.appendChild(f);
-  }, 300);
+
         
 
 
