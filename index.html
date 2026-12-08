@@ -3282,6 +3282,39 @@ document.querySelectorAll('div').forEach(function(d) {
   }).observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
+<style>
+  /* 1. Disable default mobile tap highlight and callout flash */
+  *, *::before, *::after, button, a, [role="button"] {
+    -webkit-tap-highlight-color: transparent !important;
+    -webkit-touch-callout: none;
+  }
+
+  /* 2. Prevent sudden blue/green active or focus background/glow flash */
+  button:active, button:focus, button:focus-visible,
+  a:active, a:focus, a:focus-visible,
+  [role="button"]:active, [role="button"]:focus {
+    outline: none !important;
+    box-shadow: none !important;
+    transition: transform 0.12s ease !important;
+  }
+
+  /* 3. Suppress pseudo-element backlight glow transitions on tap */
+  button::before, button::after,
+  a::before, a::after {
+    animation: none !important;
+    transition: none !important;
+  }
+</style>
+
+<script>
+  // Release sticky focus state immediately after touch end
+  document.addEventListener('touchend', function(e) {
+    const btn = e.target.closest('button, a, [role="button"]');
+    if (btn) {
+      setTimeout(() => btn.blur(), 50);
+    }
+  }, { passive: true });
+</script>
 
 
 
