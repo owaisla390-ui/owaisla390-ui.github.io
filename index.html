@@ -3587,6 +3587,29 @@ document.querySelectorAll('div').forEach(function(d) {
   setTimeout(syncFortressSDK, 400);
 })();
 </script>
+<style>
+  /* 1. Yellow line (#ghook) ko crisp aur responsive banane ke liye */
+  #ghook {
+    margin-top: 28px !important;      /* Upar wali pill se zabardast gap */
+    margin-bottom: 18px !important;   /* Neeche wali heading se gap */
+    padding: 0 16px !important;       /* Mobile par sides se katne se bachaye */
+    font-size: clamp(11px, 3.1vw, 15px) !important; /* Screen ke mutabiq exact size */
+    line-height: 1.45 !important;
+    text-align: center !important;
+    display: block !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 2. Badi Heading (h1) ko mobile screen par fit aur crisp rakhne ke liye */
+  h1 {
+    font-size: clamp(26px, 6.2vw, 56px) !important;
+    line-height: 1.25 !important;
+    padding: 0 16px !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    box-sizing: border-box !important;
+  }
+</style>
 
 
 
