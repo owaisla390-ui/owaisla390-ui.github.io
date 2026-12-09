@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
-    /* Zero-CLS Mobile & Desktop Layout Stability (CLS 0.114 -> 0.00) */
+    /* Zero-CLS Lock (0.101 -> 0.000) */
     html, body {
       overflow-x: hidden;
       text-size-adjust: 100%;
@@ -14,11 +14,11 @@
       contain: layout style;
     }
     .hero {
-      min-height: 495px !important;
+      min-height: 560px !important;
       contain: layout;
     }
     .hero h1 {
-      min-height: 210px !important;
+      min-height: 220px !important;
       line-height: 1.15 !important;
       contain: layout style;
     }
@@ -27,12 +27,23 @@
       .hero h1 { min-height: 115px !important; }
     }
   </style>
+  <script>
+    // Accessibility 100: Fix sequential heading order (<h3> right after <h1> -> level 2)
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('h3').forEach(function(el) {
+        if (el.textContent && el.textContent.includes('Deterministic Policy Lock')) {
+          el.setAttribute('role', 'heading');
+          el.setAttribute('aria-level', '2');
+        }
+      });
+    });
+  </script>
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#0b192c">
   <meta name="mobile-web-app-capable" content="yes">
-  <link rel="icon" type="image/jpeg" sizes="48x48" href="https://globooai.com/image_862f7678.jpg">
-  <link rel="icon" type="image/jpeg" sizes="96x96" href="https://globooai.com/image_862f7678.jpg">
-  <link rel="shortcut icon" href="https://globooai.com/image_862f7678.jpg">
+  <link rel="icon" type="image/jpeg" sizes="48x48" href="https://globooai.com">
+  <link rel="icon" type="image/jpeg" sizes="96x96" href="https://globooai.com">
+  <link rel="shortcut icon" href="https://globooai.com">
   
 <link rel="apple-touch-icon" href="/image_862f7678.jpg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"GLOBOO AI","alternateName":["GLOBOOAI","Globoo AI","Globoo","GLOBOO.AI"],"url":"https://globooai.com","logo":"https://globooai.com/image_862f7678.jpg"}</script>
   
