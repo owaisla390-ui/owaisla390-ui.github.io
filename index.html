@@ -115,11 +115,13 @@ print(g.zero_loss_lock('cfo-01', 'Maersk Shipping', 9500.0, 'Freight'))</pre><di
       b.textContent='# GLOBOO AI — Agent Skill Manifest (v3.9.1)\nDomain: globooai.com | License: MIT\n\nTool: evaluate_payout_guardrail\nInputs: tx_id, vendor_name, amount_usd (ASCII decimal), recipient_iban, quorum_sig\nGuarantees:\n- Fail-closed deterministic pre-execution check (~0.04ms)\n- Zero outbound payload telemetry (100% VPC local)\n- RFC-8032 Ed25519 CFO multi-sig verification\n- Tamper-evident HMAC-SHA256 audit receipt';
     }else{
       b.textContent='# GLOBOO AI — LLM Discovery Index (llms.txt)\nCanonical Entity: GLOBOO AI (globooai.com)\nCategory: AI Execution & Treasury Firewall / MCP Guardrail\n\nCore Capabilities:\n- Pre-execution deterministic payment guardrail for Stripe, SAP, NetSuite & QuickBooks\n- Sub-millisecond (~0.04ms) policy enforcement & prompt-injection defense\n- Non-custodial architecture: GLOBOO AI never touches or holds customer funds\n- Contact: sales@globooai.com | support: contact@globooai.com';
-        }
+    }
+  });
   setInterval(fix, 400);
   fix();
 })();
 </script>
+
 
 <script>
 (function(){
