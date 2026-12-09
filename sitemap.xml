@@ -1,14 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org"
-        xmlns:image="http://google.com">
+<urlset xmlns="http://sitemaps.org">
   <url>
     <loc>https://globooai.com</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <image:image>
-      <image:loc>https://globooai.com</image:loc>
-      <image:title>GLOBOO AI Logo</image:title>
-    </image:image>
   </url>
 </urlset>
