@@ -16,16 +16,32 @@
     .hero {
       min-height: 560px !important;
       contain: layout;
-    }
-    .hero h1 {
-      min-height: 220px !important;
+    }    .hero h1 {
+      margin-top: 32px !important;
+      height: 185px !important;
+      min-height: 185px !important;
+      max-height: 185px !important;
       line-height: 1.15 !important;
+      overflow: hidden !important;
       contain: layout style;
+    }
+    #ghook {
+      position: absolute !important;
+      top: 72px !important;
+      left: 16px !important;
+      right: 16px !important;
+      margin: 0 !important;
     }
     @media (min-width: 751px) {
       .hero { min-height: 390px !important; }
-      .hero h1 { min-height: 115px !important; }
+      .hero h1 {
+        margin-top: 28px !important;
+        height: 115px !important;
+        min-height: 115px !important;
+        max-height: 115px !important;
+      }
     }
+    
   </style>
   <script>
     // Accessibility 100: Fix sequential heading order (<h3> right after <h1> -> level 2)
