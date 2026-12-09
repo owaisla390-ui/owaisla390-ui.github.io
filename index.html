@@ -98,11 +98,12 @@ print(g.zero_loss_lock('cfo-01', 'Maersk Shipping', 9500.0, 'Freight'))</pre><di
     if(!btn) return;
     let m=document.getElementById('gdocm');
     if(!m){
-      document.body.insertAdjacentHTML('beforeend','<div id="gdocm" style="position:fixed;inset:0;background:rgba(2,6,23,.88);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px"><div style="max-width:660px;width:100%;max-height:80vh;background:#0b192c;border:1px solid rgba(56,189,248,.4);border-radius:16px;padding:18px;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border-bottom:1px solid rgba(56,189,248,.2);padding-bottom:8px"><strong id="gdoct" style="color:#facc15;font-size:14px"></strong><button id="gdocc" type="button" style="background:rgba(56,189,248,.15);border:1px solid rgba(56,189,248,.35);color:#38bdf8;border-radius:8px;padding:4px 10px;font-weight:700;cursor:pointer">✕ Close</button></div><pre id="gdocb" style="margin:0;overflow:auto;color:#e2e8f0;font-size:12px;line-height:1.5;white-space:pre-wrap;font-family:monospace"></pre></div></div>');
+      document.body.insertAdjacentHTML('beforeend','<div id="gdocm" style="position:fixed;inset:0;background:rgba(2,6,23,.88);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px"><div style="max-width:660px;width:100%;max-height:80vh;background:#0b192c;border:1px solid rgba(56,189,248,.4);border-radius:16px;padding:18px;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border-bottom:1px solid rgba(56,189,248,.2);padding-bottom:8px"><strong id="gdoct" style="color:#facc15;font-size:14px"></strong><button id="gdocc" type="button" style="background:rgba(56,189,248,.15);border:1px solid rgba(56,189,248,.35);color:#38bdf8;border-radius:8px;padding:4px 10px;font-weight:700;cursor:pointer">Close</button></div><pre id="gdocb" style="margin:0;overflow:auto;color:#e2e8f0;font-size:12px;white-space:pre-wrap"></pre></div></div>');
       m=document.getElementById('gdocm');
-      document.getElementById('gdocc').onclick=()=>{m.style.display='none'};
-      m.onclick=ev=>{if(ev.target===m)m.style.display='none'};
+      document.getElementById('gdocc').onclick=()=>{m.style.display='none';};
+      m.onclick=ev=>{if(ev.target===m)m.style.display='none';};
     }
+    
     const type=btn.dataset.gdoc;
     document.getElementById('gdoct').textContent=btn.textContent.trim();
     const b=document.getElementById('gdocb');
@@ -119,7 +120,7 @@ print(g.zero_loss_lock('cfo-01', 'Maersk Shipping', 9500.0, 'Freight'))</pre><di
   fix();
 })();
 </script>
-<style>h1{min-height:118px!important;line-height:1.15!important;contain:layout style}.hero{min-height:370px!important;contain:layout}</style>
+
 <script>
 (function(){
   const L={v:'Vendor Name',amt:'Transaction Amount in USD',memo:'Transaction Memo',dl:'Select Deal Language',da:'Deal Amount in USD',cb:'Cash in Bank in USD',mb:'Monthly Burn in USD',le_n:'Full Name',le_e:'Work Email',le_c:'Company Name',le_v:'Monthly AI Spend Volume',sc_in:'Paste AI Prompt or Invoice Text'};
