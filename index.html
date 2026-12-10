@@ -2776,14 +2776,7 @@ document.querySelectorAll('div').forEach(function(d) {
     } else {
       return;
     }
-    var loginBtn = Array.from(document.querySelectorAll('button, a')).find(function(b) {
-      return (b.textContent || '').trim() === 'Client Login';
-    });
-    if (loginBtn) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      loginBtn.click();
-    }
+    
   }, true);
 
   // 2. Block empty "Modal Opened" pings & attach Selected_Plan + Name + Email + Company + Address to every real submission
