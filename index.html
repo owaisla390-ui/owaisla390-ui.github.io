@@ -3600,25 +3600,25 @@ document.querySelectorAll('div').forEach(function(d) {
 </a>
 <script>
 (function () {
-  const newSdkCode = `from fortress import GlobooFortressEngine
-
-engine = GlobooFortressEngine()
-receipt = engine.evaluate_payout(
-    tx_id="inv_2026_00941",
-    adapter="stripe",
-    raw_amount="9500.00",
-    destination="DE89370400440532013000",
-    memo="Container freight settlement"
-)
-print("APPROVED:", receipt["receipt_hmac_sha256"])`;
-
-  document.querySelectorAll("pre, code, div").forEach((el) => {
-    if (el.children.length === 0 && (el.textContent || "").includes("from Fortress import GlobooFortressEngine")) {
-      el.textContent = newSdkCode;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (!node.nodeValue) continue;
+    let txt = node.nodeValue;
+    if (
+      txt.includes("from Fortress") ||
+      txt.includes("globoo_shield_v3.py") ||
+      txt.includes("v3.9")
+    ) {
+      node.nodeValue = txt
+        .replace(/from Fortress/g, "from fortress")
+        .replace(/globoo_shield_v3\.py/g, "fortress.py")
+        .replace(/v3\.9/g, "v4.1");
     }
-  });
+  }
 })();
 </script>
+
 
 
 
