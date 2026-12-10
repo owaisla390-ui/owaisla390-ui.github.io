@@ -3612,19 +3612,14 @@ receipt = engine.evaluate_payout(
 )
 print("APPROVED:", receipt["receipt_hmac_sha256"])`;
 
-  document.querySelectorAll("pre, code").forEach((el) => {
-    const txt = el.textContent || "";
-    if (
-      txt.includes("GlobooKingOS") ||
-      txt.includes("globoo_master_v2") ||
-      txt.includes("globoo_shield_v3") ||
-      txt.includes("from Fortress import")
-    ) {
+  document.querySelectorAll("pre, code, div").forEach((el) => {
+    if (el.children.length === 0 && (el.textContent || "").includes("from Fortress import GlobooFortressEngine")) {
       el.textContent = newSdkCode;
     }
   });
 })();
 </script>
+
 
 
 
