@@ -3598,6 +3598,33 @@ document.querySelectorAll('div').forEach(function(d) {
     <p style="margin: 0; font-size: 0.875rem; color: #f9fafb; font-weight: 600;">Featured AI Agent</p>
   </div>
 </a>
+<script>
+(function () {
+  const newSdkCode = `from fortress import GlobooFortressEngine
+
+engine = GlobooFortressEngine()
+receipt = engine.evaluate_payout(
+    tx_id="inv_2026_00941",
+    adapter="stripe",
+    raw_amount="9500.00",
+    destination="DE89370400440532013000",
+    memo="Container freight settlement"
+)
+print("APPROVED:", receipt["receipt_hmac_sha256"])`;
+
+  document.querySelectorAll("pre, code").forEach((el) => {
+    const txt = el.textContent || "";
+    if (
+      txt.includes("GlobooKingOS") ||
+      txt.includes("globoo_master_v2") ||
+      txt.includes("globoo_shield_v3") ||
+      txt.includes("from Fortress import")
+    ) {
+      el.textContent = newSdkCode;
+    }
+  });
+})();
+</script>
 
 
 
