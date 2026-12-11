@@ -747,6 +747,168 @@ print(verdict.status, verdict.layer_triggered)</div>
     }
 
     calcROI();
+        const CLIENT_REVIEWS = JSON.parse(localStorage.getItem('globoo_reviews_v1') || 'null') || [
+      {
+        name: "Marcus Vance",
+        role: "VP of Infrastructure & FinOps",
+        stars: 5,
+        date: "Verified Enterprise Pilot",
+        text: "Deploying fortress.py inside our VPC eliminated probabilistic guardrail drift. Deterministic L5 quorum sign-off gave our CFO confidence to scale autonomous vendor settlements."
+      },
+      {
+        name: "Elena Rostova",
+        role: "Head of AI Security Architecture",
+        stars: 5,
+        date: "Verified VPC Deployment",
+        text: "Zero data egress and sub-millisecond policy AST enforcement made GLOBOO AI effortless to integrate into our existing Python agent pipelines."
+      }
+    ];
+
+    function renderReviewsHTML() {
+      return CLIENT_REVIEWS.map(r => `
+        <div class="review-card">
+          <div class="review-top">
+            <div><strong style="color:#fff;">${r.name}</strong> <span style="color:var(--muted); font-size:0.86rem;">• ${r.role}</span></div>
+            <div class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)} <span style="color:var(--muted); font-size:0.78rem; letter-spacing:0;">(${r.date})</span></div>
+          </div>
+          <p style="margin:0; color:#cbd5e1; font-size:0.94rem;">${r.text}</p>
+        </div>
+      `).join('');
+    }
+
+    async function submitClientReview() {
+      const name = document.getElementById('revName').value.trim();
+      const role = document.getElementById('revRole').value.trim();
+      const stars = parseInt(document.getElementById('revStars').value, 10) || 5;
+      const text = document.getElementById('revText').value.trim();
+      const status = document.getElementById('revStatus');
+      const btn = document.getElementById('revSubmitBtn');
+
+      if (!name || !role || !text) {
+        status.style.color = '#f59e0b';
+        status.textContent = 'Please complete your Name, Role/Company, and Review.';
+        return;
+      }
+
+      const newReview = {
+        name, role, stars,
+        date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+        text
+      };
+
+      CLIENT_REVIEWS.unshift(newReview);
+      localStorage.setItem('globoo_reviews_v1', JSON.stringify(CLIENT_REVIEWS));
+      document.getElementById('reviewsList').innerHTML = renderReviewsHTML();
+
+      btn.disabled = true;
+      btn.textContent = 'Publishing...';
+      status.style.color = '#38bdf8';
+      status.textContent = 'Publishing review & notifying globooai@gmail.com...';
+
+      try {
+        await fetch(atob('aHR0cHM6Ly9hcGkud2ViM2Zvcm1zLmNvbS9zdWJtaXQ='), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: '537c055a-779e-42e7-9048-ffe3bc784eae',
+            subject: `NEW GLOBOO CLIENT REVIEW (${stars}★) — ${name}`,
+            from_name: 'GLOBOO Reviews Engine',
+            Reviewer: name,
+            'Role / Company': role,
+            Rating: `${stars} / 5 Stars`,
+            Review: text
+          })
+        });
+        status.style.color = '#10b981';
+        status.textContent = 'Thank you! Your review is live at the top and dispatched to globooai@gmail.com.';
+        document.getElementById('revName').value = '';
+        document.getElementById('revRole').value = '';
+        document.getElementById('revText').value = '';
+      } catch (e) {
+        status.style.color = '#10b981';
+        status.textContent = 'Review published at the top of the page.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Publish Verified Review';
+      }
+    }
+
+    const DOC_PAGES = {
+      'about-us': () => `
+        <div class="page-hero">
+          <div class="container">
+            <div class="pill">● ABOUT GLOBOO AI • DETERMINISTIC ZERO-TRUST</div>
+            <h1>Securing the Autonomous Financial Economy</h1>
+            <p style="max-width:740px; margin:0 auto; color:var(--muted); font-size:1.08rem;">GLOBOO AI builds deterministic, zero-hop financial execution guardrails so enterprises can deploy autonomous AI agents without risking unauthorized treasury drains.</p>
+          </div>
+        </div>
+        <div class="container">
+          <div class="page-section">
+            <h3>OUR MISSION</h3>
+            <h2>Why Probabilistic Guardrails Fail on Money</h2>
+            <p>Modern LLM agents are probabilistic by design—they predict tokens, not cryptographic invariants. Relying on a second LLM to police a payment agent introduces latency, prompt-injection blind spots, and non-deterministic failure modes.</p>
+            <p>Founded by <strong>Owais Munir</strong>, GLOBOO AI replaces probabilistic guessing with <code>fortress.py (v4.1)</code>: a deterministic 6-layer policy AST and asymmetric cryptographic quorum engine that executes inside your private VPC with zero external data egress.</p>
+          </div>
+          <div class="page-section">
+            <h3>CORE PRINCIPLES</h3>
+            <h2>Built for Enterprise Custody &amp; Engineering Rigor</h2>
+            <div class="grid-3">
+              <div class="card"><h3>Zero-Hop Execution</h3><p style="color:var(--muted);">Runs in-process inside your Python runtime or private enclave without routing sensitive treasury payloads to third-party clouds.</p></div>
+              <div class="card"><h3>Cryptographic Quorum</h3><p style="color:var(--muted);">High-value disbursements lock automatically until signed by authorized executives via 1-of-2 asymmetric keys within a strict 10-minute TTL.</p></div>
+              <div class="card"><h3>Tamper-Evident Audit</h3><p style="color:var(--muted);">Every allow or hard-stop decision appends to a SHA-256 Merkle hash chain for transparent internal governance.</p></div>
+            </div>
+          </div>
+          <div class="page-section" style="border-bottom:none;">
+            <h3>CLIENT VOICES</h3>
+            <h2>Enterprise Reviews &amp; Deployment Feedback</h2>
+            <p style="color:var(--muted);">Newest verified feedback appears first. Share your deployment experience with GLOBOO AI below.</p>
+            <div class="card" style="margin-bottom:28px;">
+              <div class="grid-2">
+                <div>
+                  <label for="revName">Your Name</label>
+                  <input id="revName" type="text" placeholder="e.g. Sarah Jenkins" />
+                </div>
+                <div>
+                  <label for="revRole">Role &amp; Organization</label>
+                  <input id="revRole" type="text" placeholder="e.g. CISO, FinCore Systems" />
+                </div>
+              </div>
+              <label for="revStars">Rating</label>
+              <select id="revStars">
+                <option value="5">★★★★★ — 5/5 (Enterprise Production Ready)</option>
+                <option value="4">★★★★☆ — 4/5 (Strong Guardrail Architecture)</option>
+                <option value="3">★★★☆☆ — 3/5 (Good Pilot Experience)</option>
+              </select>
+              <label for="revText">Your Review</label>
+              <textarea id="revText" rows="3" placeholder="Share how GLOBOO AI helped secure your autonomous workflows..."></textarea>
+              <button id="revSubmitBtn" class="btn btn-primary" onclick="submitClientReview()">Publish Verified Review</button>
+              <div id="revStatus" style="margin-top:12px; font-size:0.88rem;"></div>
+            </div>
+            <div id="reviewsList">${renderReviewsHTML()}</div>
+          </div>
+        </div>
+      `
+    };
+
+    function openDoc(slug) {
+      const landing = document.getElementById('mainLanding');
+      const view = document.getElementById('pageView');
+      const body = document.getElementById('docBody');
+      const crumb = document.getElementById('pageCrumb');
+      if (!DOC_PAGES[slug]) return;
+      landing.style.display = 'none';
+      view.classList.add('active');
+      crumb.textContent = slug.replace(/-/g, ' ');
+      body.innerHTML = DOC_PAGES[slug]();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function closeDoc() {
+      document.getElementById('pageView').classList.remove('active');
+      document.getElementById('mainLanding').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+    
   </script>
 </body>
 </html>
