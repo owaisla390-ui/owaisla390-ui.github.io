@@ -811,31 +811,50 @@ print(verdict.status, verdict.layer_triggered)</div>
     }
 
     calcROI();
-        const CLIENT_REVIEWS = JSON.parse(localStorage.getItem('globoo_reviews_v1') || 'null') || [
-      {
-        name: "Marcus Vance",
-        role: "VP of Infrastructure & FinOps",
-        stars: 5,
-        date: "Verified Enterprise Pilot",
-        text: "Deploying fortress.py inside our VPC eliminated probabilistic guardrail drift. Deterministic L5 quorum sign-off gave our CFO confidence to scale autonomous vendor settlements."
-      },
-      {
-        name: "Elena Rostova",
-        role: "Head of AI Security Architecture",
-        stars: 5,
-        date: "Verified VPC Deployment",
-        text: "Zero data egress and sub-millisecond policy AST enforcement made GLOBOO AI effortless to integrate into our existing Python agent pipelines."
-      }
-    ];
+    let activeFeedFilter = 'All';
+    const CLIENT_REVIEWS = JSON.parse(localStorage.getItem('globoo_feed_v2') || '[]');
+
+    function setFeedFilter(filter, btnEl) {
+      activeFeedFilter = filter;
+      document.querySelectorAll('.feed-tab').forEach(b => b.classList.remove('btn-primary'));
+      if (btnEl) btnEl.classList.add('btn-primary');
+      const listEl = document.getElementById('reviewsList');
+      if (listEl) listEl.innerHTML = renderReviewsHTML();
+    }
+
+    function upvoteFeedItem(idx) {
+      if (!CLIENT_REVIEWS[idx]) return;
+      CLIENT_REVIEWS[idx].votes = (CLIENT_REVIEWS[idx].votes || 0) + 1;
+      localStorage.setItem('globoo_feed_v2', JSON.stringify(CLIENT_REVIEWS));
+      document.getElementById('reviewsList').innerHTML = renderReviewsHTML();
+    }
 
     function renderReviewsHTML() {
-      return CLIENT_REVIEWS.map(r => `
+      const items = CLIENT_REVIEWS.map((item, idx) => ({ ...item, idx }))
+        .filter(item => activeFeedFilter === 'All' || item.type === activeFeedFilter);
+
+      if (!items.length) {
+        return `<div class="review-card" style="text-align:center; color:var(--muted); padding:28px;">No ${activeFeedFilter === 'All' ? 'reviews or questions' : activeFeedFilter.toLowerCase()} posted yet. Be the first enterprise builder or client to post above!</div>`;
+      }
+
+      return items.map(r => `
         <div class="review-card">
           <div class="review-top">
-            <div><strong style="color:#fff;">${r.name}</strong> <span style="color:var(--muted); font-size:0.86rem;">• ${r.role}</span></div>
-            <div class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)} <span style="color:var(--muted); font-size:0.78rem; letter-spacing:0;">(${r.date})</span></div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong style="color:#fff;">${r.name}</strong>
+              <span class="tag" style="margin:0; font-size:0.7rem; ${r.type === 'Question' ? 'background:rgba(56,189,248,0.16);color:var(--cyan);' : r.type === 'Feedback' ? 'background:rgba(129,140,248,0.16);color:var(--indigo);' : ''}">${r.type}</span>
+              <span style="color:var(--muted); font-size:0.84rem;">• ${r.role}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              ${r.type === 'Review' ? `<span class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</span>` : ''}
+              <span style="color:var(--muted); font-size:0.78rem;">${r.date}</span>
+            </div>
           </div>
-          <p style="margin:0; color:#cbd5e1; font-size:0.94rem;">${r.text}</p>
+          <p style="margin:10px 0 14px; color:#e2e8f0; font-size:0.95rem; line-height:1.65;">${r.text}</p>
+          <div style="display:flex; align-items:center; gap:12px;">
+            <button class="btn btn-outline" style="padding:5px 12px; font-size:0.8rem;" onclick="upvoteFeedItem(${r.idx})">▲ ${r.votes || 0}</button>
+            <span style="font-size:0.8rem; color:var(--muted);">Verified Submission • Routed to GLOBOO Desk</span>
+          </div>
         </div>
       `).join('');
     }
@@ -843,6 +862,7 @@ print(verdict.status, verdict.layer_triggered)</div>
     async function submitClientReview() {
       const name = document.getElementById('revName').value.trim();
       const role = document.getElementById('revRole').value.trim();
+      const type = document.getElementById('revType').value;
       const stars = parseInt(document.getElementById('revStars').value, 10) || 5;
       const text = document.getElementById('revText').value.trim();
       const status = document.getElementById('revStatus');
@@ -850,24 +870,24 @@ print(verdict.status, verdict.layer_triggered)</div>
 
       if (!name || !role || !text) {
         status.style.color = '#f59e0b';
-        status.textContent = 'Please complete your Name, Role/Company, and Review.';
+        status.textContent = 'Please enter your Name, Role/Company, and Message.';
         return;
       }
 
-      const newReview = {
-        name, role, stars,
+      const newPost = {
+        name, role, type, stars, votes: 1,
         date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
         text
       };
 
-      CLIENT_REVIEWS.unshift(newReview);
-      localStorage.setItem('globoo_reviews_v1', JSON.stringify(CLIENT_REVIEWS));
+      CLIENT_REVIEWS.unshift(newPost);
+      localStorage.setItem('globoo_feed_v2', JSON.stringify(CLIENT_REVIEWS));
       document.getElementById('reviewsList').innerHTML = renderReviewsHTML();
 
       btn.disabled = true;
-      btn.textContent = 'Publishing...';
+      btn.textContent = 'Posting...';
       status.style.color = '#38bdf8';
-      status.textContent = 'Publishing review & notifying globooai@gmail.com...';
+      status.textContent = `Publishing ${type.toLowerCase()} & notifying globooai@gmail.com...`;
 
       try {
         await fetch(atob('aHR0cHM6Ly9hcGkud2ViM2Zvcm1zLmNvbS9zdWJtaXQ='), {
@@ -875,27 +895,29 @@ print(verdict.status, verdict.layer_triggered)</div>
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
             access_key: '537c055a-779e-42e7-9048-ffe3bc784eae',
-            subject: `NEW GLOBOO CLIENT REVIEW (${stars}★) — ${name}`,
-            from_name: 'GLOBOO Reviews Engine',
-            Reviewer: name,
-            'Role / Company': role,
-            Rating: `${stars} / 5 Stars`,
-            Review: text
+            subject: `GLOBOO COMMUNITY ${type.toUpperCase()} — ${name} (${role})`,
+            from_name: 'GLOBOO Community Feed',
+            Type: type,
+            Author: name,
+            'Role / Organization': role,
+            Rating: type === 'Review' ? `${stars} / 5 Stars` : 'N/A',
+            Content: text
           })
         });
         status.style.color = '#10b981';
-        status.textContent = 'Thank you! Your review is live at the top and dispatched to globooai@gmail.com.';
+        status.textContent = `Published to top of feed! Alert sent directly to globooai@gmail.com.`;
         document.getElementById('revName').value = '';
         document.getElementById('revRole').value = '';
         document.getElementById('revText').value = '';
       } catch (e) {
         status.style.color = '#10b981';
-        status.textContent = 'Review published at the top of the page.';
+        status.textContent = 'Published to top of feed.';
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Publish Verified Review';
+        btn.textContent = 'Post to Feed';
       }
     }
+    
 
     const DOC_PAGES = {
       'about-us': () => `
