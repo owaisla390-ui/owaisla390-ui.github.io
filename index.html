@@ -944,11 +944,11 @@ print(verdict.status, verdict.layer_triggered)</div>
               <div class="card"><h3>Tamper-Evident Audit</h3><p style="color:var(--muted);">Every allow or hard-stop decision appends to a SHA-256 Merkle hash chain for transparent internal governance.</p></div>
             </div>
           </div>
-          <div class="page-section" style="border-bottom:none;">
-            <h3>CLIENT VOICES</h3>
-            <h2>Enterprise Reviews &amp; Deployment Feedback</h2>
-            <p style="color:var(--muted);">Newest verified feedback appears first. Share your deployment experience with GLOBOO AI below.</p>
-            <div class="card" style="margin-bottom:28px;">
+                    <div class="page-section" style="border-bottom:none;">
+            <h3>COMMUNITY &amp; CLIENT FEED</h3>
+            <h2>Enterprise Reviews, Questions &amp; Builder Feedback</h2>
+            <p style="color:var(--muted);">Ask a technical question about <code>fortress.py (v4.1)</code>, share deployment feedback, or post a verified review. Newest posts appear first and notify our engineering desk immediately.</p>
+            <div class="card" style="margin-bottom:22px;">
               <div class="grid-2">
                 <div>
                   <label for="revName">Your Name</label>
@@ -959,20 +959,39 @@ print(verdict.status, verdict.layer_triggered)</div>
                   <input id="revRole" type="text" placeholder="e.g. CISO, FinCore Systems" />
                 </div>
               </div>
-              <label for="revStars">Rating</label>
-              <select id="revStars">
-                <option value="5">★★★★★ — 5/5 (Enterprise Production Ready)</option>
-                <option value="4">★★★★☆ — 4/5 (Strong Guardrail Architecture)</option>
-                <option value="3">★★★☆☆ — 3/5 (Good Pilot Experience)</option>
-              </select>
-              <label for="revText">Your Review</label>
-              <textarea id="revText" rows="3" placeholder="Share how GLOBOO AI helped secure your autonomous workflows..."></textarea>
-              <button id="revSubmitBtn" class="btn btn-primary" onclick="submitClientReview()">Publish Verified Review</button>
+              <div class="grid-2">
+                <div>
+                  <label for="revType">Post Category</label>
+                  <select id="revType">
+                    <option value="Review">★ Client Review</option>
+                    <option value="Question">? Technical Question</option>
+                    <option value="Feedback">◈ Architecture Feedback</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="revStars">Rating (For Reviews)</label>
+                  <select id="revStars">
+                    <option value="5">★★★★★ — 5/5</option>
+                    <option value="4">★★★★☆ — 4/5</option>
+                    <option value="3">★★★☆☆ — 3/5</option>
+                  </select>
+                </div>
+              </div>
+              <label for="revText">Share a Review, Question, or Milestone</label>
+              <textarea id="revText" rows="3" placeholder="Ask about VPC deployment, L5 CFO quorum, or share your review..."></textarea>
+              <button id="revSubmitBtn" class="btn btn-primary" onclick="submitClientReview()">Post to Feed</button>
               <div id="revStatus" style="margin-top:12px; font-size:0.88rem;"></div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+              <button class="btn btn-outline btn-primary feed-tab" style="padding:7px 14px; font-size:0.82rem;" onclick="setFeedFilter('All', this)">All</button>
+              <button class="btn btn-outline feed-tab" style="padding:7px 14px; font-size:0.82rem;" onclick="setFeedFilter('Review', this)">Reviews</button>
+              <button class="btn btn-outline feed-tab" style="padding:7px 14px; font-size:0.82rem;" onclick="setFeedFilter('Question', this)">Questions</button>
+              <button class="btn btn-outline feed-tab" style="padding:7px 14px; font-size:0.82rem;" onclick="setFeedFilter('Feedback', this)">Feedback</button>
             </div>
             <div id="reviewsList">${renderReviewsHTML()}</div>
           </div>
-        </div>
+          
       `      ,
       'privacy-policy': () => `
         <div class="page-hero">
