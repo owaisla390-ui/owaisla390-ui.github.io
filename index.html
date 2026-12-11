@@ -1105,6 +1105,57 @@ print(verdict.status, verdict.layer_triggered)</div>
       if (landing) landing.style.display = 'block';
       window.scrollTo(0, 0);
     }
+       async function submitContactDesk() {
+      const name = document.getElementById('cName').value.trim();
+      const email = document.getElementById('cEmail').value.trim();
+      const topic = document.getElementById('cTopic').value;
+      const msg = document.getElementById('cMsg').value.trim();
+      const status = document.getElementById('cStatus');
+      const btn = document.getElementById('cSubmitBtn');
+
+      if (!name || !email || !msg) {
+        status.style.color = '#f59e0b';
+        status.textContent = 'Please enter your Name, Work Email, and Message.';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Dispatching...';
+      status.style.color = '#38bdf8';
+      status.textContent = 'Routing inquiry to globooai@gmail.com...';
+
+      try {
+        const res = await fetch(atob('aHR0cHM6Ly9hcGkud2ViM2Zvcm1zLmNvbS9zdWJtaXQ='), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: '537c055a-779e-42e7-9048-ffe3bc784eae',
+            subject: `GLOBOO CONTACT DESK: ${topic} (${name})`,
+            from_name: 'GLOBOO Contact Portal',
+            Name: name,
+            Email: email,
+            Department: topic,
+            Message: msg
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          status.style.color = '#10b981';
+          status.textContent = 'Message delivered! Alert dispatched directly to globooai@gmail.com.';
+          document.getElementById('cName').value = '';
+          document.getElementById('cEmail').value = '';
+          document.getElementById('cMsg').value = '';
+        } else {
+          throw new Error('Failed');
+        }
+      } catch (e) {
+        status.style.color = '#ef4444';
+        status.textContent = 'Network issue. Please email globooai@gmail.com directly.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Dispatch Direct Message';
+      }
+       }
     
       
     
