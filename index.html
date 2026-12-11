@@ -519,16 +519,15 @@ print(verdict.status, verdict.layer_triggered)</div>
       </div>
     </div>
   </footer>
-
   <!-- Full-Page Enterprise Document & Policy Reader -->
-  <div id="docModal" class="doc-modal" onclick="if(event.target===this)closeDoc()">
-    <div class="doc-sheet">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; border-bottom:1px solid var(--border); padding-bottom:14px;">
-        <span class="tag" style="margin:0;">GLOBOO AI • OFFICIAL DOCUMENTATION</span>
-        <button class="btn btn-outline" onclick="closeDoc()">✕ Close Page</button>
+  <div id="pageView">
+    <div class="page-topbar">
+      <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+        <button class="btn btn-outline" onclick="closeDoc()">← Back to GLOBOO AI Home</button>
+        <span id="pageCrumb" style="font-size:0.82rem; color:var(--cyan); font-weight:700; text-transform:uppercase;"></span>
       </div>
-      <div id="docBody"></div>
     </div>
+    <div id="docBody"></div>
   </div>
   
 
@@ -892,24 +891,28 @@ print(verdict.status, verdict.layer_triggered)</div>
       `
     };
 
-    function openDoc(slug) {
+        function openDoc(slug) {
       const landing = document.getElementById('mainLanding');
       const view = document.getElementById('pageView');
       const body = document.getElementById('docBody');
       const crumb = document.getElementById('pageCrumb');
-      if (!DOC_PAGES[slug]) return;
-      landing.style.display = 'none';
+      if (!DOC_PAGES[slug] || !view || !body) return;
+      if (landing) landing.style.display = 'none';
       view.classList.add('active');
-      crumb.textContent = slug.replace(/-/g, ' ');
+      if (crumb) crumb.textContent = slug.replace(/-/g, ' ');
       body.innerHTML = DOC_PAGES[slug]();
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo(0, 0);
     }
 
     function closeDoc() {
-      document.getElementById('pageView').classList.remove('active');
-      document.getElementById('mainLanding').style.display = 'block';
-      window.scrollTo({ top: 0, behavior: 'instant' });
-        }
+      const landing = document.getElementById('mainLanding');
+      const view = document.getElementById('pageView');
+      if (view) view.classList.remove('active');
+      if (landing) landing.style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+    
+      
     
   </script>
 </body>
