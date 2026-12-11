@@ -888,7 +888,57 @@ print(verdict.status, verdict.layer_triggered)</div>
             <div id="reviewsList">${renderReviewsHTML()}</div>
           </div>
         </div>
+      `      ,
+      'privacy-policy': () => `
+        <div class="page-hero">
+          <div class="container">
+            <div class="pill">● LEGAL &amp; DATA GOVERNANCE • UPDATED DECEMBER 2026</div>
+            <h1>GLOBOO AI Enterprise Privacy Policy</h1>
+            <p style="max-width:760px; margin:0 auto; color:var(--muted); font-size:1.06rem;">How GLOBOO AI protects corporate identity, VPC deployment metadata, and user privacy under a strict Zero-Egress architecture.</p>
+          </div>
+        </div>
+        <div class="container">
+          <div class="page-section">
+            <h3>ARTICLE 01 • ARCHITECTURAL PRIVACY</h3>
+            <h2>1. Zero-Egress Runtime Isolation</h2>
+            <p>GLOBOO AI (operated by Founder Owais Munir, reachable at <strong>globooai@gmail.com</strong>) is architected so that all deterministic firewall checks via <code>fortress.py (v4.1)</code> run locally inside your designated compute environment or Virtual Private Cloud (VPC).</p>
+            <ul>
+              <li><strong>No Financial Payload Egress:</strong> Disbursement amounts, wallet addresses, IBANs, internal memos, and agent reasoning prompts never leave your infrastructure.</li>
+              <li><strong>Customer-Owned Audit Storage:</strong> Layer 6 SHA-256 Merkle audit chains are written solely to storage buckets controlled by your security team.</li>
+            </ul>
+          </div>
+
+          <div class="page-section">
+            <h3>ARTICLE 02 • PERSONAL DATA COLLECTED</h3>
+            <h2>2. Information Collected via globooai.com</h2>
+            <p>We practice strict data minimization and collect only information you explicitly provide:</p>
+            <ul>
+              <li><strong>Enterprise Provisioning Requests:</strong> Executive Name, Corporate Email, Organization/VPC identifier, and requested license tier.</li>
+              <li><strong>Published Client Reviews:</strong> Reviewer Name, organizational title, rating, and feedback submitted on our About page.</li>
+              <li><strong>Client-Side Evaluation Tools:</strong> Inputs entered into the Live 6-Layer Sandbox, Invoice Threat Scanner, and CFO ROI Calculator run 100% locally in browser memory and are never transmitted to any server.</li>
+            </ul>
+          </div>
+
+          <div class="page-section">
+            <h3>ARTICLE 03 • LAWFUL USE &amp; NON-MONETIZATION</h3>
+            <h2>3. Purpose Limitation &amp; Zero Data Sales</h2>
+            <p>Submitted contact records are used exclusively to issue SDK license keys, deliver architectural onboarding support, and respond to security or procurement inquiries. GLOBOO AI never sells, rents, or shares personal or corporate data with advertisers, data brokers, or external AI training pipelines.</p>
+          </div>
+
+          <div class="page-section">
+            <h3>ARTICLE 04 • ENCRYPTION &amp; RETENTION</h3>
+            <h2>4. Transport Security &amp; Retention Schedule</h2>
+            <p>All web traffic and inquiry submissions are protected via TLS 1.2/1.3 encryption and routed directly to our official operations desk (<code>globooai@gmail.com</code>). Records are retained only while needed for active licensing or legal compliance and are deleted immediately upon verified request.</p>
+          </div>
+
+          <div class="page-section" style="border-bottom:none;">
+            <h3>ARTICLE 05 • GLOBAL PRIVACY RIGHTS</h3>
+            <h2>5. Access, Correction &amp; Erasure (GDPR / CCPA)</h2>
+            <p>Visitors and enterprise contacts worldwide may request access to, correction of, or permanent deletion of their contact records at any time by emailing <a href="mailto:globooai@gmail.com">globooai@gmail.com</a>.</p>
+          </div>
+        </div>
       `
+      
     };
 
         function openDoc(slug) {
