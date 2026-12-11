@@ -433,17 +433,20 @@ print(verdict.status, verdict.layer_triggered)</div>
       <p style="color:var(--muted); font-size:0.9rem; margin-bottom:16px;">Provisioning air-gapped SDK keys &amp; VPC deployment package.</p>
       <label for="selectedPlan">Selected Tier</label>
       <input id="selectedPlan" type="text" readonly />
+      <label for="execName">Executive Name</label>
+      <input id="execName" type="text" placeholder="Owais Munir" />
       <label for="workEmail">Corporate Email</label>
       <input id="workEmail" type="email" placeholder="cfo@company.com" />
       <label for="companyName">Organization / VPC Environment</label>
       <input id="companyName" type="text" placeholder="Acme Financial Corp (AWS us-east-1)" />
       <div style="display:flex; gap:10px; justify-content:flex-end;">
         <button class="btn btn-outline" onclick="closeModals()">Cancel</button>
-        <button class="btn btn-primary" onclick="submitLicenseRequest()">Submit Request</button>
+        <button id="licenseSubmitBtn" class="btn btn-primary" onclick="submitLicenseRequest()">Submit Request</button>
       </div>
       <div id="licenseStatus" style="margin-top:12px; font-size:0.88rem; color:var(--emerald);"></div>
     </div>
   </div>
+  
 
   <!-- Client Login: GLOBOO VPC COMMAND VAULT -->
   <div id="vaultModal" class="modal-backdrop" onclick="if(event.target===this)closeModals()">
@@ -562,16 +565,57 @@ print(verdict.status, verdict.layer_triggered)</div>
       document.getElementById('licenseModal').classList.add('open');
     }
 
-    function submitLicenseRequest() {
+       async function submitLicenseRequest() {
       const plan = document.getElementById('selectedPlan').value;
+      const execName = document.getElementById('execName').value.trim();
       const email = document.getElementById('workEmail').value.trim();
-      if (!email) {
-        document.getElementById('licenseStatus').textContent = 'Please enter a valid corporate email.';
+      const org = document.getElementById('companyName').value.trim();
+      const statusEl = document.getElementById('licenseStatus');
+      const btn = document.getElementById('licenseSubmitBtn');
+
+      if (!execName || !email || !org) {
+        statusEl.style.color = '#f59e0b';
+        statusEl.textContent = 'Please enter Executive Name, Corporate Email, and Organization.';
         return;
       }
-      document.getElementById('licenseStatus').textContent =
-        `Request logged for ${plan}. Provisioning packet sent to ${email} & sales@globooai.com.`;
-    }
+
+      btn.disabled = true;
+      btn.textContent = 'Dispatching...';
+      statusEl.style.color = '#38bdf8';
+      statusEl.textContent = 'Transmitting encrypted license request...';
+
+      try {
+        const res = await fetch('https://web3forms.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            access_key: 'YOUR_WEB3FORMS_ACCESS_KEY_HERE',
+            subject: `NEW GLOBOO LEAD: ${plan} (${org})`,
+            from_name: 'GLOBOO Enterprise',
+            Platform: 'GLOBOO Enterprise (https://globooai.com)',
+            'Timestamp UTC': new Date().toUTCString(),
+            'Selected Plan': plan,
+            'Executive Name': execName,
+            Organization: org,
+            'Corporate Email': email
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          statusEl.style.color = '#10b981';
+          statusEl.textContent = `Request confirmed for ${plan}. Provisioning alert dispatched to sales@globooai.com & globooai@gmail.com.`;
+        } else {
+          throw new Error(data.message || 'Submission failed');
+        }
+      } catch (err) {
+        statusEl.style.color = '#ef4444';
+        statusEl.textContent = 'Network error. Please email sales@globooai.com directly.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Request';
+      }
+       }
+    
 
     function openVaultModal() {
       closeModals();
