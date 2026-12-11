@@ -1393,6 +1393,139 @@ print(verdict.status, verdict.layer_triggered)</div>
           </div>
         </div>
       `
+            ,
+      'sdk-docs': () => `
+        <div class="page-hero">
+          <div class="container">
+            <div class="pill">● DEVELOPER DOCUMENTATION • PYTHON 3.11+ PARCEL</div>
+            <h1>fortress.py (v4.1) Enterprise SDK</h1>
+            <p style="max-width:760px; margin:0 auto; color:var(--muted); font-size:1.06rem;">Technical integration reference for deploying the deterministic 6-layer zero-trust financial firewall inside your Python agent runtime or private VPC.</p>
+          </div>
+        </div>
+        <div class="container">
+          <div class="page-section">
+            <h3>SECTION 01 • ENVIRONMENT &amp; INSTALLATION</h3>
+            <h2>1. System Requirements &amp; Air-Gapped Wheel Deployment</h2>
+            <p><code>fortress.py (v4.1)</code> is packaged as a self-contained, zero-egress Python parcel designed for deterministic in-process execution on Linux servers, Docker containers, Kubernetes pods, and AWS Nitro enclaves.</p>
+            <ul>
+              <li><strong>Supported Runtimes:</strong> Python 3.11, 3.12, and 3.13 (x86_64 &amp; ARM64).</li>
+              <li><strong>Zero External Runtime Calls:</strong> All AST evaluations, regex/Unicode sanitizers, Ed25519 signature checks, and SHA-256 Merkle hashing run locally in memory.</li>
+            </ul>
+            <div class="terminal"># Install from your private VPC artifact registry or provisioned SDK wheel
+pip install ./globoo_fortress-4.1.0-py3-none-any.whl --no-index --find-links=./wheels</div>
+          </div>
+
+          <div class="page-section">
+            <h3>SECTION 02 • DETERMINISTIC POLICY SCHEMA</h3>
+            <h2>2. Configuring <code>treasury_guardrails_v4.yaml</code></h2>
+            <p>Define hard spend limits, destination allowlists, velocity windows, and L5 CFO quorum thresholds in a version-controlled YAML policy file:</p>
+            <div class="terminal">version: "4.1"
+engine_mode: "FAIL_CLOSED"
+quorum:
+  threshold_usd: 10000
+  required_signatures: 1
+  authorized_signers:
+    - "ed25519:cfo_primary_pubkey_hex"
+    - "ed25519:vp_finance_hsm_pubkey_hex"
+  ttl_seconds: 600
+guardrails:
+  max_single_tx_usd: 50000
+  hourly_velocity_cap_usd: 100000
+  allowlisted_recipients:
+    - "vendor-aws-enterprise-01"
+    - "0x89A4F31C..."
+  block_prompt_override_patterns: true</div>
+          </div>
+
+          <div class="page-section">
+            <h3>SECTION 03 • PYTHON INTEGRATION &amp; VERDICT STATES</h3>
+            <h2>3. Wrapping Autonomous Agent Disbursement Calls</h2>
+            <p>Instantiate <code>GlobooFortressEngine</code> once at worker startup and wrap every tool call or payment execution path:</p>
+            <div class="terminal">from fortress import GlobooFortressEngine, VerdictStatus
+
+engine = GlobooFortressEngine(
+    policy_path="treasury_guardrails_v4.yaml",
+    ledger_path="/var/log/globoo/merkle_audit.jsonl"
+)
+
+verdict = engine.evaluate_transaction(
+    agent_id="procurement-bot-01",
+    nonce="9f82c1a4-7b1e-4d90",
+    signature="ed25519_sig_payload...",
+    recipient="0x89A4F31C...",
+    amount_usd=24500,
+    memo="Q4 Cloud Infrastructure Settlement"
+)
+
+if verdict.status == VerdictStatus.APPROVED_FOR_SETTLEMENT:
+    execute_transfer(verdict.merkle_proof)
+elif verdict.status == VerdictStatus.ESCALATED_TO_L5_QUORUM:
+    notify_cfo_quorum(verdict.quorum_challenge_id, ttl=600)
+else:
+    raise SecurityError(f"Blocked at {verdict.layer_triggered}: {verdict.reason}")</div>
+          </div>
+
+          <div class="page-section" style="border-bottom:none;">
+            <h3>SECTION 04 • SDK PROVISIONING</h3>
+            <h2>4. Requesting Your Licensed v4.1 SDK Parcel</h2>
+            <p>To obtain your licensed <code>fortress.py (v4.1)</code> wheel package and deployment checksums, use the Enterprise Tiers section on the home page or contact <a href="mailto:globooai@gmail.com">globooai@gmail.com</a>.</p>
+          </div>
+        </div>
+      `
+            ,
+      'merkle-ledger': () => `
+        <div class="page-hero">
+          <div class="container">
+            <div class="pill">● LAYER 06 • CRYPTOGRAPHIC AUDIT &amp; PROVENANCE</div>
+            <h1>L6 Immutable Merkle Audit Ledger</h1>
+            <p style="max-width:760px; margin:0 auto; color:var(--muted); font-size:1.06rem;">Tamper-evident SHA-256 hash-chained audit logging that records every autonomous agent evaluation, policy block, and L5 CFO quorum approval inside your VPC.</p>
+          </div>
+        </div>
+        <div class="container">
+          <div class="page-section">
+            <h3>SECTION 01 • CRYPTOGRAPHIC HASH CHAINING</h3>
+            <h2>1. How Layer 6 Prevents Silent Log Tampering</h2>
+            <p>Standard application logs can be altered or deleted if a host is compromised. Layer 6 of <code>fortress.py (v4.1)</code> links every firewall decision into an append-only cryptographic hash chain where each record embeds the SHA-256 digest of the preceding entry:</p>
+            <ul>
+              <li><strong>Deterministic Event Binding:</strong> Each leaf hash binds the UTC timestamp, agent ID, session nonce, normalized destination, USD amount, triggered firewall layer, and final verdict.</li>
+              <li><strong>Instant Integrity Verification:</strong> Modifying, deleting, or reordering even a single historical entry breaks every subsequent Merkle root hash, immediately alerting internal auditors.</li>
+            </ul>
+          </div>
+
+          <div class="page-section">
+            <h3>SECTION 02 • IMMUTABLE LEDGER RECORD SCHEMA</h3>
+            <h2>2. Structured Audit Entry Format (<code>merkle_audit.jsonl</code>)</h2>
+            <p>Every allowed, escalated, or hard-stopped transaction produces a self-contained cryptographic receipt stored locally on your infrastructure:</p>
+            <div class="terminal">{
+  "seq": 10482,
+  "timestamp_utc": "2026-12-11T18:15:04.219Z",
+  "agent_id": "procurement-bot-01",
+  "recipient": "0x89A4F31C...",
+  "amount_usd": 24500.00,
+  "verdict": "APPROVED_FOR_SETTLEMENT",
+  "l5_quorum_signer": "ed25519:cfo_primary_pubkey_hex",
+  "prev_hash": "0x4e19b8c02d71a9f3...88d2",
+  "entry_hash": "0x9f82c1a47b1e4d90...e41b"
+}</div>
+          </div>
+
+          <div class="page-section">
+            <h3>SECTION 03 • SOVEREIGN WORM STORAGE &amp; SIEM EXPORT</h3>
+            <h2>3. Customer-Owned Storage &amp; Zero External Egress</h2>
+            <p>Layer 6 never transmits financial audit records to GLOBOO AI servers. Your security engineering team routes <code>merkle_audit.jsonl</code> directly to write-once-read-many (WORM) storage or internal compliance pipelines:</p>
+            <ul>
+              <li><strong>Immutable Object Lock:</strong> Compatible with AWS S3 Object Lock, local append-only volumes, and hardware-backed syslog collectors.</li>
+              <li><strong>Auditor-Ready Verification:</strong> Export any date range and verify the continuous SHA-256 chain offline without exposing live API keys.</li>
+            </ul>
+          </div>
+
+          <div class="page-section" style="border-bottom:none;">
+            <h3>SECTION 04 • AUDIT ARCHITECTURE DESK</h3>
+            <h2>4. Merkle Verification &amp; Enterprise Governance Support</h2>
+            <p>For assistance configuring WORM log retention or integrating Layer 6 Merkle proofs into your internal audit workflow, contact <a href="mailto:globooai@gmail.com">globooai@gmail.com</a>.</p>
+          </div>
+        </div>
+      `
       
     };
 
