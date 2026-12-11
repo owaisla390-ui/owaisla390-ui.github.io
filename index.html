@@ -56,7 +56,7 @@
       background: rgba(3, 7, 18, 0.96);
       border-bottom: 1px solid var(--border);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
     .brand {
       display: flex; align-items: center; gap: 10px;
       font-weight: 800; font-size: 1.25rem; letter-spacing: 0.6px; color: #fff;
@@ -67,7 +67,7 @@
       box-shadow: 0 0 12px var(--emerald);
     }
     .brand span { color: var(--cyan); }
-        .nav-links { display: flex; gap: 22px; flex-wrap: wrap; font-size: 0.9rem; font-weight: 500; }
+    .nav-links { display: flex; gap: 16px; align-items: center; font-size: 0.85rem; font-weight: 500; white-space: nowrap; }@media (max-width: 760px) { .nav-links { display: none; } }
     .nav-links a { color: var(--muted); transition: 0.2s; }
     .nav-links a:hover { color: #fff; }
     .btn {
@@ -196,7 +196,7 @@
       <a href="#pricing" class="btn btn-outline">View Enterprise Tiers</a>
     </div>
     <div class="telemetry-strip">
-      <div class="metric-box"><div class="metric-val">&lt; 1.8 ms</div><div class="metric-lbl">Deterministic Latency</div></div>
+      <div class="metric-box"><div class="metric-val">&lt; 0.42 ms</div><div class="metric-lbl">Deterministic Latency</div></div>
       <div class="metric-box"><div class="metric-val">6 Layers</div><div class="metric-lbl">Zero-Trust Pipeline</div></div>
       <div class="metric-box"><div class="metric-val">100% VPC</div><div class="metric-lbl">Zero Data Egress</div></div>
       <div class="metric-box"><div class="metric-val">SOC2 / ISO</div><div class="metric-lbl">Merkle Audit Ready</div></div>
