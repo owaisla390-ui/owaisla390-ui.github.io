@@ -181,11 +181,34 @@
       position: fixed; inset: 0; background: rgba(2, 6, 23, 0.94);
       display: none; justify-content: center; overflow-y: auto; z-index: 120; padding: 32px 16px;
     }
-    .doc-modal.open { display: flex; }
-    .doc-sheet {
-      background: #0b1120; border: 1px solid var(--border-glow); border-radius: 18px;
-      max-width: 860px; width: 100%; padding: 36px; margin: auto; color: #e2e8f0;
+        #pageView {
+      display: none;
+      min-height: 100vh;
+      background: var(--bg);
+      padding-bottom: 60px;
     }
+    #pageView.active { display: block; }
+    .page-topbar {
+      background: #0b1120; border-bottom: 1px solid var(--border);
+      padding: 14px 0; position: sticky; top: 72px; z-index: 45;
+    }
+    .page-hero {
+      padding: 56px 0 40px; text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(ellipse 75% 50% at 50% 0%, rgba(56, 189, 248, 0.14), transparent);
+    }
+    .page-section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+    .page-section h3 { color: var(--cyan); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+    .page-section h2 { font-size: 1.75rem; color: #fff; margin-bottom: 14px; }
+    .page-section p, .page-section li { color: #cbd5e1; font-size: 0.98rem; line-height: 1.75; margin-bottom: 14px; }
+    .review-card {
+      background: #0b1120; border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; margin-bottom: 14px;
+    }
+    .review-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 8px; }
+    .stars { color: #f59e0b; letter-spacing: 2px; font-size: 0.95rem; }
+    
+    
     .doc-sheet h2 { color: #fff; margin-bottom: 8px; }
     .doc-sheet h3 { color: var(--cyan); margin: 22px 0 8px; font-size: 1.08rem; }
     .doc-sheet p, .doc-sheet li { color: #cbd5e1; font-size: 0.95rem; margin-bottom: 10px; line-height: 1.7; }
