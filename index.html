@@ -6,9 +6,7 @@
   <title>GLOBOO AI — Deterministic Zero-Trust Financial Firewall (v4.1)</title>
   <meta name="description" content="GLOBOO AI is a 6-Layer Deterministic Zero-Trust Financial Firewall for Autonomous AI Agents. Prevent unauthorized payouts, prompt injections, and shadow API drains." />
   <link rel="canonical" href="https://globooai.com" />
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
+  
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -43,25 +41,19 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 50% -10%, rgba(56, 189, 248, 0.18), transparent 45%),
-        radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.10), transparent 40%),
-        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      background-image: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(56, 189, 248, 0.16), transparent);
       color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
     }
-    code, .terminal { font-family: 'JetBrains Mono', monospace; }
+    code, .terminal { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     a { color: var(--cyan); text-decoration: none; }
     .container { max-width: 1200px; margin: 0 auto; padding: 0 22px; }
     header {
       position: sticky; top: 0; z-index: 60;
-      background: rgba(3, 7, 18, 0.82);
-      backdrop-filter: blur(16px);
+      background: rgba(3, 7, 18, 0.96);
       border-bottom: 1px solid var(--border);
     }
     .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
@@ -120,7 +112,7 @@
       gap: 14px; margin-top: 48px;
     }
     .metric-box {
-      background: var(--surface); backdrop-filter: blur(12px);
+      background: #0b1120;
       border: 1px solid var(--border); border-radius: 12px; padding: 16px;
     }
     .metric-val { font-size: 1.45rem; font-weight: 800; color: #fff; }
@@ -131,9 +123,9 @@
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
     .card {
-      background: var(--surface); backdrop-filter: blur(14px);
+      background: #0b1120;
       border: 1px solid var(--border); border-radius: 16px; padding: 26px;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease;
     }
     .card:hover {
       transform: translateY(-3px);
