@@ -1350,6 +1350,49 @@ print(verdict.status, verdict.layer_triggered)</div>
           </div>
         </div>
       `
+          ,
+      'data-disclosure': () => `
+        <div class="page-hero">
+          <div class="container">
+            <div class="pill">● DATA SOVEREIGNTY • ZERO-EGRESS DISCLOSURE POLICY</div>
+            <h1>Data Disclosure &amp; Zero-Egress Policy</h1>
+            <p style="max-width:760px; margin:0 auto; color:var(--muted); font-size:1.06rem;">Explicit technical and legal guarantees detailing how GLOBOO AI isolates customer financial payloads inside your private VPC and handles external disclosure requests.</p>
+          </div>
+        </div>
+        <div class="container">
+          <div class="page-section">
+            <h3>SECTION 01 • ZERO-EGRESS RUNTIME BOUNDARY</h3>
+            <h2>1. Zero Outbound Telemetry in Self-Hosted VPC Mode</h2>
+            <p>When deployed via <code>fortress.py (v4.1)</code> inside your private Virtual Private Cloud (VPC), bare-metal Linux servers, or AWS Nitro enclaves, GLOBOO AI operates with <strong>strict zero outbound data egress</strong> during transaction evaluation:</p>
+            <ul>
+              <li><strong>No Payload Transmission:</strong> Disbursement amounts, counterparty wallet addresses, IBANs, invoice text, and agent reasoning traces are evaluated exclusively inside your local server RAM and are never transmitted to GLOBOO AI infrastructure.</li>
+              <li><strong>No Hidden Phone-Home Hooks:</strong> The self-hosted firewall parcel contains zero background telemetry collectors, analytics beacons, or external model-training uploaders.</li>
+            </ul>
+          </div>
+
+          <div class="page-section">
+            <h3>SECTION 02 • LOCAL LOG CUSTODY</h3>
+            <h2>2. Customer-Controlled Storage of Merkle Audit Chains</h2>
+            <p>All Layer 6 SHA-256 Merkle proofs and firewall verdict logs are written directly to storage targets configured by your engineering team (such as local encrypted disks, private S3 buckets, or internal SIEM collectors). GLOBOO AI maintains zero read or write access to your production audit logs.</p>
+          </div>
+
+          <div class="page-section">
+            <h3>SECTION 03 • THIRD-PARTY &amp; COMPELLED DISCLOSURE</h3>
+            <h2>3. Legal Requests, Subpoenas &amp; Non-Possession Guarantee</h2>
+            <p>Because customer treasury payloads, policy YAML files, and Layer 6 audit logs reside exclusively on customer-owned infrastructure, <strong>GLOBOO AI physically possesses no customer transaction records to disclose</strong> to third parties, regulators, or external entities.</p>
+            <ul>
+              <li><strong>Notice Commitment:</strong> In the event GLOBOO AI receives a legally binding request concerning basic B2B account contact metadata held on our web portal, we will notify the affected organization promptly unless legally prohibited from doing so.</li>
+              <li><strong>Narrowest Scope:</strong> Any legally required disclosure is strictly contested or narrowed to the minimum metadata required by applicable law.</li>
+            </ul>
+          </div>
+
+          <div class="page-section" style="border-bottom:none;">
+            <h3>SECTION 04 • DATA GOVERNANCE DESK</h3>
+            <h2>4. Architecture Verification &amp; Direct Inquiries</h2>
+            <p>Security teams verifying network egress rules or requesting formal data-boundary documentation may contact our governance desk directly at <a href="mailto:globooai@gmail.com">globooai@gmail.com</a> or <a href="mailto:contact@globooai.com">contact@globooai.com</a>.</p>
+          </div>
+        </div>
+      `
       
     };
 
