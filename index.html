@@ -1218,6 +1218,78 @@ print(verdict.status, verdict.layer_triggered)</div>
           </div>
         </div>
       `
+            ,
+      'bug-bounty': () => `
+        <div class="page-hero">
+          <div class="container">
+            <div class="pill">● SECURITY RESPONSE • RESPONSIBLE DISCLOSURE POLICY</div>
+            <h1>Responsible Vulnerability Disclosure Policy</h1>
+            <p style="max-width:760px; margin:0 auto; color:var(--muted); font-size:1.06rem;">GLOBOO AI welcomes collaboration with independent security researchers and cryptographers to keep our deterministic firewall engine and web infrastructure resilient.</p>
+          </div>
+        </div>
+        <div class="container">
+          <div class="page-section">
+            <h3>SECTION 01 • REPORTING CHANNELS</h3>
+            <h2>1. How to Report a Security Vulnerability</h2>
+            <p>If you believe you have discovered a security vulnerability in GLOBOO AI's web portal, SDK parcel, or cryptographic verification logic, please report it privately before any public disclosure:</p>
+            <div class="card card-featured">
+              <div class="tag" style="background:rgba(56,189,248,0.18);color:var(--cyan);">SECURITY RESPONSE DESK</div>
+              <p style="margin:0; color:#fff;"><strong>Direct Security Inbox:</strong> <a href="mailto:globooai@gmail.com">globooai@gmail.com</a><br/>
+              <strong>Secondary Security Desk:</strong> <a href="mailto:contact@globooai.com">contact@globooai.com</a><br/>
+              <strong>Recommended Subject Line:</strong> <code>[SECURITY DISCLOSURE] Brief Vulnerability Summary</code></p>
+            </div>
+            <p style="margin-top:14px;">Please include clear reproduction steps, affected component or version (e.g., <code>fortress.py v4.1</code>), proof-of-concept details, and potential security impact.</p>
+          </div>
+
+          <div class="page-section">
+            <h3>SECTION 02 • SCOPE DEFINITION</h3>
+            <h2>2. In-Scope vs. Out-of-Scope Targets</h2>
+            <div class="grid-2">
+              <div class="card">
+                <div class="tag">IN-SCOPE</div>
+                <h3>Eligible Security Findings</h3>
+                <ul>
+                  <li>Policy AST bypasses or deterministic guardrail evasion in <code>fortress.py (v4.1)</code>.</li>
+                  <li>Cryptographic signature verification flaws in Layer 1 agent identity or Layer 5 CFO quorum locks.</li>
+                  <li>Merkle hash chain integrity or tampering vulnerabilities in Layer 6 audit logging.</li>
+                  <li>Cross-Site Scripting (XSS), CSRF, or injection flaws on <code>globooai.com</code>.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <div class="tag" style="background:rgba(245,158,11,0.14);color:var(--warn);border-color:rgba(245,158,11,0.35);">OUT-OF-SCOPE</div>
+                <h3>Non-Eligible Reports</h3>
+                <ul>
+                  <li>Denial-of-Service (DoS / DDoS), volumetric traffic flooding, or automated scanner noise.</li>
+                  <li>Social engineering, phishing, or physical attacks against personnel or infrastructure providers.</li>
+                  <li>Findings on third-party external directories or form-routing providers outside GLOBOO AI's control.</li>
+                  <li>Theoretical issues lacking a demonstrable security impact or reproducible proof of concept.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="page-section">
+            <h3>SECTION 03 • RESEARCHER SAFE HARBOR</h3>
+            <h2>3. Good-Faith Testing &amp; Safe Harbor Commitment</h2>
+            <p>When conducting vulnerability research in accordance with this policy, GLOBOO AI considers your activities authorized and will not initiate legal action against you, provided that you:</p>
+            <ul>
+              <li>Make every good-faith effort to avoid privacy violations, degradation of user experience, disruption to production systems, and destruction or manipulation of data.</li>
+              <li>Interact only with test accounts or local evaluation instances you own—never accessing, modifying, or exfiltrating third-party customer data.</li>
+              <li>Give GLOBOO AI a reasonable remediation window to investigate and patch the reported issue before disclosing details publicly.</li>
+            </ul>
+          </div>
+
+          <div class="page-section" style="border-bottom:none;">
+            <h3>SECTION 04 • TRIAGE &amp; REMEDIATION TIMELINE</h3>
+            <h2>4. Our Response &amp; Patching Commitment</h2>
+            <ul>
+              <li><strong>Initial Acknowledgment:</strong> Within <strong>24 to 48 hours</strong> of receiving your report at <a href="mailto:globooai@gmail.com">globooai@gmail.com</a>.</li>
+              <li><strong>Validation &amp; Severity Assessment:</strong> Within <strong>5 business days</strong>, with transparent status updates during remediation.</li>
+              <li><strong>Coordinated Disclosure:</strong> Once a patch or mitigation is verified and deployed, we coordinate public acknowledgment with the reporting researcher if desired.</li>
+            </ul>
+          </div>
+        </div>
+      `
       
     };
 
