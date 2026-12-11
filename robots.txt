@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://globooai.com/sitemap.xml
+Sitemap: https://globooai.com
