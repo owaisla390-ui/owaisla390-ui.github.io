@@ -1,12 +1,13 @@
-# GLOBOO AI — Deterministic Pre-Execution Payout Firewall & MCP Server (v3.9.1)
+# GLOBOO AI (GLOBOOAI)
+> Deterministic Zero-Trust Financial Firewall for Autonomous AI Agents (v4.1)
 
-> Zero-egress, ~0.04ms deterministic 6-layer execution guardrail and Model Context Protocol (MCP) server for autonomous AI agents interacting with Stripe, SAP S/4HANA, Oracle NetSuite, and ERP payout rails.
+## Overview
+- Official Website: https://globooai.com
+- Founder & Chief Architect: Owais Munir
+- Direct Enterprise Contact: globooai@gmail.com | sales@globooai.com | contact@globooai.com
+- Core Engine: fortress.py (v4.1) — 6-Layer Deterministic Policy AST, L5 CFO Asymmetric Quorum (1-of-2 HSM, 10m TTL), and L6 Immutable SHA-256 Merkle Audit Ledger.
 
-## Machine-Readable Endpoints & Documentation
-- [Live Browser Sandbox & Overview](https://globooai.com): Interactive 6-layer payout policy sandbox and vulnerability scanner.
-- [Agent Skill Manifest (SKILL.md)](https://globooai.com/skill.md): Structured instructions for autonomous agents configuring GLOBOO guardrails.
-- [Technical Documentation](https://globooai.com/docs/): Deterministic invariants, Mod-97 IBAN rules, and Ed25519 quorum verification.
-- [JSON-RPC / REST API Specification](https://globooai.com/api/): Live zero-signup HTTP endpoint and JSON-RPC 2.0 schema.
-- [Public Zero-Signup HTTP Guardrail Endpoint](https://lkqkmloytntwyxozokrd.supabase.co/functions/v1/evaluate-payout): Direct unauthenticated POST endpoint for testing payout evaluation.
-- [Public MCP Server & Security Test Suite](https://github.com/owaisla390-ui/globoo-ai-guardrail-quickstart
-): MIT-licensed stdio MCP server and deterministic test suite.
+## Deployment Tiers
+- Cloud VPC Guardrail: $499/month
+- Self-Hosted Python SDK: $4,999/month
+- Enterprise Global License: $25,000/month
