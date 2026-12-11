@@ -219,7 +219,18 @@
 <body>
   <header>
     <div class="container nav">
-      <div class="brand"><div class="brand-dot"></div>GLOBOO <span>AI</span></div>
+      <div class="brand">
+        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="24" stroke="#38bdf8" stroke-width="3.5" stroke-dasharray="18 7"/>
+          <circle cx="32" cy="32" r="17" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="12 6"/>
+          <path d="M25 28V22a7 7 0 0 1 14 0v6" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="21" y="27" width="22" height="17" rx="4" fill="#38bdf8"/>
+          <circle cx="32" cy="34" r="2.3" fill="#030712"/>
+          <path d="M32 36v4" stroke="#030712" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="32" cy="32" rx="28" ry="11" transform="rotate(-32 32 32)" stroke="#818cf8" stroke-width="3"/>
+        </svg>
+        GLOBOO <span>AI</span>
+      </div>
       <nav class="nav-links">
         <a href="#layers">6-Layer Engine</a>
         <a href="#sb">Live Sandbox</a>
@@ -230,7 +241,7 @@
       <button class="btn btn-outline" onclick="openVaultModal()">Client Login</button>
     </div>
   </header>
-    <div id="mainLanding">
+
   <div id="pageView">
     <div class="page-topbar">
       <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
@@ -240,6 +251,9 @@
     </div>
     <div id="docBody"></div>
   </div>
+
+  <div id="mainLanding">
+    
   
   <div class="container hero">
     <div class="pill">● v4.1 ENTERPRISE RELEASE • DETERMINISTIC ZERO-TRUST</div>
