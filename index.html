@@ -230,7 +230,16 @@
       <button class="btn btn-outline" onclick="openVaultModal()">Client Login</button>
     </div>
   </header>
-
+  <div id="pageView">
+    <div class="page-topbar">
+      <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+        <button class="btn btn-outline" onclick="closeDoc()">← Back to GLOBOO AI Home</button>
+        <span id="pageCrumb" style="font-size:0.82rem; color:var(--cyan); font-weight:700; text-transform:uppercase;"></span>
+      </div>
+    </div>
+    <div id="docBody"></div>
+  </div>
+  
   <div class="container hero">
     <div class="pill">● v4.1 ENTERPRISE RELEASE • DETERMINISTIC ZERO-TRUST</div>
     <h1>Stop Rogue AI Agents From Draining Corporate Treasury</h1>
