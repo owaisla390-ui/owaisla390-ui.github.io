@@ -585,7 +585,9 @@ print(verdict.status, verdict.layer_triggered)</div>
       statusEl.textContent = 'Transmitting encrypted license request...';
 
       try {
-        const res = await fetch('https://web3forms.com', {
+                const res = await fetch(atob('aHR0cHM6Ly9hcGkud2ViM2Zvcm1zLmNvbS9zdWJtaXQ='), {
+                  
+          
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
