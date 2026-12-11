@@ -1146,6 +1146,78 @@ print(verdict.status, verdict.layer_triggered)</div>
           </div>
         </div>
       `
+           ,
+      'enterprise-sla': () => `
+        <div class="page-hero">
+          <div class="container">
+            <div class="pill">● SERVICE LEVEL AGREEMENT • INFRASTRUCTURE &amp; SUPPORT</div>
+            <h1>Enterprise SLA &amp; Uptime Commitment</h1>
+            <p style="max-width:760px; margin:0 auto; color:var(--muted); font-size:1.06rem;">Deterministic reliability standards, support response targets, and air-gapped self-hosted resilience for GLOBOO AI deployments.</p>
+          </div>
+        </div>
+        <div class="container">
+          <div class="page-section">
+            <h3>SECTION 01 • ARCHITECTURAL RESILIENCE</h3>
+            <h2>1. Zero-Dependency Local VPC Execution</h2>
+            <p>For organizations running the self-hosted <code>fortress.py (v4.1)</code> parcel inside their own Virtual Private Cloud (VPC) or bare-metal servers, firewall execution has <strong>zero runtime dependency on external GLOBOO AI cloud endpoints</strong>.</p>
+            <ul>
+              <li><strong>Immune to External Outages:</strong> Because policy AST evaluation, prompt sanitization, and Layer 5 quorum verification execute locally in-process, your payment guardrails continue operating uninterrupted even during external internet disruptions.</li>
+              <li><strong>Fail-Closed Safety Default:</strong> If a local policy configuration file is corrupted or a quorum TTL expires, the engine deterministically defaults to <code>REJECTED_HARD_STOP</code>—never failing open.</li>
+            </ul>
+          </div>
+
+          <div class="page-section">
+            <h3>SECTION 02 • TIERED AVAILABILITY &amp; SUPPORT TARGETS</h3>
+            <h2>2. Service Level Commitments by Deployment Tier</h2>
+            <div class="grid-3">
+              <div class="card">
+                <div class="tag">STARTER VPC ($499/MO)</div>
+                <h3>Cloud VPC Guardrail</h3>
+                <p style="color:var(--muted); font-size:0.92rem;">• Managed proxy target availability: <strong>99.9%</strong> monthly uptime<br/>
+                • Standard business support via <code>globooai@gmail.com</code><br/>
+                • Critical incident response target: <strong>&lt; 4 hours</strong></p>
+              </div>
+              <div class="card card-featured">
+                <div class="tag" style="background:rgba(56,189,248,0.18);color:var(--cyan);">SELF-HOSTED ($4,999/MO)</div>
+                <h3>Self-Hosted Python SDK</h3>
+                <p style="color:var(--muted); font-size:0.92rem;">• Local in-VPC runtime: <strong>100% customer-controlled uptime</strong><br/>
+                • Priority engineering support &amp; security patches<br/>
+                • Severity-1 incident response target: <strong>&lt; 1 hour</strong></p>
+              </div>
+              <div class="card">
+                <div class="tag">GLOBAL BANKING ($25,000/MO)</div>
+                <h3>Enterprise Global License</h3>
+                <p style="color:var(--muted); font-size:0.92rem;">• Multi-region AWS Nitro &amp; custom enclave architecture<br/>
+                • Dedicated 24/7 direct architectural escalation channel<br/>
+                • Severity-1 incident response target: <strong>&lt; 15 minutes</strong></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="page-section">
+            <h3>SECTION 03 • INCIDENT SEVERITY MATRIX</h3>
+            <h2>3. Priority Classification &amp; Escalation</h2>
+            <ul>
+              <li><strong>Severity 1 (Critical Production Halt):</strong> Complete inability to evaluate authorized transactions or verify valid cryptographic quorum signatures in production. Immediate engineering triage initiated upon alert.</li>
+              <li><strong>Severity 2 (Degraded Performance):</strong> Elevated evaluation latency or non-blocking telemetry export delays while core guardrail enforcement remains active.</li>
+              <li><strong>Severity 3 (Configuration &amp; Policy Tuning):</strong> Assistance authoring custom YAML spend caps, allowlist rules, or CI/CD test harness integration.</li>
+              <li><strong>Severity 4 (General Inquiry):</strong> Feature requests, roadmap briefings, and license tier upgrades.</li>
+            </ul>
+          </div>
+
+          <div class="page-section">
+            <h3>SECTION 04 • PLANNED MAINTENANCE &amp; RELEASES</h3>
+            <h2>4. Zero-Downtime Rolling Upgrades</h2>
+            <p>Self-hosted SDK updates for <code>fortress.py</code> are delivered as versioned, cryptographically signed release parcels. Your engineering team controls the exact rollout schedule in staging before promoting to production, ensuring zero unscheduled restarts.</p>
+          </div>
+
+          <div class="page-section" style="border-bottom:none;">
+            <h3>SECTION 05 • SLA ESCALATION DESK</h3>
+            <h2>5. Custom Enterprise SLA &amp; Direct Support</h2>
+            <p>Need custom contractual SLA terms for institutional banking or regulated FinOps workloads? Contact our enterprise desk directly at <a href="mailto:globooai@gmail.com">globooai@gmail.com</a> or <a href="mailto:sales@globooai.com">sales@globooai.com</a>.</p>
+          </div>
+        </div>
+      `
       
     };
 
