@@ -565,7 +565,7 @@ print(verdict.status, verdict.layer_triggered)</div>
       document.getElementById('licenseModal').classList.add('open');
     }
 
-       async function submitLicenseRequest() {
+           async function submitLicenseRequest() {
       const plan = document.getElementById('selectedPlan').value;
       const execName = document.getElementById('execName').value.trim();
       const email = document.getElementById('workEmail').value.trim();
@@ -589,7 +589,7 @@ print(verdict.status, verdict.layer_triggered)</div>
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
-            access_key: 'YOUR_WEB3FORMS_ACCESS_KEY_HERE',
+            access_key: '537c055a-779e-42e7-9048-ffe3bc784eae',
             subject: `NEW GLOBOO LEAD: ${plan} (${org})`,
             from_name: 'GLOBOO Enterprise',
             Platform: 'GLOBOO Enterprise (https://globooai.com)',
@@ -603,18 +603,22 @@ print(verdict.status, verdict.layer_triggered)</div>
         const data = await res.json();
         if (data.success) {
           statusEl.style.color = '#10b981';
-          statusEl.textContent = `Request confirmed for ${plan}. Provisioning alert dispatched to sales@globooai.com & globooai@gmail.com.`;
+          statusEl.textContent = `Request confirmed for ${plan}. Alert dispatched directly to globooai@gmail.com.`;
+          document.getElementById('execName').value = '';
+          document.getElementById('workEmail').value = '';
+          document.getElementById('companyName').value = '';
         } else {
           throw new Error(data.message || 'Submission failed');
         }
       } catch (err) {
         statusEl.style.color = '#ef4444';
-        statusEl.textContent = 'Network error. Please email sales@globooai.com directly.';
+        statusEl.textContent = 'Network error. Please contact globooai@gmail.com directly.';
       } finally {
         btn.disabled = false;
         btn.textContent = 'Submit Request';
       }
-       }
+           }
+    
     
 
     function openVaultModal() {
