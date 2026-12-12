@@ -357,21 +357,21 @@
       <div class="card" style="margin-top:26px;">
         <div class="tag">DROP-IN SDK • PYTHON 3.11+</div>
         <h3 style="margin-bottom:12px;">Quick Integration — <code>fortress.py (v4.1)</code></h3>
-        <div class="terminal">from fortress import GlobooFortressEngine
+                <div class="terminal">from fortress import GlobooFortressEngine
 
 engine = GlobooFortressEngine(
-    policy_path="treasury_guardrails_v4.l",
-    quorum_threshold_usd=10000,
-    ttl_seconds=600
+    policy_path="./globoo_policy.json"
 )
 
 verdict = engine.evaluate_payout(
-    agent_id="procurement-bot-01",
-    recipient="0x89A4...F31C",
-    amount_usd=24500,
+    tx_id="inv_2026_00941",
+    adapter="stripe",
+    raw_amount="2450.00",
+    destination="021000021",
     memo="Q4 Cloud Infrastructure Settlement"
 )
-print(verdict.status, verdict.layer_triggered)</div>
+print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
+        
       </div>
     </div>
   </section>
