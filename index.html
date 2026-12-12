@@ -1536,11 +1536,11 @@ guardrails:
             <div class="terminal">from fortress import GlobooFortressEngine, VerdictStatus
 
 engine = GlobooFortressEngine(
-    policy_path="treasury_guardrails_v4.yaml",
+    policy_path="treasury_guardrails_v4.1",
     ledger_path="/var/log/globoo/merkle_audit.jsonl"
 )
 
-verdict = engine.evaluate_transaction(
+verdict = engine.evaluate_payout(
     agent_id="procurement-bot-01",
     nonce="9f82c1a4-7b1e-4d90",
     signature="ed25519_sig_payload...",
