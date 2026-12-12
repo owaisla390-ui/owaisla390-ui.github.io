@@ -6,7 +6,7 @@
 - Founder & Chief Architect: Owais Munir
 - Direct Enterprise Contact: globooai@gmail.com | sales@globooai.com | contact@globooai.com
 - Core Engine: fortress.py (v4.1) — 6-Layer Deterministic Policy AST, L5 CFO Asymmetric Quorum (1-of-2 HSM, 10m TTL), and L6 Immutable SHA-256 Merkle Audit Ledger.
-- Local Stdio MCP & Quickstart Repository: https://github.com
+- Local Stdio MCP & Quickstart Repository: https://github.com/owaisla390-ui/globoo-ai-guardrail-quickstart
 
 ## Deployment Tiers
 - Cloud VPC Guardrail: $499/month
