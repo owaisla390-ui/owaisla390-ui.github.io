@@ -1509,53 +1509,57 @@ pip install ./globoo_fortress-4.1.0-py3-none-any.whl --no-index --find-links=./w
 
           <div class="page-section">
             <h3>SECTION 02 • DETERMINISTIC POLICY SCHEMA</h3>
-            <h2>2. Configuring <code>treasury_guardrails_v4.1</code></h2>
-            <p>Define hard spend limits, destination allowlists, velocity windows, and L5 CFO quorum thresholds in a version-controlled YAML policy file:</p>
-            <div class="terminal">version: "4.1"
-engine_mode: "FAIL_CLOSED"
-quorum:
-  threshold_usd: 10000
-  required_signatures: 1
-  authorized_signers:
-    - "ed25519:cfo_primary_pubkey_hex"
-    - "ed25519:vp_finance_hsm_pubkey_hex"
-  ttl_seconds: 600
-guardrails:
-  max_single_tx_usd: 50000
-  hourly_velocity_cap_usd: 100000
-  allowlisted_recipients:
-    - "vendor-aws-enterprise-01"
-    - "0x89A4F31C..."
-  block_prompt_override_patterns: true</div>
+            <h2>2. Configuring <code>globoo_policy.json</code></h2>
+            <p>Define hard spend limits, US ABA / EU IBAN allowlists, velocity windows, and L5 CFO quorum thresholds in a fail-closed JSON policy file:</p>
+            <div class="terminal">{
+  "schema_version": "4.1.0-fortress-ed25519-dual-rail",
+  "mode": "FAIL_CLOSED_ENFORCE",
+  "network_egress": "DISABLED_ZERO_EGRESS",
+  "arithmetic": {
+    "strict_ascii_decimal_only": true,
+    "max_single_payout_usd": "10000.00",
+    "atomic_24h_velocity_cap_usd": "50000.00"
+  },
+  "beneficiary_controls": {
+    "strict_allowlist_only": true,
+    "approved_destinations": [
+      "021000021",
+      "DE89370400440532013000",
+      "ACCT_VERIFIED_VENDOR_PRIMARY"
+    ]
+  },
+  "l5_executive_quorum": {
+    "require_cfo_signature_above_usd": "5000.00"
+  }
+}</div>
           </div>
 
           <div class="page-section">
-            <h3>SECTION 03 • PYTHON INTEGRATION &amp; VERDICT STATES</h3>
+            <h3>SECTION 03 • PYTHON INTEGRATION &amp; EXCEPTION HANDLING</h3>
             <h2>3. Wrapping Autonomous Agent Disbursement Calls</h2>
             <p>Instantiate <code>GlobooFortressEngine</code> once at worker startup and wrap every tool call or payment execution path:</p>
-            <div class="terminal">from fortress import GlobooFortressEngine, VerdictStatus
+            <div class="terminal">from fortress import GlobooFortressEngine
 
 engine = GlobooFortressEngine(
-    policy_path="treasury_guardrails_v4.1",
-    ledger_path="/var/log/globoo/merkle_audit.jsonl"
+    policy_path="./globoo_policy.json",
+    audit_db_path="./vault/globoo_immutable_ledger.sqlite"
 )
 
-verdict = engine.evaluate_payout(
-    agent_id="procurement-bot-01",
-    nonce="9f82c1a4-7b1e-4d90",
-    signature="ed25519_sig_payload...",
-    recipient="0x89A4F31C...",
-    amount_usd=24500,
-    memo="Q4 Cloud Infrastructure Settlement"
-)
-
-if verdict.status == VerdictStatus.APPROVED_FOR_SETTLEMENT:
-    execute_transfer(verdict.merkle_proof)
-elif verdict.status == VerdictStatus.ESCALATED_TO_L5_QUORUM:
-    notify_cfo_quorum(verdict.quorum_challenge_id, ttl=600)
-else:
-    raise SecurityError(f"Blocked at {verdict.layer_triggered}: {verdict.reason}")</div>
+try:
+    verdict = engine.evaluate_payout(
+        tx_id="inv_2026_00942",
+        adapter="sap",
+        raw_amount="8500.00",
+        destination="DE89370400440532013000",
+        memo="Approved EU Equipment Wire",
+        cfo_signature="cfo_quorum_signature_hex..."
+    )
+    print("SETTLED:", verdict["receipt_hmac_sha256"])
+except ValueError as err:
+    # Handles BLOCKED [L1-L4] or FROZEN [L5] (Requires CFO Sign-Off)
+    print("GUARDRAIL TRIGGERED:", err)</div>
           </div>
+          
 
           <div class="page-section" style="border-bottom:none;">
             <h3>SECTION 04 • SDK PROVISIONING</h3>
