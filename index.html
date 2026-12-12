@@ -365,7 +365,7 @@ engine = GlobooFortressEngine(
     ttl_seconds=600
 )
 
-verdict = engine.evaluate_transaction(
+verdict = engine.evaluate_payout(
     agent_id="procurement-bot-01",
     recipient="0x89A4...F31C",
     amount_usd=24500,
