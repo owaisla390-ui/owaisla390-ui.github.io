@@ -722,7 +722,7 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
     }
 
     function exportAuditReport() {
-      const summary = `GLOBOO AI v4.1 AUDIT SUMMARY\nGenerated: ${new Date().toISOString()}\n${document.getElementById('roiOutput').textContent}\nEngine: fortress.py (v4.1) Deterministic Zero-Trust`;
+      const summary = `GLOBOO AI v7.7 AUDIT SUMMARY\nGenerated: ${new Date().toISOString()}\n${document.getElementById('roiOutput').textContent}\nEngine: fortress.py (v7.7) Deterministic Zero-Trust`;
       const blob = new Blob([summary], { type: 'text/plain' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
