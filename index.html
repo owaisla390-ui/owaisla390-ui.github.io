@@ -1490,7 +1490,7 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
         <div class="page-hero">
           <div class="container">
             <div class="pill">● DEVELOPER DOCUMENTATION • PYTHON 3.11+ PARCEL</div>
-            <h1>fortress.py (v4.1) Enterprise SDK</h1>
+            <h1>fortress.py (v7.7) Enterprise SDK</h1>
             <p style="max-width:760px; margin:0 auto; color:var(--muted); font-size:1.06rem;">Technical integration reference for deploying the deterministic 6-layer zero-trust financial firewall inside your Python agent runtime or private VPC.</p>
           </div>
         </div>
@@ -1498,21 +1498,22 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
           <div class="page-section">
             <h3>SECTION 01 • ENVIRONMENT &amp; INSTALLATION</h3>
             <h2>1. System Requirements &amp; Air-Gapped Wheel Deployment</h2>
-            <p><code>fortress.py (v4.1)</code> is packaged as a self-contained, zero-egress Python parcel designed for deterministic in-process execution on Linux servers, Docker containers, Kubernetes pods, and AWS Nitro enclaves.</p>
+            <p><code>fortress.py (v7.7)</code> is packaged as a self-contained, zero-egress Python parcel designed for deterministic in-process execution on Linux servers, Docker containers, Kubernetes pods, and AWS Nitro enclaves.</p>
             <ul>
               <li><strong>Supported Runtimes:</strong> Python 3.11, 3.12, and 3.13 (x86_64 &amp; ARM64).</li>
               <li><strong>Zero External Runtime Calls:</strong> All AST evaluations, regex/Unicode sanitizers, Ed25519 signature checks, and SHA-256 Merkle hashing run locally in memory.</li>
             </ul>
-            <div class="terminal"># Install from your private VPC artifact registry or provisioned SDK wheel
-pip install ./globoo_fortress-4.1.0-py3-none-any.whl --no-index --find-links=./wheels</div>
-          </div>
+                      <div class="terminal"># Extract your Sovereign VPC Parcel &amp; run local verification
+pip install cryptography fastapi uvicorn pydantic
+python3 test_v7_7_giant_rocket.py</div>
+
 
           <div class="page-section">
             <h3>SECTION 02 • DETERMINISTIC POLICY SCHEMA</h3>
             <h2>2. Configuring <code>globoo_policy.json</code></h2>
             <p>Define hard spend limits, US ABA / EU IBAN allowlists, velocity windows, and L5 CFO quorum thresholds in a fail-closed JSON policy file:</p>
             <div class="terminal">{
-  "schema_version": "4.1.0-fortress-ed25519-dual-rail",
+  "schema_version": "7.7.0-fortress-ed25519-dual-rail",
   "mode": "FAIL_CLOSED_ENFORCE",
   "network_egress": "DISABLED_ZERO_EGRESS",
   "arithmetic": {
@@ -1563,8 +1564,8 @@ except ValueError as err:
 
           <div class="page-section" style="border-bottom:none;">
             <h3>SECTION 04 • SDK PROVISIONING</h3>
-            <h2>4. Requesting Your Licensed v4.1 SDK Parcel</h2>
-            <p>To obtain your licensed <code>fortress.py (v4.1)</code> wheel package and deployment checksums, use the Enterprise Tiers section on the home page or contact <a href="mailto:globooai@gmail.com">globooai@gmail.com</a>.</p>
+            <h2>4. Requesting Your Licensed v7.7 SDK Parcel</h2>
+            <p>To obtain your licensed <code>fortress.py (v7.7)</code> wheel package and deployment checksums, use the Enterprise Tiers section on the home page or contact <a href="mailto:globooai@gmail.com">globooai@gmail.com</a>.</p>
           </div>
         </div>
       `
@@ -1581,7 +1582,7 @@ except ValueError as err:
           <div class="page-section">
             <h3>SECTION 01 • CRYPTOGRAPHIC HASH CHAINING</h3>
             <h2>1. How Layer 6 Prevents Silent Log Tampering</h2>
-            <p>Standard application logs can be altered or deleted if a host is compromised. Layer 6 of <code>fortress.py (v4.1)</code> links every firewall decision into an append-only cryptographic hash chain where each record embeds the SHA-256 digest of the preceding entry:</p>
+            <p>Standard application logs can be altered or deleted if a host is compromised. Layer 6 of <code>fortress.py (v7.7)</code> links every firewall decision into an append-only cryptographic hash chain where each record embeds the SHA-256 digest of the preceding entry:</p>
             <ul>
               <li><strong>Deterministic Event Binding:</strong> Each leaf hash binds the UTC timestamp, agent ID, session nonce, normalized destination, USD amount, triggered firewall layer, and final verdict.</li>
               <li><strong>Instant Integrity Verification:</strong> Modifying, deleting, or reordering even a single historical entry breaks every subsequent Merkle root hash, immediately alerting internal auditors.</li>
@@ -1618,7 +1619,7 @@ except ValueError as err:
           <div class="page-section" style="border-bottom:none;">
             <h3>SECTION 04 • AUDIT ARCHITECTURE DESK</h3>
             <h2>4. Merkle Verification &amp; Enterprise Governance Support</h2>
-            <p>For assistance configuring WORM log retention or integrating Layer 6 Merkle proofs into your internal audit workflow, contact <a href="mailto:globooai@gmail.com">globooai@gmail.com</a>.</p>
+            <p>For assistance configuring WORM log retention or integrating Layer 6 Merkle proofs into your internal audit workflow, contact <a href="mailto: enterpriseai@gmail.com">enterpriseai@gmail.com</a>.</p>
           </div>
         </div>
       `
