@@ -1250,7 +1250,7 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
           <div class="page-section">
             <h3>SECTION 01 • ARCHITECTURAL RESILIENCE</h3>
             <h2>1. Zero-Dependency Local VPC Execution</h2>
-            <p>For organizations running the self-hosted <code>fortress.py (v4.)</code> parcel inside their own Virtual Private Cloud (VPC) or bare-metal servers, firewall execution has <strong>zero runtime dependency on external GLOBOO AI cloud endpoints</strong>.</p>
+            <p>For organizations running the self-hosted <code>fortress.py (v7.7)</code> parcel inside their own Virtual Private Cloud (VPC) or bare-metal servers, firewall execution has <strong>zero runtime dependency on external GLOBOO AI cloud endpoints</strong>.</p>
             <ul>
               <li><strong>Immune to External Outages:</strong> Because policy AST evaluation, prompt sanitization, and Layer 5 quorum verification execute locally in-process, your payment guardrails continue operating uninterrupted even during external internet disruptions.</li>
               <li><strong>Fail-Closed Safety Default:</strong> If a local policy configuration file is corrupted or a quorum TTL expires, the engine deterministically defaults to <code>REJECTED_HARD_STOP</code>—never failing open.</li>
