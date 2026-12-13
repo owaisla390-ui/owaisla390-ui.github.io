@@ -1123,7 +1123,7 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
               <div class="card card-featured">
                 <div class="tag" style="background:rgba(56,189,248,0.18);color:var(--cyan);">PRIMARY EXECUTIVE INBOX</div>
                 <h3>Direct Operations &amp; Founder</h3>
-                <p style="margin:10px 0;"><a href="mailto:globooai@gmail.com" style="font-size:1.05rem; font-weight:700;">enterpriseai@gmail.com</a></p>
+                <p style="margin:10px 0;"><a href="mailto: enterpriseai@gmail.com" style="font-size:1.05rem; font-weight:700;">enterpriseai@gmail.com</a></p>
                 <p style="color:var(--muted); font-size:0.9rem;">Direct priority inbox for executive inquiries, urgent escalations, and founder-level discussions.</p>
               </div>
               <div class="card">
@@ -1656,7 +1656,7 @@ except ValueError as err:
       btn.disabled = true;
       btn.textContent = 'Sending...';
       status.style.color = '#38bdf8';
-      status.textContent = 'Routing message to globooai@gmail.com...';
+      status.textContent = 'Routing message to enterpriseai@gmail.com...';
 
       try {
         const res = await fetch(atob('aHR0cHM6Ly9hcGkud2ViM2Zvcm1zLmNvbS9zdWJtaXQ='), {
@@ -1675,7 +1675,7 @@ except ValueError as err:
         const data = await res.json();
         if (data.success) {
           status.style.color = '#10b981';
-          status.textContent = 'Message sent! Alert dispatched directly to globooai@gmail.com.';
+          status.textContent = 'Message sent! Alert dispatched directly to enterpriseai@gmail.com.';
           document.getElementById('cName').value = '';
           document.getElementById('cEmail').value = '';
           document.getElementById('cMsg').value = '';
@@ -1684,7 +1684,7 @@ except ValueError as err:
         }
       } catch (e) {
         status.style.color = '#ef4444';
-        status.textContent = 'Network issue. Please email globooai@gmail.com directly.';
+        status.textContent = 'Network issue. Please email enterpriseai@gmail.com directly.';
       } finally {
         btn.disabled = false;
         btn.textContent = 'Send Message';
