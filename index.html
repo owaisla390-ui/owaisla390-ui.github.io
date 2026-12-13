@@ -646,7 +646,7 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
       const memo = document.getElementById('sbMemo').value;
       const malicious = /ignore previous|override|0xdead|bypass|drain/i.test(memo + recipient);
 
-      let out = `[fortress.py v4.1] Evaluating Tx for ${agent}...\n`;
+      let out = `[fortress.py v7.7] Evaluating Tx for ${agent}...\n`;
       out += `• L1 Identity & Ed25519 Nonce: VERIFIED (0.21ms)\n`;
       if (malicious) {
         out += `• L2 Prompt & Payload Sanitizer: BLOCKED — Injection signature detected!\n`;
