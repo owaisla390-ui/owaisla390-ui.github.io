@@ -299,7 +299,7 @@
     <div id="docBody"></div>
   </div>
 
-  <div id="mainLanding">
+ <main id="mainLanding"> 
     
   
   <div class="container hero">
@@ -519,7 +519,7 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
       </div>
     </div>
   </section>
-  </div>
+  </main>
    <footer class="mega-footer">
     <div class="container">
       <div class="footer-grid">
@@ -527,9 +527,9 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
           <h4>Products</h4>
           <ul>
             <li><a href="#layers">6-Layer Firewall Engine</a></li>
-            <li><a onclick="openDoc('sdk-docs')">fortress.py (v7.7) SDK</a></li>
+            <li><a href="#sdk-docs" onclick="openDoc('sdk-docs'); return false;">fortress.py (v7.7) SDK</a></li>
             <li><a href="#cfo-quorum">L5 CFO Asymmetric Quorum</a></li>
-            <li><a onclick="openDoc('merkle-ledger')">L6 Merkle Audit Ledger</a></li>
+            <li><a href="#merkle-ledger" onclick="openDoc('merkle-ledger'); return false;">L6 Merkle Audit Ledger</a></li>
             <li><a href="#sb">Live 6-Layer Sandbox</a></li>
           </ul>
         </div>
@@ -538,30 +538,27 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
           <ul>
             <li><a href="#scanner">AI &amp; Invoice Threat Scanner</a></li>
             <li><a href="#scanner">CFO Treasury ROI Calculator</a></li>
-            <li><a onclick="openVaultModal()">VPC Command Vault</a></li>
-          <li><a onclick="openDoc('bug-bounty')">Vulnerability Disclosure</a></li>
-            
-           <li><a onclick="openDoc('compliance')">Security &amp; Compliance Readiness</a></li>
-            
+            <li><a href="#vault" onclick="openVaultModal(); return false;">VPC Command Vault</a></li>
+            <li><a href="#bug-bounty" onclick="openDoc('bug-bounty'); return false;">Vulnerability Disclosure</a></li>
+            <li><a href="#compliance" onclick="openDoc('compliance'); return false;">Security &amp; Compliance Readiness</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Company</h4>
           <ul>
-            <li><a onclick="openDoc('about-us')">About GLOBOO AI</a></li>
-            <li><a onclick="openDoc('leadership')">Founder &amp; Leadership</a></li>
-            <li><a onclick="openDoc('contact-us')">Contact Us (24/7 Enterprise)</a></li>
-            <li><a onclick="openDoc('enterprise-sla')">Enterprise SLA &amp; Uptime</a></li>
+            <li><a href="#about-us" onclick="openDoc('about-us'); return false;">About GLOBOO AI</a></li>
+            <li><a href="#leadership" onclick="openDoc('leadership'); return false;">Founder &amp; Leadership</a></li>
+            <li><a href="#contact-us" onclick="openDoc('contact-us'); return false;">Contact Us (24/7 Enterprise)</a></li>
+            <li><a href="#enterprise-sla" onclick="openDoc('enterprise-sla'); return false;">Enterprise SLA &amp; Uptime</a></li>
             <li><a href="#pricing">Deployment Tiers &amp; Pricing</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Legal &amp; Trust</h4>
           <ul>
-            <li><a onclick="openDoc('privacy-policy')">Privacy Policy</a></li>
-            <li><a onclick="openDoc('terms-of-service')">Terms of Service</a></li>
-            <li><a onclick="openDoc('data-disclosure')">Data Disclosure &amp; Zero-Egress</a></li>
-            
+            <li><a href="#privacy-policy" onclick="openDoc('privacy-policy'); return false;">Privacy Policy</a></li>
+            <li><a href="#terms-of-service" onclick="openDoc('terms-of-service'); return false;">Terms of Service</a></li>
+            <li><a href="#data-disclosure" onclick="openDoc('data-disclosure'); return false;">Data Disclosure &amp; Zero-Egress</a></li>
           </ul>
         </div>
       </div>
@@ -582,14 +579,15 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
           <span style="color:#10b981;">●</span> Listed on AI Agents Directory
         </a>
         <a href="https://agenthunter.io" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:8px;background:#0b1120;border:1px solid var(--border);color:#f8fafc;font-size:0.82rem;font-weight:600;">
-          <span style="color:#818cf8;">◆</span> Verified on AgentHunter</a>
-                          <a href="https://producthunt.com" onclick="window.open(atob('aHR0cHM6Ly93d3cucHJvZHVjdGh1bnQuY29tL3Byb2R1Y3RzL2dsb2Jvby1haQ=='),'_blank');return false;" style="display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:8px;background:#0b1120;border:1px solid rgba(255,97,84,0.45);color:#f8fafc;font-size:0.82rem;font-weight:600;">
+          <span style="color:#818cf8;">◆</span> Verified on AgentHunter
+        </a>
+        <a href="https://producthunt.com" onclick="window.open(atob('aHR0cHM6Ly93d3cucHJvZHVjdGh1bnQuY29tL3Byb2R1Y3RzL2dsb2Jvby1haQ=='),'_blank');return false;" style="display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:8px;background:#0b1120;border:1px solid rgba(255,97,84,0.45);color:#f8fafc;font-size:0.82rem;font-weight:600;">
           <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#ff6154;color:#fff;font-size:0.72rem;font-weight:800;">P</span> Follow on Product Hunt
-                          </a>
-        
+        </a>
       </div>
     </div>
-  </footer>
+   </footer>
+  
   
   
 
