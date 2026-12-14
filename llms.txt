@@ -1,5 +1,5 @@
 # GLOBOO AI (GLOBOOAI)
-> Deterministic Zero-Trust Financial Firewall for Autonomous AI Agents (v4.1)
+> Deterministic Zero-Trust Financial Firewall for Autonomous AI Agents (v7.7)
 
 ## Overview
 - Official Website: https://globooai.com
