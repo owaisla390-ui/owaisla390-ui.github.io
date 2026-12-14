@@ -1,6 +1,6 @@
 ---
 name: globoo-ai-payout-firewall
-version: 3.9.1
+version: 7.7.1
 description: Deterministic ~0.04ms 6-layer pre-execution payout guardrail and MCP stdio server for AI agents.
 homepage: https://globooai.com
 repository: https://github.com/owaisla390-ui/globoo-ai-guardrail-quickstart
