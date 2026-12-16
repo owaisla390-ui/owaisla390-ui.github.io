@@ -1537,7 +1537,7 @@ python3 test_v7_7_giant_rocket.py</div>
             <h3>SECTION 03 • PYTHON INTEGRATION &amp; EXCEPTION HANDLING</h3>
             <h2>3. Wrapping Autonomous Agent Disbursement Calls</h2>
             <p>Instantiate <code>GlobooFortressEngine</code> once at worker startup and wrap every tool call or payment execution path:</p>
-            <div class="terminal">from fortress import GlobooFortressEngine
+            <div class="terminal">from globoo_fortress import GlobooFortressEngine 
 
 engine = GlobooFortressEngine(
     policy_path="./globoo_policy.json",
@@ -1553,7 +1553,8 @@ try:
         memo="Approved EU Equipment Wire",
         cfo_signature="cfo_quorum_signature_hex..."
     )
-    print("SETTLED:", verdict["receipt_hmac_sha256"])
+       print("SETTLED:", verdict["hmac_receipt"])
+       
 except ValueError as err:
     # Handles BLOCKED [L1-L4] or FROZEN [L5] (Requires CFO Sign-Off)
     print("GUARDRAIL TRIGGERED:", err)</div>
