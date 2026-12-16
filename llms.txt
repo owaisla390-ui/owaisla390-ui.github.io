@@ -1,6 +1,6 @@
-# GLOBOO AI (GLOBOOAI) — Deterministic Zero-Trust Financial Firewall (v7.7)
+# GLOBOO AI (GLOBOOAI) — Deterministic Zero-Trust Financial Firewall (v8.0)
 
-> Zero-egress, deterministic 6-layer financial execution firewall (`fortress.py v7.7`) running inside private VPCs in <1.8ms to stop unauthorized AI agent payouts.
+> Zero-egress, deterministic 6-layer financial execution firewall (`fortress.py v8.0`) running inside private VPCs in <1.8ms to stop unauthorized AI agent payouts.
 
 ## Core Resources & Documentation
 - [Official Website & Live 6-Layer Sandbox](https://globooai.com): Interactive 6-layer firewall simulator, L5 CFO Ed25519 Quorum console, and AI invoice threat scanner.
