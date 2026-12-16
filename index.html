@@ -1325,7 +1325,7 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
               <strong>Secondary Security Desk:</strong> <a href="mailto:enterprise@globooai.com">enterprise@globooai.com</a><br/>
               <strong>Recommended Subject Line:</strong> <code>[SECURITY DISCLOSURE] Brief Vulnerability Summary</code></p>
             </div>
-            <p style="margin-top:14px;">Please include clear reproduction steps, affected component or version (e.g., <code>fortress.py v7.7</code>), proof-of-concept details, and potential security impact.</p>
+            <p style="margin-top:14px;">Please include clear reproduction steps, affected component or version (e.g., <code>fortress.py v8.0</code>), proof-of-concept details, and potential security impact.</p>
           </div>
 
           <div class="page-section">
@@ -1336,7 +1336,7 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
                 <div class="tag">IN-SCOPE</div>
                 <h3>Eligible Security Findings</h3>
                 <ul>
-                  <li>Policy AST bypasses or deterministic guardrail evasion in <code>fortress.py (v7.7)</code>.</li>
+                  <li>Policy AST bypasses or deterministic guardrail evasion in <code>fortress.py (v8.0)</code>.</li>
                   <li>Cryptographic signature verification flaws in Layer 1 agent identity or Layer 5 CFO quorum locks.</li>
                   <li>Merkle hash chain integrity or tampering vulnerabilities in Layer 6 audit logging.</li>
                   <li>Cross-Site Scripting (XSS), CSRF, or injection flaws on <code>globooai.com</code>.</li>
@@ -1451,7 +1451,7 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
           <div class="page-section">
             <h3>SECTION 01 • ZERO-EGRESS RUNTIME BOUNDARY</h3>
             <h2>1. Zero Outbound Telemetry in Self-Hosted VPC Mode</h2>
-            <p>When deployed via <code>fortress.py (v7.7)</code> inside your private Virtual Private Cloud (VPC), bare-metal Linux servers, or AWS Nitro enclaves, GLOBOO AI operates with <strong>strict zero outbound data egress</strong> during transaction evaluation:</p>
+            <p>When deployed via <code>fortress.py (v8.0)</code> inside your private Virtual Private Cloud (VPC), bare-metal Linux servers, or AWS Nitro enclaves, GLOBOO AI operates with <strong>strict zero outbound data egress</strong> during transaction evaluation:</p>
             <ul>
               <li><strong>No Payload Transmission:</strong> Disbursement amounts, counterparty wallet addresses, IBANs, invoice text, and agent reasoning traces are evaluated exclusively inside your local server RAM and are never transmitted to GLOBOO AI infrastructure.</li>
               <li><strong>No Hidden Phone-Home Hooks:</strong> The self-hosted firewall parcel contains zero background telemetry collectors, analytics beacons, or external model-training uploaders.</li>
