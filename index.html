@@ -1454,7 +1454,7 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
           <div class="page-section">
             <h3>SECTION 01 • ZERO-EGRESS RUNTIME BOUNDARY</h3>
             <h2>1. Zero Outbound Telemetry in Self-Hosted VPC Mode</h2>
-            <p>When deployed via <code>fortress.py (v8.0)</code> inside your private Virtual Private Cloud (VPC), bare-metal Linux servers, or AWS Nitro enclaves, GLOBOO AI operates with <strong>strict zero outbound data egress</strong> during transaction evaluation:</p>
+            <p>When deployed via compiled Rust core (<code>globoo_fortress v8.0</code>) inside your private Virtual Private Cloud (VPC), bare-metal Linux servers, or AWS Nitro enclaves, GLOBOO AI operates with <strong>strict zero outbound data egress</strong> during transaction evaluation:</p>
             <ul>
               <li><strong>No Payload Transmission:</strong> Disbursement amounts, counterparty wallet addresses, IBANs, invoice text, and agent reasoning traces are evaluated exclusively inside your local server RAM and are never transmitted to GLOBOO AI infrastructure.</li>
               <li><strong>No Hidden Phone-Home Hooks:</strong> The self-hosted firewall parcel contains zero background telemetry collectors, analytics beacons, or external model-training uploaders.</li>
@@ -1488,8 +1488,8 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
       'sdk-docs': () => `
         <div class="page-hero">
           <div class="container">
-            <div class="pill">● DEVELOPER DOCUMENTATION • PYTHON 3.11+ PARCEL</div>
-            <h1>fortress.py (v8.0) Enterprise SDK</h1>
+            <div class="pill">• DEVELOPER DOCUMENTATION • COMPILED RUST v8.0 + PYTHON 3.9+ PARCEL</div>
+            <h1>globoo_fortress (v8.0) Rust Enterprise SDK</h1>
             <p style="max-width:760px; margin:0 auto; color:var(--muted); font-size:1.06rem;">Technical integration reference for deploying the deterministic 6-layer zero-trust financial firewall inside your Python agent runtime or private VPC.</p>
           </div>
         </div>
