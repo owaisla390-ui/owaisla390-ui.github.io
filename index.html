@@ -1248,7 +1248,7 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
           <div class="page-section">
             <h3>SECTION 01 • ARCHITECTURAL RESILIENCE</h3>
             <h2>1. Zero-Dependency Local VPC Execution</h2>
-            <p>For organizations running the self-hosted <code>fortress.py (v8.0)</code> parcel inside their own Virtual Private Cloud (VPC) or bare-metal servers, firewall execution has <strong>zero runtime dependency on external GLOBOO AI cloud endpoints</strong>.</p>
+            <p>For organizations running the self-hosted compiled Rust core (<code>globoo_fortress v8.0</code>) parcel inside their own Virtual Private Cloud (VPC) or bare-metal servers, firewall execution has <strong>zero runtime dependency on external GLOBOO AI cloud endpoints</strong>.</p>
             <ul>
               <li><strong>Immune to External Outages:</strong> Because policy AST evaluation, prompt sanitization, and Layer 5 quorum verification execute locally in-process, your payment guardrails continue operating uninterrupted even during external internet disruptions.</li>
               <li><strong>Fail-Closed Safety Default:</strong> If a local policy configuration file is corrupted or a quorum TTL expires, the engine deterministically defaults to <code>REJECTED_HARD_STOP</code>—never failing open.</li>
@@ -1268,7 +1268,7 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
               </div>
               <div class="card card-featured">
                 <div class="tag" style="background:rgba(56,189,248,0.18);color:var(--cyan);">SELF-HOSTED ($4,999/MO)</div>
-                <h3>Self-Hosted Python SDK</h3>
+                <h3>Self-Hosted Rust Binary SDK</h3>
                 <p style="color:var(--muted); font-size:0.92rem;">• Local in-VPC runtime: <strong>100% customer-controlled uptime</strong><br/>
                 • Priority engineering support &amp; security patches<br/>
                 • Severity-1 incident response target: <strong>&lt; 1 hour</strong></p>
