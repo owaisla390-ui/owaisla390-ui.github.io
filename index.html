@@ -1324,11 +1324,11 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
             <p>If you believe you have discovered a security vulnerability in GLOBOO AI's web portal, SDK parcel, or cryptographic verification logic, please report it privately before any public disclosure:</p>
             <div class="card card-featured">
               <div class="tag" style="background:rgba(56,189,248,0.18);color:var(--cyan);">SECURITY RESPONSE DESK</div>
-              <p style="margin:0; color:#fff;"><strong>Direct Security Inbox:</strong> <a href="mailto: enterpriseai@gmail.com">Enterpriseai@gmail.com</a><br/>
+              <p style="margin:0; color:#fff;"><strong>Direct Security Inbox:</strong> <a href="mailto:enterprise@globooai.com">enterprise@globooai.com</a><br/>
               <strong>Secondary Security Desk:</strong> <a href="mailto:enterprise@globooai.com">enterprise@globooai.com</a><br/>
               <strong>Recommended Subject Line:</strong> <code>[SECURITY DISCLOSURE] Brief Vulnerability Summary</code></p>
             </div>
-            <p style="margin-top:14px;">Please include clear reproduction steps, affected component or version (e.g., <code>fortress.py v8.0</code>), proof-of-concept details, and potential security impact.</p>
+            <p style="margin-top:14px;">Please include clear reproduction steps, affected component or version (e.g., compiled Rust core <code>globoo_fortress v8.0</code>), proof-of-concept details, and potential security impact.</p>
           </div>
 
           <div class="page-section">
@@ -1339,7 +1339,7 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
                 <div class="tag">IN-SCOPE</div>
                 <h3>Eligible Security Findings</h3>
                 <ul>
-                  <li>Policy AST bypasses or deterministic guardrail evasion in <code>fortress.py (v8.0)</code>.</li>
+                  <li>Policy AST bypasses or deterministic guardrail evasion in compiled Rust core (<code>globoo_fortress v8.0</code>).</li>
                   <li>Cryptographic signature verification flaws in Layer 1 agent identity or Layer 5 CFO quorum locks.</li>
                   <li>Merkle hash chain integrity or tampering vulnerabilities in Layer 6 audit logging.</li>
                   <li>Cross-Site Scripting (XSS), CSRF, or injection flaws on <code>globooai.com</code>.</li>
@@ -1373,7 +1373,7 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
             <h3>SECTION 04 • TRIAGE &amp; REMEDIATION TIMELINE</h3>
             <h2>4. Our Response &amp; Patching Commitment</h2>
             <ul>
-              <li><strong>Initial Acknowledgment:</strong> Within <strong>24 to 48 hours</strong> of receiving your report at <a href="mailto: enterpriseai@gmail.com">enterpriseai@gmail.com</a>.</li>
+             <li><strong>Initial Acknowledgment:</strong> Within <strong>24 to 48 hours</strong> of receiving your report at <a href="mailto:enterprise@globooai.com">enterprise@globooai.com</a>.</li>
               <li><strong>Validation &amp; Severity Assessment:</strong> Within <strong>5 business days</strong>, with transparent status updates during remediation.</li>
               <li><strong>Coordinated Disclosure:</strong> Once a patch or mitigation is verified and deployed, we coordinate public acknowledgment with the reporting researcher if desired.</li>
             </ul>
@@ -1409,7 +1409,7 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
                 <div class="tag">DORA &amp; NIST AI RMF</div>
                 <h3>Operational Resilience &amp; AI Risk Governance</h3>
                 <ul>
-                  <li><strong>Zero External Control-Plane Dependency:</strong> Self-hosted <code>fortress.py (v8.0)</code> runs locally inside your VPC, eliminating third-party SaaS single points of failure.</li>
+                  <li><strong>Zero External Control-Plane Dependency:</strong> Self-hosted compiled Rust core (<code>globoo_fortress v8.0</code>) runs locally inside your VPC, eliminating third-party SaaS single points of failure.</li>
                   <li><strong>Deterministic Fail-Closed Design:</strong> Any malformed payload, signature mismatch, or expired quorum TTL triggers a hard stop by default.</li>
                   <li><strong>Prompt-Injection Containment:</strong> Layer 2 isolates untrusted external invoice text from privileged payment execution paths.</li>
                 </ul>
@@ -1437,7 +1437,7 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
           <div class="page-section" style="border-bottom:none;">
             <h3>SECTION 04 • VENDOR DUE DILIGENCE &amp; SECURITY PACKETS</h3>
             <h2>4. Enterprise Security Review Desk</h2>
-            <p>CISO, risk, and procurement teams conducting vendor security reviews or requesting architectural diagrams for compliance documentation can contact our security desk directly at <a href="mailto:enterpriseai@gmail.com">enterpriseai@gmail.com</a> or <a href="mailto: enterprise@globooai.com">enterprise@globooai.com</a>.</p>
+            <p>CISO, risk, and procurement teams conducting vendor security reviews or requesting architectural diagrams for compliance documentation can contact our security desk directly at <a href="mailto:enterprise@globooai.com">enterprise@globooai.com</a>.</p>
           </div>
         </div>
       `
