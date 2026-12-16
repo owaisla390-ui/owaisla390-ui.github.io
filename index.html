@@ -495,15 +495,15 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
 
         <div class="card card-featured">
           <div class="tag" style="background:rgba(56,189,248,0.18);color:var(--cyan);border-color:rgba(56,189,248,0.45);">MOST POPULAR</div>
-          <h3>Self-Hosted Python SDK</h3>
+          <h3>Self-Hosted Rust Binary SDK</h3>
           <div class="price">$4,999 <span>/ month</span></div>
-          <p style="color:var(--muted);">Full <code>fortress.py (v8.0)</code> air-gapped binary &amp; L5 CFO Quorum engine inside your VPC.</p>
+         <p style="color:var(--muted);">Compiled Rust v8.0 native binary (Linux/macOS/Windows) &amp; L5 CFO Quorum engine inside your VPC.</p>
           <ul class="clean">
-            <li>Unlimited sub-2ms local evaluations</li>
+           <li>Unlimited &lt;20µs compiled Rust evaluations</li>
             <li>L5 CFO Asymmetric Quorum (1-of-2 HSM)</li>
             <li>L6 Immutable Merkle Audit Ledger</li>
           </ul>
-          <button class="btn btn-primary" style="width:100%;" onclick="openLicenseModal('Self-Hosted Python SDK ($4,999/mo)')">Request $4,999/mo License</button>
+          <button class="btn btn-primary" style="width:100%;" onclick="openLicenseModal('Self-Hosted Rust Binary SDK ($4,999/mo)')">Request $4,999/mo License</button>
         </div>
 
         <div class="card">
@@ -529,7 +529,8 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
           <h4>Products</h4>
           <ul>
             <li><a href="#layers">6-Layer Firewall Engine</a></li>
-            <li><a href="#sdk-docs" onclick="openDoc('sdk-docs'); return false;">fortress.py (v8.0) SDK</a></li>
+            <li><a href="#sdk-docs" onclick="openDoc('sdk-docs'); return false;">Rust v8.0 Native SDK</a></li>
+            
             <li><a href="#cfo-quorum">L5 CFO Asymmetric Quorum</a></li>
             <li><a href="#merkle-ledger" onclick="openDoc('merkle-ledger'); return false;">L6 Merkle Audit Ledger</a></li>
             <li><a href="#sb">Live 6-Layer Sandbox</a></li>
