@@ -720,15 +720,14 @@ print(verdict["status"], verdict["receipt_hmac_sha256"][:16])</div>
     }
 
     function exportAuditReport() {
-      const summary = `GLOBOO AI v8.0 AUDIT SUMMARY\nGenerated: ${new Date().toISOString()}\n${document.getElementById('roiOutput').textContent}\nEngine: fortress.py (v8.0) Deterministic Zero-Trust`;
+      const summary = `GLOBOO AI v8.0 AUDIT SUMMARY\nGenerated: ${new Date().toISOString()}\n${document.getElementById('roiOutput').textContent}\nEngine: Compiled Rust Sovereign Core (globoo_fortress v8.0) Deterministic Zero-Trust`;
       const blob = new Blob([summary], { type: 'text/plain' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'GLOBOO_AI_v7_v7_Audit_Report.txt';
+      a.download = 'GLOBOO_AI_v8_0_Rust_Audit_Report.txt';
       a.click();
     }
-
-    function openLicenseModal(planName) {
+     function openLicenseModal(planName) {
       closeModals();
       document.getElementById('selectedPlan').value = planName;
       document.getElementById('licenseStatus').textContent = '';
