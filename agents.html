@@ -1,80 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>GLOBOO AI — 24/7 AI Executive Receptionist & Workflow Automation</title>
-<style>
-:root { --bg:#070b14; --card:#0f172a; --border:#1e293b; --accent:#10b981; --text:#f8fafc; --muted:#94a3b8; }
-* { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
-body { background:var(--bg); color:var(--text); line-height:1.6; padding:24px 16px; }
-.wrap { max-width:960px; margin:0 auto; }
-.badge { display:inline-block; background:rgba(16,185,129,0.12); color:var(--accent); border:1px solid rgba(16,185,129,0.35); padding:6px 14px; border-radius:999px; font-size:13px; font-weight:600; margin-bottom:16px; }
-h1 { font-size:clamp(28px,5vw,44px); line-height:1.15; margin-bottom:16px; }
-.sub { color:var(--muted); font-size:18px; max-width:720px; margin-bottom:28px; }
-.demo-box { background:linear-gradient(135deg,#0f172a,#064e3b); border:1px solid var(--accent); border-radius:16px; padding:28px; margin-bottom:36px; text-align:center; }
-.phone-btn { display:inline-block; background:var(--accent); color:#042f2e; font-weight:800; font-size:20px; padding:14px 28px; border-radius:12px; text-decoration:none; margin:14px 0; }
-.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; margin:28px 0; }
-.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; }
-.price { font-size:32px; font-weight:800; color:var(--accent); margin:10px 0; }
-ul { list-style:none; margin:16px 0; color:var(--muted); font-size:14px; }
-ul li { margin-bottom:8px; }
-ul li::before { content:"✓ "; color:var(--accent); font-weight:700; }
-.cta { display:block; text-align:center; background:var(--accent); color:#042f2e; font-weight:700; padding:12px; border-radius:10px; text-decoration:none; margin-top:16px; }
-footer { text-align:center; color:var(--muted); font-size:13px; margin-top:44px; padding-top:20px; border-top:1px solid var(--border); }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLOBOO AI – 24/7 AI Executive Receptionist & Workflow Automation</title>
+  <style>
+    :root { --bg:#070b14; --card:#0f172a; --border:#1e293b; --accent:#10b981; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    body { background:var(--bg); color:var(--text); line-height:1.6; padding:24px 16px; }
+    .wrap { max-width:960px; margin:0 auto; }
+    .badge { display:inline-block; background:rgba(16,185,129,0.12); color:var(--accent); border:1px solid rgba(16,185,129,0.35); padding:6px 14px; border-radius:999px; font-size:13px; font-weight:600; margin-bottom:16px; }
+    h1 { font-size:clamp(28px,5vw,44px); line-height:1.15; margin-bottom:16px; }
+    .sub { color:var(--muted); font-size:18px; max-width:720px; margin-bottom:28px; }
+    .demo-box { background:linear-gradient(135deg,#0f172a,#064e3b); border:1px solid var(--accent); border-radius:16px; padding:28px; margin-bottom:36px; text-align:center; }
+    .phone-btn { display:inline-block; background:var(--accent); color:#042f2e; font-weight:800; font-size:18px; padding:14px 24px; border-radius:12px; text-decoration:none; margin:12px 6px; border:none; cursor:pointer; }
+    .sec-btn { display:inline-block; background:transparent; color:var(--text); font-weight:700; font-size:16px; padding:14px 22px; border-radius:12px; text-decoration:none; margin:12px 6px; border:1px solid var(--accent); cursor:pointer; }
+    .sim-box { background:#070b14; border:1px solid #1e293b; border-radius:14px; padding:20px; margin-top:20px; text-align:left; }
+    .sim-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-bottom:14px; }
+    .sim-input { width:100%; padding:11px 12px; border-radius:10px; border:1px solid #334155; background:#0f172a; color:#f8fafc; font-size:14px; }
+    .transcript { padding:14px; border-radius:10px; background:#0b1220; border:1px solid #1e293b; font-size:14px; color:#e2e8f0; min-height:68px; margin-top:12px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; margin:28px 0; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; }
+    .price { font-size:32px; font-weight:800; color:var(--accent); margin:10px 0; }
+    ul { list-style:none; margin:16px 0; color:var(--muted); font-size:14px; }
+    ul li { margin-bottom:8px; }
+    ul li::before { content:"✓ "; color:var(--accent); font-weight:700; }
+    .cta { display:block; text-align:center; background:var(--accent); color:#042f2e; font-weight:700; padding:12px; border-radius:10px; text-decoration:none; margin-top:16px; }
+    footer { text-align:center; color:var(--muted); font-size:13px; margin-top:44px; padding-top:20px; border-top:1px solid var(--border); }
+  </style>
 </head>
 <body>
-<div class="wrap">
-<span class="badge">24-HOUR TURNKEY DEPLOYMENT • GUARDRAILED BY GLOBOO AI</span>
-<h1>Never Miss Another High-Value Client Call or Inbound Lead — 24/7.</h1>
-<p class="sub">We build and deploy custom 24/7 AI Executive Voice Receptionists &amp; Automated CRM Pipelines for Real Estate Brokerages, Medical/Dental Clinics, and Law Firms—protected by deterministic guardrails so your AI never hallucinates.</p>
-<div class="demo-box">
-<div style="font-size:14px; text-transform:uppercase; letter-spacing:1px; color:#a7f3d0; font-weight:700;">Test Our Live Production AI Receptionist Right Now</div>
-<a class="phone-btn" href="tel:+16094459103">📞 Call +1 (609) 445-9103</a>
-<p style="color:#d1fae5; font-size:14px;">Speak directly with <strong>Sarah (GLOBOO AI Concierge)</strong> — experience sub-second (0.8s) voice latency, live lead qualification, and instant CRM sync.</p>
-</div>
-<h2 style="font-size:24px; margin-bottom:8px;">24-Hour Turnkey Packages</h2>
-<p style="color:var(--muted); font-size:15px;">50% deposit to initiate build • 50% upon live testing &amp; handoff • No long-term lock-in.</p>
-<div class="grid">
-<div class="card">
-<div style="font-weight:700; font-size:18px;">Growth Practice</div>
-<div class="price">$2,500 <span style="font-size:14px; color:var(--muted); font-weight:400;">setup + $799/mo</span></div>
-<ul>
-<li>24/7 Custom AI Voice Receptionist (US/UK/UAE Number)</li>
-<li>Trained on Your Exact FAQs, Hours &amp; Intake Script</li>
-<li>Deterministic Guardrails (Zero Hallucinated Pricing)</li>
-<li>Automated CRM / Google Sheets + Instant Email Alerts</li>
-</ul>
-<a class="cta" href="mailto:enterprise@globooai.com&#63;subject&#61;24-Hour%20Build%20-%20Growth%20Practice%20($2,500)">Book 24-Hour Build →</a>
-</div>
-<div class="card" style="border-color:var(--accent);">
-<div style="font-weight:700; font-size:18px;">Multi-Location / Brokerage</div>
-<div class="price">$3,500 <span style="font-size:14px; color:var(--muted); font-weight:400;">setup + $999/mo</span></div>
-<ul>
-<li>Everything in Growth Practice + Multi-Agent Routing</li>
-<li>Direct Calendar Booking &amp; SMS/Email Follow-Ups</li>
-<li>HubSpot / Salesforce / Pipedrive Webhook Integration</li>
-<li>Full Call Recordings &amp; Daily Executive Digest</li>
-</ul>
-<a class="cta" href="mailto:enterprise@globooai.com&#63;subject&#61;24-Hour%20Build%20-%20Multi-Location%20($3,500)">Book 24-Hour Build →</a>
-</div>
-<div class="card">
-<div style="font-weight:700; font-size:18px;">Enterprise / High-Volume</div>
-<div class="price">$5,000 <span style="font-size:14px; color:var(--muted); font-weight:400;">setup + $1,499/mo</span></div>
-<ul>
-<li>Unlimited Concurrent Inbound AI Voice Lines</li>
-<li>Custom ERP / Custom API &amp; Multi-Language Support</li>
-<li>GLOBOO AI Rust Pre-Execution Policy Guardrails</li>
-<li>Priority Dedicated Engineering Support</li>
-</ul>
-<a class="cta" href="mailto:enterprise@globooai.com&#63;subject&#61;24-Hour%20Build%20-%20Enterprise%20($5,000)">Book 24-Hour Build →</a>
-</div>
-</div>
-<footer>
-<a href="/" style="color:var(--accent); text-decoration:none;">← Back to GLOBOO AI Fortress v8.0 (Enterprise Financial Firewall)</a><br/><br/>
-GLOBOO AI • Founded by Owais Munir • enterprise@globooai.com • +1 (609) 445-9103
-</footer>
-</div>
+  <div class="wrap">
+    <span class="badge">24-HOUR TURNKEY DEPLOYMENT • GUARDRAILED BY GLOBOO AI</span>
+    <h1>Never Miss Another High-Value Client Call or Inbound Lead – 24/7.</h1>
+    <p class="sub">We build and deploy custom 24/7 AI Executive Voice Receptionists &amp; Automated CRM Pipelines for Real Estate Brokerages, Medical/Dental Clinics, and Law Firms—protected by deterministic guardrails so your AI never hallucinates.</p>
+
+    <div class="demo-box">
+      <div style="font-size:14px;text-transform:uppercase;letter-spacing:1px;color:#a7f3d0;font-weight:700;">Test Our Live AI Executive Receptionist Right Now</div>
+      <div>
+        <button type="button" class="phone-btn" onclick="playSarahDemo()">▶ Hear Sarah Live in Browser ($0 Cost)</button>
+        <a class="sec-btn" href="#trial-card">Start 7-Day Free Trial ($0 Upfront) →</a>
+      </div>
+      <p style="color:#d1fae5;font-size:14px;">Speak directly with <strong>Sarah (GLOBOO AI Concierge)</strong> — experience sub-second voice latency, live lead qualification, and instant CRM &amp; WhatsApp sync.</p>
+
+      <div class="sim-box">
+        <div class="sim-grid">
+          <div>
+            <label style="display:block;font-size:12px;color:#94a3b8;margin-bottom:6px;font-weight:600;">1. Select Your Industry</label>
+            <select id="demoIndustry" class="sim-input">
+              <option value="dental">Dental &amp; Cosmetic Clinic</option>
+              <option value="legal">Personal Injury / Immigration Law Firm</option>
+              <option value="realestate">Luxury Real Estate Brokerage</option>
+              <option value="plumbing">24/7 Emergency Plumbing / HVAC</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;color:#94a3b8;margin-bottom:6px;font-weight:600;">2. Your Business Name (Optional)</label>
+            <input id="demoBizName" type="text" class="sim-input" placeholder="e.g., Harley Street Dental or Houzon Real Estate" />
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button type="button" onclick="playSarahDemo()" style="padding:10px 18px;border:none;border-radius:10px;background:#10b981;color:#042f2e;font-weight:800;font-size:14px;cursor:pointer;">▶ Play Live Call Simulation</button>
+          <button type="button" onclick="stopSarahDemo()" style="padding:10px 16px;border:1px solid #334155;border-radius:10px;background:transparent;color:#94a3b8;font-weight:600;font-size:14px;cursor:pointer;">■ Stop Audio</button>
+        </div>
+        <div id="demoTranscriptBox" class="transcript">
+          <span style="color:#64748b;">Select your industry above and tap "Play Live Call Simulation" to hear Sarah capture an after-hours lead in under 1 second...</span>
+        </div>
+      </div>
+    </div>
+    <h2 style="font-size:24px;margin-bottom:8px;">7-Day Free Trial &amp; 24-Hour Turnkey Packages</h2>
+    <p style="color:var(--muted);font-size:15px;">Start with a $0 7-day free trial or launch a full custom deployment within 24 hours • No long-term lock-in.</p>
+
+    <div class="grid">
+      <div class="card" id="trial-card" style="border-color:var(--accent);">
+        <div style="font-weight:700;font-size:18px;color:#a7f3d0;">7-Day Free Pilot Trial</div>
+        <div class="price">$0 <span style="font-size:14px;color:var(--muted);font-weight:400;">upfront • 7 days free</span></div>
+        <ul>
+          <li>Custom-Trained on Your Hours &amp; FAQs</li>
+          <li>24/7 After-Hours &amp; Overflow Coverage</li>
+          <li>Instant Lead Alerts to Inbox &amp; WhatsApp</li>
+          <li>Zero Credit Card or Obligation Required</li>
+        </ul>
+        <a class="cta" href="mailto:enterprise@globooai.com">Claim $0 Free Trial →</a>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700;font-size:18px;">Growth Practice</div>
+        <div class="price">$2,500 <span style="font-size:14px;color:var(--muted);font-weight:400;">setup + $799/mo</span></div>
+        <ul>
+          <li>24/7 Custom AI Voice Receptionist (US/UK/UAE Number)</li>
+          <li>Trained on Your Exact FAQs, Hours &amp; Intake Script</li>
+          <li>Deterministic Guardrails (Zero Hallucinated Pricing)</li>
+          <li>Automated CRM / Google Sheets + Instant Email Alerts</li>
+        </ul>
+        <a class="cta" href="mailto:enterprise@globooai.com">Book 24-Hour Build →</a>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700;font-size:18px;">Multi-Location / Brokerage</div>
+        <div class="price">$3,500 <span style="font-size:14px;color:var(--muted);font-weight:400;">setup + $999/mo</span></div>
+        <ul>
+          <li>Everything in Growth Practice + Multi-Agent Routing</li>
+          <li>Direct Calendar Booking &amp; SMS/Email Follow-Ups</li>
+          <li>HubSpot / Salesforce / Pipedrive Webhook Integration</li>
+          <li>Full Call Recordings &amp; Daily Executive Digest</li>
+        </ul>
+        <a class="cta" href="mailto:enterprise@globooai.com">Book 24-Hour Build →</a>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700;font-size:18px;">Enterprise / High-Volume</div>
+        <div class="price">$5,000 <span style="font-size:14px;color:var(--muted);font-weight:400;">setup + $1,499/mo</span></div>
+        <ul>
+          <li>Unlimited Concurrent Inbound AI Voice Lines</li>
+          <li>Custom ERP / Custom API &amp; Multi-Language Support</li>
+          <li>GLOBOO AI Rust Pre-Execution Policy Guardrails</li>
+          <li>Priority Dedicated Engineering Support</li>
+        </ul>
+        <a class="cta" href="mailto:enterprise@globooai.com">Book 24-Hour Build →</a>
+      </div>
+    </div>
+
+    <footer>
+      <a href="/" style="color:var(--accent);text-decoration:none;">← Back to GLOBOO AI Fortress v8.0 (Enterprise Financial Firewall)</a><br/><br/>
+      GLOBOO AI • Founded by Owais Munir • enterprise@globooai.com • +1 (609) 445-9103
+    </footer>
+  </div>
+
+  <script>
+    function playSarahDemo() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      const industry = document.getElementById('demoIndustry').value;
+      const biz = (document.getElementById('demoBizName').value || '').trim();
+      const scripts = {
+        dental: {
+          name: biz || 'Harley Street Dental',
+          line: `Thank you for calling ${biz || 'Harley Street Dental'}. I'm Sarah, your 24/7 patient concierge. Our clinic is closed for the evening, but I can reserve a priority Invisalign or emergency consultation slot for tomorrow morning and send your confirmation straight to our practice manager. May I start with your full name and mobile number?`
+        },
+        legal: {
+          name: biz || 'Walkup & Associates Injury Law',
+          line: `Thank you for calling ${biz || 'our legal intake desk'}. I'm Sarah, our 24/7 client intake specialist. Even though our attorneys are out of the office, I can log your urgent case details right now so a senior partner reviews your file first thing in the morning. May I have your full name and phone number?`
+        },
+        realestate: {
+          name: biz || 'Houzon & Marina Luxury Properties',
+          line: `Thank you for calling ${biz || 'our private property desk'}. I'm Sarah, your 24/7 real estate concierge. Whether you are inquiring about an off-plan investment or scheduling a private viewing, I can lock in your preferred time and alert our senior advisor immediately. May I take your name and WhatsApp or email?`
+        },
+        plumbing: {
+          name: biz || 'Rapid 24/7 Emergency Dispatch',
+          line: `Thank you for calling ${biz || 'our 24/7 emergency dispatch line'}. I'm Sarah. I see you have an urgent service issue—I can log your property address right now and alert our on-call technician immediately so no time is lost. What is the street address of the emergency?`
+        }
+      };
+      const chosen = scripts[industry];
+      document.getElementById('demoTranscriptBox').innerHTML =
+        `<strong style="color:#10b981;">Sarah (24/7 Concierge — ${chosen.name}):</strong><br>"${chosen.line}"<br><span style="display:inline-block;margin-top:8px;font-size:12px;color:#a7f3d0;">✓ Instant Lead Alert Dispatched to Inbox &amp; WhatsApp in &lt;1s</span>`;
+
+      if ('speechSynthesis' in window) {
+        const utter = new SpeechSynthesisUtterance(chosen.line);
+        const voices = window.speechSynthesis.getVoices();
+        const female = voices.find(v => /Samantha|Victoria|Jenny|Aria|Zira|Google UK English Female|Google US English/i.test(v.name));
+        if (female) utter.voice = female;
+        utter.rate = 1.02;
+        utter.pitch = 1.05;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+    function stopSarahDemo() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+  </script>
 </body>
 </html>
